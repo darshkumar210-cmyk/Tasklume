@@ -4,4 +4,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://tasklume.vercel.app/sitemap.xml
+Sitemap: https://tasklume-beige.vercel.app/sitemap.xml
