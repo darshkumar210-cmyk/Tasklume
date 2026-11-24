@@ -1,0 +1,7 @@
+# Robots.txt for Tasklume (https://tasklume.vercel.app)
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://tasklume.vercel.app/sitemap.xml

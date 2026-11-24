@@ -1,0 +1,8 @@
+{
+  "name": "Tasklume",
+  "description": "Every task. One simple solution. Free browser-based PDF, image, text, calculator, developer, and optional AI utility tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
