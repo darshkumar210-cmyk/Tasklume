@@ -1,14 +1,10 @@
 import crypto from 'node:crypto';
-import fs from 'node:fs';
-import path from 'node:path';
 import nodemailer from 'nodemailer';
 import { GoogleGenAI } from '@google/genai';
 import { z } from 'zod';
 
-const GROQ_MODEL =
-  process.env.GROQ_MODEL || "openai/gpt-oss-120b";
-
-const GROQ_FALLBACK_MODEL = "openai/gpt-oss-20b";
+export const GROQ_MODEL = process.env.GROQ_MODEL?.trim() || 'openai/gpt-oss-120b';
+export const GROQ_FALLBACK_MODEL = 'openai/gpt-oss-20b';
 export const CONTACT_RECIPIENT =
   process.env.CONTACT_RECIPIENT_EMAIL?.trim() || 'darshkumar210@gmail.com';
 
@@ -245,30 +241,12 @@ async function callGroq(systemInstruction: string, prompt: string): Promise<stri
   return result.text;
 }
 
-function isGroqModelUnavailableError(message: string): boolean {
-  const lower = message.toLowerCase();
-  return (
-    lower.includes('model_not_found') ||
-    lower.includes('model not found') ||
-    lower.includes('model_decommissioned') ||
-    lower.includes('model decommissioned') ||
-    lower.includes('unknown model') ||
-    lower.includes('model does not exist') ||
-    lower.includes('model is not available')
-  );
-}
-
 async function callGroqChat(
   systemInstruction: string,
   messages: Array<{ role: 'user' | 'assistant'; content: string }>,
 ): Promise<{ text: string; model: string }> {
-  const apiKey = process.env.GROQ_API_KEY?.trim();
-  if (!apiKey) {
-    throw new Error('GROQ_API_KEY is not configured');
-  }
-
-  // Try the configured primary model first, then the supported fallback model.
-  const modelsToTry = [...new Set([GROQ_MODEL, GROQ_FALLBACK_MODEL])];
+  const apiKey = process.env.GROQ_API_KEY!.trim();
+  const modelsToTry = [GROQ_MODEL, GROQ_FALLBACK_MODEL];
   let lastError: Error | null = null;
   const fullMessages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }> = [
     { role: 'system', content: systemInstruction },
@@ -286,9 +264,13 @@ async function callGroqChat(
       return { text, model };
     } catch (err) {
       lastError = err instanceof Error ? err : new Error(String(err));
+      const lower = lastError.message.toLowerCase();
       const canRetryNextModel =
-        isGroqModelUnavailableError(lastError.message) ||
-        lastError.message.includes('404') ||
+        lower.includes('model_not_found') ||
+        lower.includes('model not found') ||
+        lower.includes('decommission') ||
+        lower.includes('unsupported model') ||
+        lower.includes('404') ||
         isTransientOrFallbackError(lastError.message);
       if (!canRetryNextModel) {
         throw lastError;
@@ -499,16 +481,6 @@ export async function runAiWithFallback(
   throw err;
 }
 
-// NOTE: This checks only whether the client configuration file exists.
-// It does NOT prove that Firebase initializes or that Firestore is reachable.
-// Keep the export name for compatibility with the existing health endpoint.
-export function isFirebaseConfigured(): boolean {
-  try {
-    return fs.existsSync(path.resolve(process.cwd(), 'firebase-applet-config.json'));
-  } catch {
-    return false;
-  }
-}
 
 export function isEmailConfigured(): boolean {
   return Boolean(
@@ -733,7 +705,6 @@ export function getHealthPayload() {
     aiConfigured: providers.gemini || providers.groq,
     groqModel: GROQ_MODEL,
     providers,
-    firebaseConfigured: isFirebaseConfigured(),
     emailConfigured: isEmailConfigured(),
     contactRecipient: CONTACT_RECIPIENT,
   };
