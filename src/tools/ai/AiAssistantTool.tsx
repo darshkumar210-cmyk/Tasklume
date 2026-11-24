@@ -55,7 +55,7 @@ const SAMPLE_INPUTS: Record<AiToolSlug, string> = {
 };
 
 const PROVIDER_LABELS: Record<string, string> = {
-  groq: 'Groq Cloud (Llama 3.1 8B Instant)',
+  groq: 'Groq Cloud (GPT-OSS-120B)',
   gemini: 'Google Gemini',
 };
 
@@ -274,7 +274,7 @@ export default function AiAssistantTool({ slug, onNavigate }: AiAssistantToolPro
                 <Info className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
               )}
               <span>
-                Primary: <strong>Groq Cloud ({aiStatus.groqModel || 'llama-3.1-8b-instant'})</strong>{' '}
+               Primary: <strong>Groq Cloud ({aiStatus.groqModel || 'openai/gpt-oss-120b'})</strong>{' '}
                 {aiStatus.providers.groq ? '(Ready)' : '(Key not set)'}
               </span>
             </span>
@@ -337,7 +337,7 @@ export default function AiAssistantTool({ slug, onNavigate }: AiAssistantToolPro
               className="min-h-[40px] flex-1 sm:flex-initial rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:border-blue-600 focus:outline-none"
             >
               <option value="auto">Auto (Groq primary → Gemini failover)</option>
-              <option value="groq">Groq Cloud (Llama 3.1 8B Instant)</option>
+              <option value="groq">Groq Cloud (GPT-OSS-120B)</option>
               <option value="gemini">Google Gemini</option>
             </select>
           </label>
