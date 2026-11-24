@@ -1,55 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://tasklume.vercel.app/</loc>
+    <loc>https://tasklume-beige.vercel.app/</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tools</loc>
+    <loc>https://tasklume-beige.vercel.app/tools</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/guide</loc>
+    <loc>https://tasklume-beige.vercel.app/guide</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/about</loc>
+    <loc>https://tasklume-beige.vercel.app/about</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/contact</loc>
+    <loc>https://tasklume-beige.vercel.app/contact</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/privacy-policy</loc>
+    <loc>https://tasklume-beige.vercel.app/privacy-policy</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/terms</loc>
+    <loc>https://tasklume-beige.vercel.app/terms</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/disclaimer</loc>
+    <loc>https://tasklume-beige.vercel.app/disclaimer</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/cookies</loc>
+    <loc>https://tasklume-beige.vercel.app/cookies</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
@@ -57,37 +57,37 @@
 
   <!-- Category Pages -->
   <url>
-    <loc>https://tasklume.vercel.app/tools/pdf</loc>
+    <loc>https://tasklume-beige.vercel.app/tools/pdf</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tools/image</loc>
+    <loc>https://tasklume-beige.vercel.app/tools/image</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tools/text</loc>
+    <loc>https://tasklume-beige.vercel.app/tools/text</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tools/calculators</loc>
+    <loc>https://tasklume-beige.vercel.app/tools/calculators</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tools/developer</loc>
+    <loc>https://tasklume-beige.vercel.app/tools/developer</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tools/ai</loc>
+    <loc>https://tasklume-beige.vercel.app/tools/ai</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -95,37 +95,37 @@
 
   <!-- PDF Tools -->
   <url>
-    <loc>https://tasklume.vercel.app/tool/pdf-merger</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/pdf-merger</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/pdf-splitter</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/pdf-splitter</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/pdf-compressor</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/pdf-compressor</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/pdf-page-extractor</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/pdf-page-extractor</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/pdf-page-organizer</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/pdf-page-organizer</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/pdf-to-images</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/pdf-to-images</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -133,37 +133,37 @@
 
   <!-- Image Tools -->
   <url>
-    <loc>https://tasklume.vercel.app/tool/image-compressor</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/image-compressor</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/image-resizer</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/image-resizer</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/image-format-converter</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/image-format-converter</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/image-cropper</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/image-cropper</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/image-color-picker</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/image-color-picker</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/image-to-base64</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/image-to-base64</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -171,37 +171,37 @@
 
   <!-- Text Tools -->
   <url>
-    <loc>https://tasklume.vercel.app/tool/word-counter</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/word-counter</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/character-counter</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/character-counter</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/case-converter</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/case-converter</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/duplicate-line-remover</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/duplicate-line-remover</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/text-cleaner</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/text-cleaner</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/lorem-ipsum-generator</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/lorem-ipsum-generator</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -209,37 +209,37 @@
 
   <!-- Calculators -->
   <url>
-    <loc>https://tasklume.vercel.app/tool/percentage-calculator</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/percentage-calculator</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/date-difference-calculator</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/date-difference-calculator</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/age-calculator</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/age-calculator</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/time-duration-calculator</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/time-duration-calculator</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/average-calculator</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/average-calculator</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/unit-converter</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/unit-converter</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -247,37 +247,37 @@
 
   <!-- Developer Tools -->
   <url>
-    <loc>https://tasklume.vercel.app/tool/json-formatter</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/json-formatter</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/json-validator</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/json-validator</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/json-to-csv</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/json-to-csv</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/base64-encoder-decoder</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/base64-encoder-decoder</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/url-encoder-decoder</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/url-encoder-decoder</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/html-entity-encoder-decoder</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/html-entity-encoder-decoder</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -285,31 +285,31 @@
 
   <!-- Optional AI Tools -->
   <url>
-    <loc>https://tasklume.vercel.app/tool/ai-summarizer</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/ai-summarizer</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/ai-writing-improver</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/ai-writing-improver</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/ai-email-rewriter</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/ai-email-rewriter</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/ai-paragraph-simplifier</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/ai-paragraph-simplifier</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/tool/ai-task-discoverer</loc>
+    <loc>https://tasklume-beige.vercel.app/tool/ai-task-discoverer</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -317,37 +317,37 @@
 
   <!-- Guides -->
   <url>
-    <loc>https://tasklume.vercel.app/guide/compress-and-merge-pdfs-safely-in-browser</loc>
+    <loc>https://tasklume-beige.vercel.app/guide/compress-and-merge-pdfs-safely-in-browser</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/guide/image-formats-jpg-png-webp-guide</loc>
+    <loc>https://tasklume-beige.vercel.app/guide/image-formats-jpg-png-webp-guide</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/guide/clean-text-and-remove-duplicates-fast</loc>
+    <loc>https://tasklume-beige.vercel.app/guide/clean-text-and-remove-duplicates-fast</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/guide/json-to-csv-for-spreadsheets</loc>
+    <loc>https://tasklume-beige.vercel.app/guide/json-to-csv-for-spreadsheets</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/guide/local-vs-server-processing-privacy</loc>
+    <loc>https://tasklume-beige.vercel.app/guide/local-vs-server-processing-privacy</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
-    <loc>https://tasklume.vercel.app/guide/everyday-date-time-percentage-calculations</loc>
+    <loc>https://tasklume-beige.vercel.app/guide/everyday-date-time-percentage-calculations</loc>
     <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
