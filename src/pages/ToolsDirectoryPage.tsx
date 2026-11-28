@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Bookmark, ChevronRight, Lock, Search, Server } from 'lucide-react';
+import { Bookmark, ChevronRight, Lock, RotateCcw, Search, Server } from 'lucide-react';
 import { useSavedTools } from '../context/SavedToolsContext';
 import { CATEGORIES, getCategoryBySlug } from '../data/categories';
 import { TOOLS } from '../data/tools';
@@ -7,6 +7,7 @@ import { CategoryIcon } from '../components/CategoryIcon';
 import { SeoHead } from '../components/SeoHead';
 import { ToolCard } from '../components/ToolCard';
 import { searchTools } from '../utils/search';
+import { getSiteOrigin } from '../utils/siteOrigin';
 
 interface ToolsDirectoryPageProps {
   categorySlug?: string;
@@ -18,6 +19,7 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
     if (typeof window === 'undefined') return '';
     return new URLSearchParams(window.location.search).get('q') || '';
   });
+  const [modeFilter, setModeFilter] = useState<'all' | 'local' | 'server-ai'>('all');
   const [savedOnly, setSavedOnly] = useState(false);
   const { favorites } = useSavedTools();
   const activeCategory = categorySlug ? getCategoryBySlug(categorySlug) : undefined;
@@ -27,11 +29,13 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
       ? searchTools(filterText, TOOLS.length).map((m) => m.tool)
       : TOOLS;
     const categoryFiltered = activeCategory ? base.filter((t) => t.category === activeCategory.slug) : base;
+    const modeFiltered =
+      modeFilter === 'all' ? categoryFiltered : categoryFiltered.filter((t) => t.processingMode === modeFilter);
     if (savedOnly) {
-      return categoryFiltered.filter((t) => favorites.includes(t.slug));
+      return modeFiltered.filter((t) => favorites.includes(t.slug));
     }
-    return categoryFiltered;
-  }, [activeCategory, filterText, savedOnly, favorites]);
+    return modeFiltered;
+  }, [activeCategory, filterText, modeFilter, savedOnly, favorites]);
 
   if (categorySlug && !activeCategory) {
     return (
@@ -60,9 +64,9 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
   const pageTitle = activeCategory ? `${activeCategory.name} – Tasklume` : 'All Free Online Tools – Tasklume';
   const pageDescription = activeCategory
     ? activeCategory.description
-    : 'Browse all 30+ free browser-based PDF, image, text, calculator, developer, and optional AI tools on Tasklume.';
+    : 'Browse all 35 free browser-based PDF, image, text, calculator, developer, and optional AI tools on Tasklume.';
   const pagePath = activeCategory ? `/tools/${activeCategory.slug}` : '/tools';
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://tasklume.vercel.app';
+  const origin = getSiteOrigin();
   const breadcrumbItems = [
     { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
     { '@type': 'ListItem', position: 2, name: 'All Tools', item: `${origin}/tools` },
@@ -70,6 +74,14 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
       ? [{ '@type': 'ListItem', position: 3, name: activeCategory.name, item: `${origin}/tools/${activeCategory.slug}` }]
       : []),
   ];
+
+  const hasActiveFilters = Boolean(filterText.trim() || savedOnly || modeFilter !== 'all');
+
+  const resetFilters = () => {
+    setFilterText('');
+    setModeFilter('all');
+    setSavedOnly(false);
+  };
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10 space-y-8">
@@ -163,8 +175,8 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
         </div>
       </div>
 
-      {/* Interactive Category Tabs & Optional Cloud Sync */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+      {/* Interactive Category Tabs & Processing Mode Filter */}
+      <div className="space-y-3 border-b border-slate-200 dark:border-slate-800 pb-4">
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 pb-1 sm:mx-0 sm:px-0 sm:pb-0 sm:flex-wrap">
           <button
             type="button"
@@ -214,6 +226,48 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
             Saved ({favorites.length})
           </button>
         </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900 p-1">
+            {(
+              [
+                { id: 'all', label: 'All modes' },
+                { id: 'local', label: 'Browser local' },
+                { id: 'server-ai', label: 'Server AI' },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => setModeFilter(opt.id)}
+                className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap ${
+                  modeFilter === opt.id
+                    ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+            <span>
+              Showing <strong className="text-slate-800 dark:text-slate-200">{displayedTools.length}</strong>{' '}
+              {displayedTools.length === 1 ? 'tool' : 'tools'}
+            </span>
+            {hasActiveFilters && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="inline-flex items-center gap-1 font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+              >
+                <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                Reset
+              </button>
+            )}
+          </div>
+        </div>
       </div>
 
       {/* Results Grid */}
@@ -224,22 +278,30 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
           ))}
         </div>
       ) : (
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center">
+        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center space-y-3">
           <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
             {savedOnly
-              ? 'No saved tools yet. Open any tool and click Save to bookmark it locally in this browser.'
-              : `No tools matched "${filterText}".`}
+              ? 'No saved tools match the current filter. Open any tool and click Save to bookmark it locally.'
+              : filterText.trim()
+                ? `No tools matched "${filterText}".`
+                : 'No tools match the selected filters.'}
           </p>
-          <button
-            type="button"
-            onClick={() => {
-              setFilterText('');
-              setSavedOnly(false);
-            }}
-            className="mt-3 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
-          >
-            Reset filter
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-semibold text-white transition-colors"
+            >
+              Reset filters
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('/tool/ai-task-discoverer')}
+              className="rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-500"
+            >
+              Try AI Task Discovery
+            </button>
+          </div>
         </div>
       )}
     </div>

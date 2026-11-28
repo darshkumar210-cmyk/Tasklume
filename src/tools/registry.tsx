@@ -41,10 +41,17 @@ const AiAssistantTool = lazy(() => import('./ai/AiAssistantTool'));
 
 function ToolLoadingSkeleton() {
   return (
-    <div className="flex min-h-[220px] items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 p-8">
-      <div className="flex items-center gap-2.5 text-sm text-slate-500 dark:text-slate-400">
-        <Loader2 className="h-4 w-4 animate-spin text-blue-600 dark:text-blue-400" aria-hidden="true" />
-        <span>Loading tool workspace...</span>
+    <div
+      role="status"
+      aria-live="polite"
+      className="space-y-4 animate-pulse"
+    >
+      <div className="h-14 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-800/40" />
+      <div className="flex min-h-[200px] items-center justify-center rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 p-8">
+        <div className="flex items-center gap-2.5 text-sm text-slate-500 dark:text-slate-400">
+          <Loader2 className="h-4 w-4 animate-spin text-blue-600 dark:text-blue-400" aria-hidden="true" />
+          <span>Loading tool workspace...</span>
+        </div>
       </div>
     </div>
   );

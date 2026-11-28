@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { CheckCircle2, ChevronRight, Loader2, Mail, Send } from 'lucide-react';
+import { CheckCircle2, ChevronRight, Loader2, Lock, Mail, Send, ShieldCheck, Sparkles } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
-
-const CONTACT_RECIPIENT_EMAIL = 'darshkumar210@gmail.com';
+import { getContactEmail, getSiteOrigin } from '../utils/siteOrigin';
 
 interface StaticPageProps {
   onNavigate: (path: string) => void;
@@ -28,41 +27,77 @@ function Breadcrumb({ label, onNavigate }: { label: string; onNavigate: (p: stri
 }
 
 export function AboutPage({ onNavigate }: StaticPageProps) {
+  const origin = getSiteOrigin();
   return (
     <div className="mx-auto max-w-4xl px-4 sm:px-6 py-10 space-y-8">
       <SeoHead
         title="About Tasklume – Every task. One simple solution."
         description="Learn how Tasklume builds fast, privacy-conscious, browser-based utility tools without installations or accounts."
         path="/about"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+            { '@type': 'ListItem', position: 2, name: 'About', item: `${origin}/about` },
+          ],
+        }}
       />
       <Breadcrumb label="About" onNavigate={onNavigate} />
 
       <header className="space-y-3 border-b border-slate-200 dark:border-slate-800 pb-6">
         <h1 className="font-display text-3xl font-bold text-slate-900 dark:text-white">About Tasklume</h1>
         <p className="text-base leading-relaxed text-slate-600 dark:text-slate-400">
-          Every task. One simple solution. Tasklume is a global collection of focused digital utilities engineered to run smoothly in modern browsers without requiring software downloads or user registration.
+          Every task. One simple solution. Tasklume is a focused suite of 35 digital utilities engineered to run smoothly in modern browsers without requiring software downloads or user accounts.
         </p>
       </header>
 
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {[
+          {
+            icon: Lock,
+            title: 'Local-first execution',
+            body: 'All 30 core PDF, image, text, calculator, and developer utilities run inside your browser using Canvas, Web Workers, pdf-lib, PDF.js, and Papa Parse.',
+          },
+          {
+            icon: Sparkles,
+            title: 'Optional AI helpers',
+            body: '5 optional writing and task-discovery helpers route through edge API proxies when configured. Core utilities stay 100% independent.',
+          },
+          {
+            icon: ShieldCheck,
+            title: 'No dark patterns',
+            body: 'Zero fake download buttons, forced account walls, or misleading compression claims across every workspace.',
+          },
+        ].map((card) => {
+          const Icon = card.icon;
+          return (
+            <div
+              key={card.title}
+              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-2.5"
+            >
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-blue-200/80 dark:border-blue-800/60 bg-blue-50/80 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400">
+                <Icon className="h-4 w-4" aria-hidden="true" />
+              </div>
+              <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">{card.title}</h2>
+              <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">{card.body}</p>
+            </div>
+          );
+        })}
+      </div>
+
       <div className="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
         <section className="space-y-2">
-          <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">Local-first architecture</h2>
+          <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">Designed for practical speed</h2>
           <p>
-            All 30 core PDF, image, text, calculator, and developer utilities execute directly on your device using standard browser APIs, Web Workers, and client-side libraries such as pdf-lib, PDF.js, and Papa Parse. Your files are never uploaded to remote queues to merge PDFs, crop images, or validate JSON.
+            Each tool workspace loads lazily on demand so initial page loads stay fast even on mobile connections. Files chosen for merging, splitting, cropping, or formatting remain in browser memory and never touch remote file queues.
           </p>
         </section>
 
         <section className="space-y-2">
-          <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">Optional AI assistance</h2>
+          <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">Sustainable web design</h2>
           <p>
-            Our optional AI tools (summarization, writing improvement, email rewriting, paragraph simplification, and task discovery) operate on separate server-side endpoints when configured. If AI keys are unavailable, every single core tool continues functioning seamlessly.
-          </p>
-        </section>
-
-        <section className="space-y-2">
-          <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">Sustainable, respectful web design</h2>
-          <p>
-            Tasklume avoids fake download buttons, aggressive popups, or misleading compression claims. When we prepare future ad placements, they remain clearly labeled and physically separated from tool upload, processing, and download controls.
+            If optional advertising slots are enabled in the future, they remain clearly labeled and physically separated from tool upload, processing, and download controls.
           </p>
         </section>
       </div>
@@ -71,10 +106,13 @@ export function AboutPage({ onNavigate }: StaticPageProps) {
 }
 
 export function ContactPage({ onNavigate }: StaticPageProps) {
+  const defaultRecipient = getContactEmail();
+  const origin = getSiteOrigin();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
+  const [website, setWebsite] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submittedResult, setSubmittedResult] = useState<{
@@ -87,20 +125,39 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+
+    const trimmedSubject = subject.trim();
+    const trimmedMessage = message.trim();
+    const trimmedEmail = email.trim();
+
+    if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setError('Please enter a valid email address or leave the email field blank.');
+      return;
+    }
+    if (trimmedSubject.length < 3) {
+      setError('Subject must be at least 3 characters.');
+      return;
+    }
+    if (trimmedMessage.length < 10) {
+      setError('Message must be at least 10 characters.');
+      return;
+    }
+
     setSubmitting(true);
 
     try {
       let emailSent = false;
-      let recipient = CONTACT_RECIPIENT_EMAIL;
+      let recipient = defaultRecipient;
 
       const res = await fetch('/api/feedback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: name.trim(),
-          email: email.trim(),
-          subject,
-          message,
+          email: trimmedEmail,
+          subject: trimmedSubject,
+          message: trimmedMessage,
+          website,
         }),
       });
       const rawText = await res.text();
@@ -124,13 +181,14 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
       setSubmittedResult({
         emailSent,
         recipient,
-        lastSubject: subject,
-        lastMessage: message,
+        lastSubject: trimmedSubject,
+        lastMessage: trimmedMessage,
       });
       setName('');
       setEmail('');
       setSubject('');
       setMessage('');
+      setWebsite('');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to submit message. Please try again.');
     } finally {
@@ -144,6 +202,14 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
         title="Contact Tasklume"
         description="Send bug reports, tool suggestions, or privacy inquiries to the Tasklume team."
         path="/contact"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+            { '@type': 'ListItem', position: 2, name: 'Contact', item: `${origin}/contact` },
+          ],
+        }}
       />
       <Breadcrumb label="Contact" onNavigate={onNavigate} />
 
@@ -152,10 +218,10 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
           Have a tool suggestion, bug report, or question about how Tasklume processes data? Send us a message below or email{' '}
           <a
-            href={`mailto:${CONTACT_RECIPIENT_EMAIL}`}
+            href={`mailto:${defaultRecipient}`}
             className="font-semibold text-blue-600 dark:text-blue-400 hover:underline"
           >
-            {CONTACT_RECIPIENT_EMAIL}
+            {defaultRecipient}
           </a>
           .
         </p>
@@ -170,7 +236,7 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
           <p className="text-sm text-slate-600 dark:text-slate-300">
             {submittedResult.emailSent
               ? `Your message was delivered to ${submittedResult.recipient}.`
-              : `Your message has been recorded on the server. Email server delivery is not configured yet—you can also open your email app below to send straight to ${submittedResult.recipient}.`}
+              : `Your message has been recorded on the server. Email delivery (RESEND_API_KEY) is not configured yet—you can also open your email app below to send straight to ${submittedResult.recipient}.`}
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
             {!submittedResult.emailSent && (
@@ -194,8 +260,24 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
       ) : (
         <form
           onSubmit={handleSubmit}
+          noValidate
           className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4"
         >
+          {/* Invisible honeypot field for automated spam bots */}
+          <div className="sr-only" aria-hidden="true">
+            <label>
+              Website
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+              />
+            </label>
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
               Name (optional)
@@ -205,7 +287,7 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
                 onChange={(e) => setName(e.target.value)}
                 maxLength={100}
                 placeholder="Your name"
-                className="mt-1.5 w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-slate-100"
+                className="mt-1.5 w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
             </label>
             <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
@@ -216,7 +298,7 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
                 onChange={(e) => setEmail(e.target.value)}
                 maxLength={150}
                 placeholder="you@example.com"
-                className="mt-1.5 w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-slate-100"
+                className="mt-1.5 w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
             </label>
           </div>
@@ -231,12 +313,15 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               placeholder="Tool feedback, bug report, or general inquiry"
-              className="mt-1.5 w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-slate-100"
+              className="mt-1.5 w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
             />
           </label>
 
           <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
-            Message
+            <div className="flex items-center justify-between">
+              <span>Message</span>
+              <span className="text-[11px] text-slate-400 tabular-nums">{message.length} / 4000</span>
+            </div>
             <textarea
               required
               minLength={10}
@@ -245,7 +330,7 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Share details so we can help..."
-              className="mt-1.5 w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-slate-100"
+              className="mt-1.5 w-full rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm text-slate-900 dark:text-slate-100 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
             />
           </label>
 
@@ -294,13 +379,13 @@ export function PrivacyPolicyPage({ onNavigate }: StaticPageProps) {
         <section className="space-y-2">
           <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">2. Optional AI tool requests</h2>
           <p>
-            When you explicitly submit text to an optional tool under the AI Tools category, that text is transmitted securely to our server-side route and forwarded to the configured AI model provider solely to generate your requested output. We do not archive submitted prompt content or store uploaded documents.
+            When you explicitly submit text to an optional tool under the AI Tools category, that text is transmitted over HTTPS to our edge Worker API and forwarded to the configured AI model provider (Groq Cloud or Google Gemini) solely to generate your requested output. We do not archive submitted prompt content or store uploaded documents.
           </p>
         </section>
         <section className="space-y-2">
           <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">3. Anonymized usage metrics &amp; contact submissions</h2>
           <p>
-            We may record non-identifying tool view and completion counts (tool slug and event type only) to maintain reliability. If you submit a message through our Contact form, only the fields you type are stored for support review.
+            We may record non-identifying tool view and completion counts (tool slug and event type only) to maintain reliability. If you submit a message through our Contact form, only the fields you enter are transmitted to our email delivery provider (Resend) and held briefly in Worker memory for support review.
           </p>
         </section>
       </div>
@@ -379,7 +464,7 @@ export function CookiesPage({ onNavigate }: StaticPageProps) {
     <div className="mx-auto max-w-4xl px-4 sm:px-6 py-10 space-y-8">
       <SeoHead
         title="Cookie & Local Storage Policy – Tasklume"
-        description="How Tasklume uses browser localStorage for theme preference and prepares future cookie disclosures."
+        description="How Tasklume uses browser localStorage for theme preference and saved tools without tracking cookies."
         path="/cookies"
       />
       <Breadcrumb label="Cookies" onNavigate={onNavigate} />
@@ -393,7 +478,7 @@ export function CookiesPage({ onNavigate }: StaticPageProps) {
         <section className="space-y-2">
           <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">Essential browser preferences</h2>
           <p>
-            Tasklume stores your light or dark theme preference in browser <code className="font-mono text-xs">localStorage</code> under the key <code className="font-mono text-xs">tasklume-theme</code> so the interface remembers your display preference between visits.
+            Tasklume stores your light or dark theme preference in browser <code className="font-mono text-xs">localStorage</code> under <code className="font-mono text-xs">tasklume-theme</code> and bookmarked tools under <code className="font-mono text-xs">tasklume-saved-tools</code> so preferences persist locally between visits.
           </p>
         </section>
         <section className="space-y-2">

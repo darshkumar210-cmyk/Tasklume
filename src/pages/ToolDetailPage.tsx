@@ -5,10 +5,12 @@ import { getCategoryBySlug } from '../data/categories';
 import { getToolBySlug } from '../data/tools';
 import { AdPlacement } from '../components/AdPlacement';
 import { CategoryIcon } from '../components/CategoryIcon';
+import { ErrorBoundary } from '../components/ErrorBoundary';
 import { SeoHead } from '../components/SeoHead';
 import { ToolCard } from '../components/ToolCard';
 import { ToolRenderer } from '../tools/registry';
 import { copyToClipboard, reportToolEvent } from '../utils/format';
+import { getSiteOrigin } from '../utils/siteOrigin';
 
 interface ToolDetailPageProps {
   slug: string;
@@ -20,9 +22,11 @@ export function ToolDetailPage({ slug, onNavigate }: ToolDetailPageProps) {
   const { favorites, toggleFavorite } = useSavedTools();
   const [copiedLink, setCopiedLink] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [workspaceResetKey, setWorkspaceResetKey] = useState(0);
 
   useEffect(() => {
     setOpenFaq(0);
+    setWorkspaceResetKey(0);
     if (tool) {
       reportToolEvent(tool.slug, 'view', tool.processingMode);
     }
@@ -39,7 +43,7 @@ export function ToolDetailPage({ slug, onNavigate }: ToolDetailPageProps) {
         />
         <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white">Tool not found</h1>
         <p className="text-sm text-slate-600 dark:text-slate-400">
-          We could not find a utility matching "{slug}". Browse our full directory of 30+ free tools.
+          We could not find a utility matching "{slug}". Browse our full directory of 35 free tools.
         </p>
         <button
           type="button"
@@ -57,7 +61,7 @@ export function ToolDetailPage({ slug, onNavigate }: ToolDetailPageProps) {
     .map((s) => getToolBySlug(s))
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://tasklume.vercel.app';
+  const origin = getSiteOrigin();
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -186,6 +190,8 @@ export function ToolDetailPage({ slug, onNavigate }: ToolDetailPageProps) {
           <button
             type="button"
             onClick={() => onNavigate(`/tools/${tool.category}`)}
+            title={`Back to ${category?.name || 'category'}`}
+            aria-label={`Back to ${category?.name || 'category'}`}
             className="inline-flex min-h-[44px] flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-blue-400/70 hover:bg-blue-50/40 dark:hover:bg-slate-800 whitespace-nowrap"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -195,6 +201,8 @@ export function ToolDetailPage({ slug, onNavigate }: ToolDetailPageProps) {
             type="button"
             onClick={handleToggleSave}
             aria-pressed={isSaved}
+            aria-label={isSaved ? `Remove ${tool.name} from saved tools` : `Save ${tool.name} locally`}
+            title={isSaved ? 'Remove from saved tools' : 'Bookmark tool in this browser'}
             className={`inline-flex min-h-[44px] flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap ${
               isSaved
                 ? 'border-blue-500 bg-blue-50 text-blue-700 dark:border-blue-500/70 dark:bg-blue-950/50 dark:text-blue-300'
@@ -207,6 +215,8 @@ export function ToolDetailPage({ slug, onNavigate }: ToolDetailPageProps) {
           <button
             type="button"
             onClick={handleShare}
+            aria-label={`Copy link to ${tool.name}`}
+            title="Copy direct tool link"
             className="inline-flex min-h-[44px] flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-blue-400/70 hover:bg-blue-50/40 dark:hover:bg-slate-800 whitespace-nowrap"
           >
             {copiedLink ? <Check className="h-3.5 w-3.5 text-blue-600" aria-hidden="true" /> : <Share2 className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -231,11 +241,16 @@ export function ToolDetailPage({ slug, onNavigate }: ToolDetailPageProps) {
         </div>
 
         <div className="p-3.5 sm:p-6">
-          <ToolRenderer slug={tool.slug} onNavigate={onNavigate} />
+          <ErrorBoundary
+            key={`${tool.slug}-${workspaceResetKey}`}
+            inline
+            onReset={() => setWorkspaceResetKey((k) => k + 1)}
+          >
+            <ToolRenderer slug={tool.slug} onNavigate={onNavigate} />
+          </ErrorBoundary>
         </div>
       </section>
 
-      {/* Disabled-by-default AdPlacement strictly separated from tool upload/download/action controls */}
       <AdPlacement slotId={`tool-below-${tool.slug}`} format="horizontal" enabled={false} />
 
       {/* 5 & 6. Instructions + Example Usage */}
@@ -281,11 +296,13 @@ export function ToolDetailPage({ slug, onNavigate }: ToolDetailPageProps) {
         <div className="divide-y divide-slate-200 dark:divide-slate-800 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
           {tool.faqs.map((faq, idx) => {
             const isOpen = openFaq === idx;
+            const panelId = `tool-faq-${tool.slug}-${idx}`;
             return (
               <div key={faq.question}>
                 <button
                   type="button"
                   aria-expanded={isOpen}
+                  aria-controls={panelId}
                   onClick={() => setOpenFaq(isOpen ? null : idx)}
                   className="flex min-h-[48px] w-full items-center justify-between gap-4 p-4 sm:p-5 text-left hover:bg-blue-50/40 dark:hover:bg-slate-800/40 transition-colors"
                 >
@@ -296,7 +313,11 @@ export function ToolDetailPage({ slug, onNavigate }: ToolDetailPageProps) {
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  <div
+                    id={panelId}
+                    role="region"
+                    className="px-5 pb-5 text-sm leading-relaxed text-slate-600 dark:text-slate-400"
+                  >
                     {faq.answer}
                   </div>
                 )}

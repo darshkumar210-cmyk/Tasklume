@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   ArrowRight,
+  Bookmark,
   ChevronDown,
   ChevronRight,
   Lock,
@@ -9,14 +10,15 @@ import {
   Sparkles,
   Zap,
 } from 'lucide-react';
+import { useSavedTools } from '../context/SavedToolsContext';
 import { CATEGORIES } from '../data/categories';
 import { GUIDES } from '../data/guides';
-import { TOOLS } from '../data/tools';
+import { TOOLS, getToolBySlug } from '../data/tools';
 import { CategoryIcon } from '../components/CategoryIcon';
 import { SeoHead } from '../components/SeoHead';
 import { SmartSearchBar } from '../components/SmartSearchBar';
-import { TasklumeLogo } from '../components/TasklumeLogo';
 import { ToolCard } from '../components/ToolCard';
+import { getSiteOrigin } from '../utils/siteOrigin';
 
 interface HomePageProps {
   onNavigate: (path: string) => void;
@@ -47,10 +49,16 @@ const HOME_FAQS = [
 
 export function HomePage({ onNavigate }: HomePageProps) {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const { favorites } = useSavedTools();
   const popularTools = TOOLS.filter((t) => t.popular);
   const recentTools = TOOLS.filter((t) => t.recent);
+  const savedToolItems = favorites
+    .map((slug) => getToolBySlug(slug))
+    .filter((t): t is NonNullable<typeof t> => Boolean(t))
+    .slice(0, 4);
   const localCount = TOOLS.filter((t) => t.processingMode === 'local').length;
   const aiCount = TOOLS.filter((t) => t.processingMode === 'server-ai').length;
+  const origin = getSiteOrigin();
 
   const navClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     e.preventDefault();
@@ -68,6 +76,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             '@context': 'https://schema.org',
             '@type': 'WebApplication',
             name: 'Tasklume',
+            url: origin ? `${origin}/` : '/',
             applicationCategory: 'UtilitiesApplication',
             operatingSystem: 'All',
             description:
@@ -93,37 +102,49 @@ export function HomePage({ onNavigate }: HomePageProps) {
         ]}
       />
 
-      {/* Hero Section with crisp architectural grid and soft blue illumination */}
+      {/* Hero Section */}
       <section className="relative overflow-hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(37,99,235,0.11),transparent_65%)] dark:bg-[radial-gradient(ellipse_at_top,rgba(59,130,246,0.18),transparent_65%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(37,99,235,0.1),transparent_65%)] dark:bg-[radial-gradient(ellipse_at_top,rgba(59,130,246,0.16),transparent_65%)]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(37,99,235,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(37,99,235,0.04)_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,rgba(96,165,250,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(96,165,250,0.05)_1px,transparent_1px)] bg-[size:36px_36px]"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(37,99,235,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(37,99,235,0.035)_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,rgba(96,165,250,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(96,165,250,0.045)_1px,transparent_1px)] bg-[size:36px_36px]"
         />
-        <div className="relative mx-auto max-w-4xl px-4 sm:px-6 pt-10 pb-12 sm:pt-20 sm:pb-20 text-center">
-          <div className="mx-auto mb-4 sm:mb-5 flex items-center justify-center gap-2.5">
-            <TasklumeLogo size={36} />
-            <span className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white">
-              Tasklume
-            </span>
-          </div>
-
-          <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight text-slate-900 dark:text-white text-balance">
+        <div className="relative mx-auto max-w-4xl px-4 sm:px-6 pt-12 pb-12 sm:pt-20 sm:pb-20 text-center">
+          <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.08] tracking-tight text-slate-900 dark:text-white text-balance">
             Every task. <span className="text-blue-600 dark:text-blue-400">One simple solution.</span>
           </h1>
-          <p className="mx-auto mt-3.5 sm:mt-4 max-w-2xl text-sm sm:text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-            Free online tools to simplify your digital life. No installation. No unnecessary registration.
+          <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+            Merge PDFs, compress images, clean text, convert JSON, and run everyday calculations directly in your browser with no accounts or software installs.
           </p>
 
-          <div className="mx-auto mt-6 sm:mt-8 max-w-2xl">
+          <div className="mx-auto mt-7 sm:mt-8 max-w-2xl">
             <SmartSearchBar onNavigate={onNavigate} />
           </div>
 
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="/tools"
+              onClick={(e) => navClick(e, '/tools')}
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors whitespace-nowrap"
+            >
+              Browse all {TOOLS.length} tools
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href="/tool/ai-task-discoverer"
+              onClick={(e) => navClick(e, '/tool/ai-task-discoverer')}
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-500/70 hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap"
+            >
+              <Sparkles className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+              AI Task Discovery
+            </a>
+          </div>
+
           {/* Quick-jump category shortcuts */}
-          <div className="mt-6 sm:mt-7 grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-2">
+          <div className="mt-7 grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-2">
             {CATEGORIES.map((cat) => (
               <a
                 key={cat.slug}
@@ -149,6 +170,32 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
         </div>
       </section>
+
+      {/* Saved Tools Quick Shelf (shown only when user has bookmarked tools locally) */}
+      {savedToolItems.length > 0 && (
+        <section className="mx-auto max-w-6xl px-4 sm:px-6 pt-10 pb-2">
+          <div className="mb-4 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
+              <Bookmark className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+              <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+                Your saved tools
+              </h2>
+            </div>
+            <a
+              href="/tools"
+              onClick={(e) => navClick(e, '/tools')}
+              className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap"
+            >
+              Manage in directory
+            </a>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {savedToolItems.map((tool) => (
+              <ToolCard key={tool.slug} tool={tool} onNavigate={onNavigate} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Popular Tools */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 py-10 sm:py-14">
@@ -251,7 +298,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* Why Tasklume? */}
+      {/* Why Tasklume? (Asymmetric 2+3 capability bento) */}
       <section className="border-y border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 py-14">
           <div className="mb-8 max-w-2xl">
@@ -259,43 +306,57 @@ export function HomePage({ onNavigate }: HomePageProps) {
               Why Tasklume?
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Designed for speed, clarity, and everyday privacy without bloat or dark patterns.
+              Engineered for speed, clarity, and everyday privacy without bloat or dark patterns.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-6 gap-4">
+            <div className="md:col-span-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900 p-6">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-blue-200/80 dark:border-blue-800/60 bg-blue-50/80 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400">
+                <Zap className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <h3 className="mt-4 text-base font-semibold text-slate-900 dark:text-white">
+                01. Local browser execution
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                All 30 core PDF, image, text, calculator, and developer utilities run inside your browser using Canvas APIs, Web Workers, and client-side libraries without upload queues.
+              </p>
+            </div>
+
+            <div className="md:col-span-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900 p-6">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-blue-200/80 dark:border-blue-800/60 bg-blue-50/80 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400">
+                <Lock className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <h3 className="mt-4 text-base font-semibold text-slate-900 dark:text-white">
+                02. Privacy-conscious architecture
+              </h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                Documents and sensitive text stay on your device for core tools. Optional AI helpers are clearly separated and never block core functionality when unconfigured.
+              </p>
+            </div>
+
             {[
               {
                 icon: Sparkles,
-                title: 'Free basic tools',
-                desc: 'All 30 core PDF, image, text, calculator, and developer utilities are free with no paywalls.',
-              },
-              {
-                icon: Zap,
-                title: 'Browser-based processing',
-                desc: 'Tasks execute locally via WebAssembly, Canvas API, and client libraries without server queues.',
-              },
-              {
-                icon: Lock,
-                title: 'Privacy-conscious',
-                desc: 'Your local documents and inputs stay on your device. Optional AI calls are clearly labeled.',
+                title: '03. Free core suite',
+                desc: 'No accounts, watermarks, or usage paywalls across all 30 everyday utilities.',
               },
               {
                 icon: ShieldCheck,
-                title: 'Fast results',
-                desc: 'Instant text counts, live calculations, and lazy-loaded tool workspaces keep pages responsive.',
+                title: '04. Lazy-loaded speed',
+                desc: 'Each tool workspace loads on demand so pages open quickly and stay responsive.',
               },
               {
                 icon: Smartphone,
-                title: 'Mobile-friendly',
-                desc: 'Clean touch targets and responsive layouts across phones, tablets, and desktop screens.',
+                title: '05. Touch-ready UI',
+                desc: 'Responsive controls, accessible focus states, and clean dark mode across devices.',
               },
             ].map((item) => {
               const Icon = item.icon;
               return (
                 <div
                   key={item.title}
-                  className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900 p-5"
+                  className="md:col-span-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900 p-5"
                 >
                   <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-blue-200/80 dark:border-blue-800/60 bg-blue-50/80 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400">
                     <Icon className="h-4 w-4" aria-hidden="true" />
@@ -370,11 +431,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="mt-6 divide-y divide-slate-200 dark:divide-slate-800 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
           {HOME_FAQS.map((faq, idx) => {
             const isOpen = openFaqIndex === idx;
+            const panelId = `home-faq-panel-${idx}`;
             return (
               <div key={faq.question}>
                 <button
                   type="button"
                   aria-expanded={isOpen}
+                  aria-controls={panelId}
                   onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
                   className="flex w-full items-center justify-between gap-4 p-5 text-left hover:bg-blue-50/40 dark:hover:bg-slate-800/40 transition-colors"
                 >
@@ -385,7 +448,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                  <div
+                    id={panelId}
+                    role="region"
+                    className="px-5 pb-5 text-sm leading-relaxed text-slate-600 dark:text-slate-400"
+                  >
                     {faq.answer}
                   </div>
                 )}

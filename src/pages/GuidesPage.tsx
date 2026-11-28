@@ -4,6 +4,7 @@ import { getToolBySlug } from '../data/tools';
 import { AdPlacement } from '../components/AdPlacement';
 import { SeoHead } from '../components/SeoHead';
 import { ToolCard } from '../components/ToolCard';
+import { getSiteOrigin } from '../utils/siteOrigin';
 
 interface GuidesPageProps {
   slug?: string;
@@ -109,7 +110,7 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
   const relatedTools = guide.relatedToolSlugs
     .map((s) => getToolBySlug(s))
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://tasklume.vercel.app';
+  const origin = getSiteOrigin();
 
   return (
     <article className="mx-auto max-w-4xl px-4 sm:px-6 py-10 space-y-10">
@@ -125,7 +126,7 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
             description: guide.summary,
             image: `${origin}/og-image.jpg`,
             datePublished: '2026-11-01',
-            dateModified: '2026-11-24',
+            dateModified: '2026-11-28',
             mainEntityOfPage: {
               '@type': 'WebPage',
               '@id': `${origin}/guide/${guide.slug}`,

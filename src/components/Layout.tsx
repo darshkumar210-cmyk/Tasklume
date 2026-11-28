@@ -56,8 +56,15 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 pb-16 md:pb-0">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
+
       {/* Top Bar: sticky on desktop; compact static header on phones so mobile bottom tab bar stays within 15% sticky budget */}
-      <header className="relative md:sticky md:top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md">
+      <header className="relative md:sticky md:top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md">
         <div className="mx-auto flex h-14 sm:h-16 max-w-6xl items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6">
           {/* Zone 1: Brand mark & wordmark */}
           <a
@@ -76,12 +83,14 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
               { label: 'All Tools', path: '/tools' },
               { label: 'Categories', path: '/#categories' },
               { label: 'Guides', path: '/guide' },
+              { label: 'About', path: '/about' },
             ].map((item) => {
               const active = item.path === '/#categories' ? pathname.startsWith('/tools/') : isActive(item.path);
               return (
                 <a
                   key={item.path}
                   href={item.path}
+                  aria-current={active ? 'page' : undefined}
                   onClick={(e) => handleNavClick(e, item.path)}
                   className={`whitespace-nowrap shrink-0 transition-colors hover:text-blue-600 dark:hover:text-blue-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 rounded ${
                     active
@@ -101,7 +110,8 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
               type="button"
               onClick={() => setSearchModalOpen(true)}
               aria-label="Open tool search"
-              className="inline-flex min-h-[44px] min-w-[44px] sm:min-w-0 sm:h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-900 px-3 text-xs font-medium text-slate-600 dark:text-slate-300 hover:border-blue-500/70 dark:hover:border-blue-500/60 hover:bg-blue-50/40 dark:hover:bg-slate-800 hover:text-blue-700 dark:hover:text-blue-300 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              title="Search tools (⌘K)"
+              className="inline-flex min-h-[44px] min-w-[44px] sm:min-w-0 sm:h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-900 px-3 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-blue-500/70 dark:hover:border-blue-500/60 hover:bg-blue-50/40 dark:hover:bg-slate-800 hover:text-blue-700 dark:hover:text-blue-300 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             >
               <Search className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
               <span className="hidden sm:inline">Search</span>
@@ -124,8 +134,9 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              title={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
-              className="inline-flex md:hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 shrink-0"
+              className="inline-flex md:hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
             </button>
@@ -149,6 +160,7 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
               <a
                 key={item.path}
                 href={item.path}
+                aria-current={isActive(item.path) ? 'page' : undefined}
                 onClick={(e) => handleNavClick(e, item.path)}
                 className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900"
               >
@@ -160,7 +172,9 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1">{children}</main>
+      <main id="main-content" className="flex-1 focus:outline-none">
+        {children}
+      </main>
 
       {/* Footer */}
       <footer className="mt-16 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
@@ -303,6 +317,7 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
         <div className="grid grid-cols-4 h-14 items-center">
           <a
             href="/"
+            aria-current={pathname === '/' ? 'page' : undefined}
             onClick={(e) => handleNavClick(e, '/')}
             className={`flex h-full flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
               pathname === '/'
@@ -315,6 +330,7 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
           </a>
           <a
             href="/tools"
+            aria-current={pathname.startsWith('/tools') || pathname.startsWith('/tool/') ? 'page' : undefined}
             onClick={(e) => handleNavClick(e, '/tools')}
             className={`flex h-full flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
               pathname.startsWith('/tools') || pathname.startsWith('/tool/')
@@ -328,6 +344,7 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
           <button
             type="button"
             onClick={() => setSearchModalOpen(true)}
+            aria-label="Search tools"
             className={`flex h-full flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
               searchModalOpen
                 ? 'text-blue-600 dark:text-blue-400 font-semibold'
@@ -339,6 +356,7 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
           </button>
           <a
             href="/contact"
+            aria-current={pathname === '/contact' ? 'page' : undefined}
             onClick={(e) => handleNavClick(e, '/contact')}
             className={`flex h-full flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
               pathname === '/contact'

@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { getSiteOrigin } from '../utils/siteOrigin';
 
 interface SeoHeadProps {
   title: string;
@@ -13,10 +14,11 @@ export function SeoHead({ title, description, path, jsonLd, noIndex = false }: S
     const fullTitle = title.includes('Tasklume') ? title : `${title} – Tasklume`;
     document.title = fullTitle;
 
-    const origin = window.location.origin;
+    const origin = getSiteOrigin();
     const cleanPath = path.startsWith('/') ? path : `/${path}`;
-    const canonicalUrl = `${origin}${cleanPath}`;
-    const ogImageUrl = `${origin}/og-image.jpg`;
+    const normalizedPath = cleanPath.length > 1 && cleanPath.endsWith('/') ? cleanPath.slice(0, -1) : cleanPath;
+    const canonicalUrl = origin ? `${origin}${normalizedPath}` : normalizedPath;
+    const ogImageUrl = origin ? `${origin}/og-image.jpg` : '/og-image.jpg';
 
     const setMeta = (selector: string, attrName: 'name' | 'property', attrVal: string, content: string) => {
       let el = document.querySelector<HTMLMetaElement>(selector);
@@ -64,12 +66,13 @@ export function SeoHead({ title, description, path, jsonLd, noIndex = false }: S
       return;
     }
 
+    const siteRoot = origin ? `${origin}/` : '/';
     const webSiteLd: Record<string, unknown> = {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: 'Tasklume',
       alternateName: ['Tasklume Tools'],
-      url: `${origin}/`,
+      url: siteRoot,
       potentialAction: {
         '@type': 'SearchAction',
         target: `${origin}/tools?q={search_term_string}`,
@@ -81,8 +84,8 @@ export function SeoHead({ title, description, path, jsonLd, noIndex = false }: S
       '@context': 'https://schema.org',
       '@type': 'Organization',
       name: 'Tasklume',
-      url: `${origin}/`,
-      logo: `${origin}/icon-512.png`,
+      url: siteRoot,
+      logo: origin ? `${origin}/icon-512.png` : '/icon-512.png',
     };
 
     const extraLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
