@@ -1,3 +1,5 @@
+import { DEFAULT_SITE_URL } from '../data/siteRoutes';
+
 export function getSiteOrigin(): string {
   const configured = import.meta.env.VITE_SITE_URL?.trim();
   if (configured) {
@@ -7,15 +9,11 @@ export function getSiteOrigin(): string {
         return parsed.origin;
       }
     } catch {
-      // Fall back to window.location.origin
+      // Fall back to default canonical site URL
     }
   }
 
-  if (typeof window !== 'undefined' && window.location?.origin) {
-    return window.location.origin;
-  }
-
-  return '';
+  return DEFAULT_SITE_URL;
 }
 
 export function getContactEmail(): string {

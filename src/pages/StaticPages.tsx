@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2, ChevronRight, Loader2, Lock, Mail, Send, ShieldCheck, Sparkles } from 'lucide-react';
-import { SeoHead } from '../components/SeoHead';
+import { useI18n } from '../context/I18nContext';
+import { SeoHead, formatSeoDescription } from '../components/SeoHead';
 import { getContactEmail, getSiteOrigin } from '../utils/siteOrigin';
 
 interface StaticPageProps {
@@ -8,6 +9,7 @@ interface StaticPageProps {
 }
 
 function Breadcrumb({ label, onNavigate }: { label: string; onNavigate: (p: string) => void }) {
+  const { t } = useI18n();
   return (
     <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
       <a
@@ -18,7 +20,7 @@ function Breadcrumb({ label, onNavigate }: { label: string; onNavigate: (p: stri
         }}
         className="hover:text-blue-600 dark:hover:text-blue-400"
       >
-        Home
+        {t('nav.home')}
       </a>
       <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
       <span className="font-semibold text-slate-900 dark:text-slate-100">{label}</span>
@@ -106,6 +108,7 @@ export function AboutPage({ onNavigate }: StaticPageProps) {
 }
 
 export function ContactPage({ onNavigate }: StaticPageProps) {
+  const { t } = useI18n();
   const defaultRecipient = getContactEmail();
   const origin = getSiteOrigin();
   const [name, setName] = useState('');
@@ -211,12 +214,12 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
           ],
         }}
       />
-      <Breadcrumb label="Contact" onNavigate={onNavigate} />
+      <Breadcrumb label={t('nav.contact')} onNavigate={onNavigate} />
 
       <header className="space-y-2">
-        <h1 className="font-display text-3xl font-bold text-slate-900 dark:text-white">Contact us</h1>
+        <h1 className="font-display text-3xl font-bold text-slate-900 dark:text-white">{t('contact.title')}</h1>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
-          Have a tool suggestion, bug report, or question about how Tasklume processes data? Send us a message below or email{' '}
+          {t('contact.subtitle')}{' '}
           <a
             href={`mailto:${defaultRecipient}`}
             className="font-semibold text-blue-600 dark:text-blue-400 hover:underline"
@@ -231,12 +234,16 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
         <div className="rounded-xl border border-blue-200 dark:border-blue-900/60 bg-blue-50/70 dark:bg-blue-950/30 p-6 space-y-3">
           <div className="flex items-center gap-2.5 text-base font-semibold text-slate-900 dark:text-white">
             <CheckCircle2 className="h-5 w-5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-            <span>{submittedResult.emailSent ? `Email sent to ${submittedResult.recipient}` : 'Message received'}</span>
+            <span>
+              {submittedResult.emailSent
+                ? t('contact.sentTo', { recipient: submittedResult.recipient })
+                : t('contact.received')}
+            </span>
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-300">
             {submittedResult.emailSent
-              ? `Your message was delivered to ${submittedResult.recipient}.`
-              : `Your message has been recorded on the server. Email delivery (RESEND_API_KEY) is not configured yet—you can also open your email app below to send straight to ${submittedResult.recipient}.`}
+              ? t('contact.sentTo', { recipient: submittedResult.recipient })
+              : t('contact.savedNotice', { recipient: submittedResult.recipient })}
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
             {!submittedResult.emailSent && (
@@ -245,7 +252,7 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
                 className="inline-flex w-full sm:w-auto min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-semibold text-white transition-colors"
               >
                 <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                Open Email to {submittedResult.recipient}
+                {t('contact.openEmail', { recipient: submittedResult.recipient })}
               </a>
             )}
             <button
@@ -253,7 +260,7 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
               onClick={() => setSubmittedResult(null)}
               className="inline-flex min-h-[44px] items-center text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
             >
-              Send another message
+              {t('contact.sendAnother')}
             </button>
           </div>
         </div>
@@ -280,7 +287,7 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
-              Name (optional)
+              {t('contact.name')}
               <input
                 type="text"
                 value={name}
@@ -291,7 +298,7 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
               />
             </label>
             <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
-              Email (optional, for replies)
+              {t('contact.email')}
               <input
                 type="email"
                 value={email}
@@ -304,7 +311,7 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
           </div>
 
           <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
-            Subject
+            {t('contact.subject')}
             <input
               type="text"
               required
@@ -319,7 +326,7 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
 
           <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
             <div className="flex items-center justify-between">
-              <span>Message</span>
+              <span>{t('contact.message')}</span>
               <span className="text-[11px] text-slate-400 tabular-nums">{message.length} / 4000</span>
             </div>
             <textarea
@@ -346,7 +353,7 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
             className="inline-flex w-full sm:w-auto min-h-[44px] items-center justify-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors disabled:opacity-50"
           >
             {submitting ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Send className="h-4 w-4" aria-hidden="true" />}
-            {submitting ? 'Sending...' : 'Send Message'}
+            {submitting ? t('contact.sending') : t('contact.send')}
           </button>
         </form>
       )}
@@ -355,12 +362,24 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
 }
 
 export function PrivacyPolicyPage({ onNavigate }: StaticPageProps) {
+  const origin = getSiteOrigin();
   return (
     <div className="mx-auto max-w-4xl px-4 sm:px-6 py-10 space-y-8">
       <SeoHead
         title="Privacy Policy – Tasklume"
-        description="Read how Tasklume handles browser-local file processing, optional server AI requests, and anonymized telemetry."
+        description={formatSeoDescription(
+          'Read how Tasklume handles browser-local file processing, optional server AI requests, and anonymized telemetry.',
+          'Your files remain private on your device.',
+        )}
         path="/privacy-policy"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+            { '@type': 'ListItem', position: 2, name: 'Privacy Policy', item: `${origin}/privacy-policy` },
+          ],
+        }}
       />
       <Breadcrumb label="Privacy Policy" onNavigate={onNavigate} />
 
@@ -394,12 +413,24 @@ export function PrivacyPolicyPage({ onNavigate }: StaticPageProps) {
 }
 
 export function TermsPage({ onNavigate }: StaticPageProps) {
+  const origin = getSiteOrigin();
   return (
     <div className="mx-auto max-w-4xl px-4 sm:px-6 py-10 space-y-8">
       <SeoHead
         title="Terms of Service – Tasklume"
-        description="Terms governing the use of Tasklume's free online utilities."
+        description={formatSeoDescription(
+          "Terms governing the use of Tasklume's free online utilities for personal, educational, and commercial workflows.",
+          'No accounts or software downloads needed.',
+        )}
         path="/terms"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+            { '@type': 'ListItem', position: 2, name: 'Terms', item: `${origin}/terms` },
+          ],
+        }}
       />
       <Breadcrumb label="Terms" onNavigate={onNavigate} />
 
@@ -433,12 +464,24 @@ export function TermsPage({ onNavigate }: StaticPageProps) {
 }
 
 export function DisclaimerPage({ onNavigate }: StaticPageProps) {
+  const origin = getSiteOrigin();
   return (
     <div className="mx-auto max-w-4xl px-4 sm:px-6 py-10 space-y-8">
       <SeoHead
         title="Disclaimer – Tasklume"
-        description="Accuracy, calculation, and informational disclaimer for Tasklume utilities."
+        description={formatSeoDescription(
+          'Accuracy, calculation, and informational disclaimer for Tasklume browser utilities and optional AI helpers.',
+          'Verify critical outputs before official filings.',
+        )}
         path="/disclaimer"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+            { '@type': 'ListItem', position: 2, name: 'Disclaimer', item: `${origin}/disclaimer` },
+          ],
+        }}
       />
       <Breadcrumb label="Disclaimer" onNavigate={onNavigate} />
 
@@ -460,12 +503,24 @@ export function DisclaimerPage({ onNavigate }: StaticPageProps) {
 }
 
 export function CookiesPage({ onNavigate }: StaticPageProps) {
+  const origin = getSiteOrigin();
   return (
     <div className="mx-auto max-w-4xl px-4 sm:px-6 py-10 space-y-8">
       <SeoHead
         title="Cookie & Local Storage Policy – Tasklume"
-        description="How Tasklume uses browser localStorage for theme preference and saved tools without tracking cookies."
+        description={formatSeoDescription(
+          'How Tasklume uses browser localStorage for theme preference and saved tools without tracking cookies.',
+          'Privacy-conscious client storage explained.',
+        )}
         path="/cookies"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+            { '@type': 'ListItem', position: 2, name: 'Cookies', item: `${origin}/cookies` },
+          ],
+        }}
       />
       <Breadcrumb label="Cookies" onNavigate={onNavigate} />
 

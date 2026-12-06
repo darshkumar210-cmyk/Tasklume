@@ -1,6 +1,7 @@
 # Robots.txt for Tasklume
-# Note: In production, src/worker.ts dynamically serves /robots.txt with the live Sitemap URL.
 User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /admin
+
+Sitemap: https://tasklume-ashen.vercel.app/sitemap.xml

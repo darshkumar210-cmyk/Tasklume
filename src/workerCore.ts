@@ -742,7 +742,7 @@ export async function handleWorkerApiOrSeo(request: Request, env: WorkerEnv): Pr
   const method = request.method.toUpperCase();
 
   if (pathname === '/robots.txt' && (method === 'GET' || method === 'HEAD')) {
-    const baseUrl = resolveSiteBaseUrl(env.APP_URL, url.origin);
+    const baseUrl = resolveSiteBaseUrl(env.APP_URL);
     return new Response(method === 'HEAD' ? null : buildRobotsTxt(baseUrl), {
       status: 200,
       headers: {
@@ -754,7 +754,7 @@ export async function handleWorkerApiOrSeo(request: Request, env: WorkerEnv): Pr
   }
 
   if (pathname === '/sitemap.xml' && (method === 'GET' || method === 'HEAD')) {
-    const baseUrl = resolveSiteBaseUrl(env.APP_URL, url.origin);
+    const baseUrl = resolveSiteBaseUrl(env.APP_URL);
     return new Response(method === 'HEAD' ? null : buildSitemapXml(baseUrl), {
       status: 200,
       headers: {

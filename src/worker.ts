@@ -161,7 +161,7 @@ export default {
     let finalResponse = applySecurityAndCacheHeaders(assetResponse, url.pathname, isHtml);
 
     if (isHtml && request.method.toUpperCase() === 'GET') {
-      const baseUrl = resolveSiteBaseUrl(env.APP_URL, url.origin);
+      const baseUrl = resolveSiteBaseUrl(env.APP_URL);
       const verification = env.GOOGLE_SITE_VERIFICATION?.trim();
       finalResponse = rewriteHtmlMetadata(finalResponse, baseUrl, url.pathname, verification);
     }

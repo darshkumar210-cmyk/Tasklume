@@ -3,13 +3,13 @@ import {
   AlertCircle,
   ArrowRight,
   Check,
-  CheckCircle2,
   Copy,
   FileText,
   Info,
   Loader2,
   Sparkles,
 } from 'lucide-react';
+import { useI18n } from '../../context/I18nContext';
 import { getToolBySlug } from '../../data/tools';
 import { copyToClipboard, reportToolEvent } from '../../utils/format';
 import { searchTools } from '../../utils/search';
@@ -76,6 +76,7 @@ async function safeParseJson<T = Record<string, unknown>>(res: Response): Promis
 }
 
 export default function AiAssistantTool({ slug, onNavigate }: AiAssistantToolProps) {
+  const { t } = useI18n();
   const isDiscovery = slug === 'ai-task-discoverer';
   const [text, setText] = useState('');
   const [style, setStyle] = useState(
@@ -260,52 +261,10 @@ export default function AiAssistantTool({ slug, onNavigate }: AiAssistantToolPro
 
   return (
     <div className="space-y-5">
-      {/* Provider Routing Status Strip */}
-      {aiStatus.checked && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-blue-200/70 dark:border-blue-900/50 bg-blue-50/40 dark:bg-blue-950/20 px-4 py-3 text-xs">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-slate-600 dark:text-slate-300">
-            <span className="font-semibold text-slate-900 dark:text-slate-100">
-              AI Routing:
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              {aiStatus.providers.groq ? (
-                <CheckCircle2 className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-              ) : (
-                <Info className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
-              )}
-              <span>
-               Primary: <strong>Groq Cloud ({aiStatus.groqModel || 'openai/gpt-oss-120b'})</strong>{' '}
-                {aiStatus.providers.groq ? '(Ready)' : '(Key not set)'}
-              </span>
-            </span>
-            <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
-            <span className="inline-flex items-center gap-1.5">
-              {aiStatus.providers.gemini ? (
-                <CheckCircle2 className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-              ) : (
-                <Info className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
-              )}
-              <span>
-                Failover: <strong>Google Gemini</strong> {aiStatus.providers.gemini ? '(Ready)' : '(Key not set)'}
-              </span>
-            </span>
-          </div>
-
-          <span className="text-[11px] text-slate-500 dark:text-slate-400">
-            Auto-switches on rate limits or errors
-          </span>
-        </div>
-      )}
-
       {aiStatus.checked && !aiStatus.available && (
-        <div className="flex items-start gap-3 rounded-xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/70 dark:bg-amber-950/30 p-4 text-xs text-amber-900 dark:text-amber-200">
-          <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          <div>
-            <p className="font-semibold">No AI server provider key is configured</p>
-            <p className="mt-1 text-amber-800 dark:text-amber-300">
-              Configure <code className="font-mono">GROQ_API_KEY</code> (primary) and/or <code className="font-mono">GEMINI_API_KEY</code> (failover) in server Secrets to activate AI helpers. All 30 core PDF, image, text, calculator, and developer tools remain 100% functional without any API key.
-            </p>
-          </div>
+        <div className="flex items-start gap-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/60 px-4 py-3 text-xs text-slate-600 dark:text-slate-300">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+          <p>{t('ai.optionalNotice')}</p>
         </div>
       )}
 
@@ -314,7 +273,7 @@ export default function AiAssistantTool({ slug, onNavigate }: AiAssistantToolPro
         <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
           {!isDiscovery && (
             <label className="flex flex-1 sm:flex-initial items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
-              Style:
+              {t('ai.style')}:
               <select
                 value={style}
                 onChange={(e) => setStyle(e.target.value)}
@@ -330,13 +289,13 @@ export default function AiAssistantTool({ slug, onNavigate }: AiAssistantToolPro
           )}
 
           <label className="flex flex-1 sm:flex-initial items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300">
-            Provider:
+            {t('ai.provider')}:
             <select
               value={provider}
               onChange={(e) => setProvider(e.target.value as 'auto' | 'groq' | 'gemini')}
               className="min-h-[40px] flex-1 sm:flex-initial rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 text-xs text-slate-900 dark:text-slate-100 focus:border-blue-600 focus:outline-none"
             >
-              <option value="auto">Auto (Groq primary → Gemini failover)</option>
+              <option value="auto">{t('ai.providerAuto')}</option>
               <option value="groq">Groq Cloud (GPT-OSS-120B)</option>
               <option value="gemini">Google Gemini</option>
             </select>
@@ -350,7 +309,7 @@ export default function AiAssistantTool({ slug, onNavigate }: AiAssistantToolPro
             className="inline-flex min-h-[44px] flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
           >
             <FileText className="h-3.5 w-3.5" aria-hidden="true" />
-            Sample
+            {t('ai.sample')}
           </button>
 
           <button
@@ -360,7 +319,7 @@ export default function AiAssistantTool({ slug, onNavigate }: AiAssistantToolPro
             className="inline-flex min-h-[44px] flex-[2] sm:flex-initial items-center justify-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500 px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors disabled:opacity-50"
           >
             {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />}
-            {loading ? 'Processing...' : ACTION_LABELS[slug]}
+            {loading ? t('ai.processing') : ACTION_LABELS[slug]}
           </button>
         </div>
       </div>
@@ -370,11 +329,7 @@ export default function AiAssistantTool({ slug, onNavigate }: AiAssistantToolPro
         onChange={(e) => setText(e.target.value)}
         rows={isDiscovery ? 4 : 8}
         maxLength={isDiscovery ? 500 : 25000}
-        placeholder={
-          isDiscovery
-            ? 'Describe your goal (e.g., "I need to combine two invoices and turn page 2 into a PNG")...'
-            : 'Paste your text here (processed securely via server-side API route with Groq primary & Gemini failover)...'
-        }
+        placeholder={isDiscovery ? t('ai.discoverPlaceholder') : t('ai.textPlaceholder')}
         aria-label="AI tool input"
         className="w-full rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 p-4 text-sm leading-relaxed text-slate-900 dark:text-slate-100 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
       />
@@ -393,9 +348,9 @@ export default function AiAssistantTool({ slug, onNavigate }: AiAssistantToolPro
         <div className="space-y-2.5 rounded-xl border border-blue-200 dark:border-blue-900/60 bg-blue-50/45 dark:bg-blue-950/25 p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-              Result
-              {usedProvider ? ` · via ${PROVIDER_LABELS[usedProvider] || usedProvider}` : ''}
-              {fallbackUsed ? ' (automatic failover)' : ''}
+              {t('ai.result')}
+              {usedProvider ? ` · ${PROVIDER_LABELS[usedProvider] || usedProvider}` : ''}
+              {fallbackUsed ? ' (failover)' : ''}
             </span>
             <button
               type="button"
@@ -403,7 +358,7 @@ export default function AiAssistantTool({ slug, onNavigate }: AiAssistantToolPro
               className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-slate-900 dark:bg-white px-3 py-1.5 text-xs font-semibold text-white dark:text-slate-900"
             >
               {copied ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
-              {copied ? 'Copied' : 'Copy'}
+              {copied ? t('ai.copied') : t('ai.copy')}
             </button>
           </div>
           <div className="whitespace-pre-wrap text-sm leading-relaxed text-slate-900 dark:text-slate-100">
@@ -415,9 +370,9 @@ export default function AiAssistantTool({ slug, onNavigate }: AiAssistantToolPro
       {isDiscovery && recommendations.length > 0 && (
         <div className="space-y-3">
           <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-            Recommended Tools
-            {usedProvider ? ` · routed via ${PROVIDER_LABELS[usedProvider] || usedProvider}` : ''}
-            {fallbackUsed ? ' (automatic failover)' : ''}
+            {t('ai.recommended')}
+            {usedProvider ? ` · ${PROVIDER_LABELS[usedProvider] || usedProvider}` : ''}
+            {fallbackUsed ? ' (failover)' : ''}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {recommendations.map((rec) => {
@@ -440,7 +395,7 @@ export default function AiAssistantTool({ slug, onNavigate }: AiAssistantToolPro
                     <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">{rec.reason}</p>
                   </div>
                   <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400">
-                    Open tool <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    {t('ai.openTool')} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                 </a>
               );

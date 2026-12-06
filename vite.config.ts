@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import path from 'node:path';
 import { type Plugin, defineConfig, loadEnv } from 'vite';
-import { resolveSiteBaseUrl } from './src/data/siteRoutes.ts';
+import { DEFAULT_SITE_URL, resolveSiteBaseUrl } from './src/data/siteRoutes.ts';
 import { type WorkerEnv, handleWorkerApiOrSeo } from './src/workerCore.ts';
 
 function nodeRequestToWebRequest(req: IncomingMessage): Promise<Request> {
@@ -136,13 +136,9 @@ function tasklumeHtmlSeoPlugin(envMap: Record<string, string>): Plugin {
   return {
     name: 'tasklume-html-seo',
     transformIndexHtml(html) {
-      let result = html;
-      if (configuredSiteUrl) {
-        result = result
-          .replace(/__TASKLUME_SITE_URL__/g, configuredSiteUrl)
-          .replace('href="/"', `href="${configuredSiteUrl}/"`);
-      } else {
-        result = result.replace(/__TASKLUME_SITE_URL__/g, '');
+      let result = html.replace(/__TASKLUME_SITE_URL__/g, configuredSiteUrl || DEFAULT_SITE_URL);
+      if (configuredSiteUrl && configuredSiteUrl !== DEFAULT_SITE_URL) {
+        result = result.split(DEFAULT_SITE_URL).join(configuredSiteUrl);
       }
 
       if (verificationToken) {

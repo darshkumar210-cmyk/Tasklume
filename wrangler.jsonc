@@ -17,10 +17,7 @@
     "enabled": true
   },
   "vars": {
-    "APP_URL": "",
-    "CONTACT_RECIPIENT_EMAIL": "darshkumar210@gmail.com",
-    "GROQ_MODEL": "openai/gpt-oss-120b",
-    "RESEND_FROM_EMAIL": "",
-    "GOOGLE_SITE_VERIFICATION": ""
+    "APP_URL": "https://tasklume-ashen.vercel.app",
+    "CONTACT_RECIPIENT_EMAIL": "darshkumar210@gmail.com"
   }
 }

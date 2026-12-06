@@ -86,7 +86,6 @@ export const TOOLS: ToolDefinition[] = [
     category: 'pdf',
     processingMode: 'local',
     popular: true,
-    recent: true,
     keywords: ['compress pdf', 'reduce pdf size', 'shrink pdf', 'optimize pdf'],
     synonyms: ['shrink', 'smaller pdf', 'reduce size', 'minify', 'optimize'],
     instructions: [
@@ -163,7 +162,6 @@ export const TOOLS: ToolDefinition[] = [
     shortDescription: 'Visually reorder, rotate, and delete PDF pages before exporting.',
     category: 'pdf',
     processingMode: 'local',
-    recent: true,
     keywords: ['reorder pdf', 'rotate pdf', 'delete pdf pages', 'organize pdf'],
     synonyms: ['rearrange', 'sort pages', 'turn', 'flip', 'remove page'],
     instructions: [
@@ -357,7 +355,6 @@ export const TOOLS: ToolDefinition[] = [
     shortDescription: 'Crop images interactively with custom drag handles and aspect ratio presets.',
     category: 'image',
     processingMode: 'local',
-    recent: true,
     keywords: ['crop image', 'trim photo', 'cut image', 'aspect ratio crop'],
     synonyms: ['trim', 'cut photo', 'square crop', 'frame'],
     instructions: [
@@ -1140,7 +1137,6 @@ export const TOOLS: ToolDefinition[] = [
     shortDescription: 'Condense long articles, notes, or meeting transcripts into clear bullet points or briefs.',
     category: 'ai',
     processingMode: 'server-ai',
-    recent: true,
     keywords: ['ai summarize', 'tldr generator', 'condense text', 'summary'],
     synonyms: ['tldr', 'executive summary', 'key takeaways', 'shorten article'],
     instructions: [
@@ -1285,7 +1281,6 @@ export const TOOLS: ToolDefinition[] = [
     shortDescription: 'Describe your digital goal in plain language to get matched with the right Tasklume tools.',
     category: 'ai',
     processingMode: 'server-ai',
-    recent: true,
     keywords: ['find tool', 'task discovery', 'recommend tool', 'workflow finder'],
     synonyms: ['what tool', 'help me choose', 'smart router', 'suggest tool'],
     instructions: [

@@ -5,7 +5,7 @@ import { copyToClipboard } from '../../utils/format';
 export default function UrlEncoderTool() {
   const [mode, setMode] = useState<'encode' | 'decode'>('decode');
   const [scope, setScope] = useState<'component' | 'full'>('component');
-  const [input, setInput] = useState('https://tasklume.app/tools?q=merge%20pdf%20%26%20compress&lang=en');
+  const [input, setInput] = useState('https://tasklume-ashen.vercel.app/tools?q=merge%20pdf%20%26%20compress&lang=en');
   const [copied, setCopied] = useState(false);
 
   const result = useMemo(() => {

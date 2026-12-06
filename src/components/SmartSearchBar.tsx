@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
+import { useI18n } from '../context/I18nContext';
 import { searchTools } from '../utils/search';
-import { getCategoryBySlug } from '../data/categories';
 import { CategoryIcon } from './CategoryIcon';
 
 interface SmartSearchBarProps {
@@ -21,15 +21,17 @@ const EXAMPLE_QUERIES = [
 
 export function SmartSearchBar({
   onNavigate,
-  placeholder = 'What do you want to accomplish today?',
+  placeholder,
   autoFocus = false,
   onSelectDone,
 }: SmartSearchBarProps) {
+  const { t } = useI18n();
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const resolvedPlaceholder = placeholder || t('search.placeholder');
 
   const matches = useMemo(() => searchTools(query, 7), [query]);
 
@@ -104,8 +106,8 @@ export function SmartSearchBar({
             setOpen(true);
           }}
           onKeyDown={handleKeyDown}
-          placeholder={placeholder}
-          aria-label="Search Tasklume tools"
+          placeholder={resolvedPlaceholder}
+          aria-label={t('search.findTool')}
           aria-expanded={open}
           aria-autocomplete="list"
           className="w-full rounded-xl border border-slate-200/90 dark:border-slate-700/90 bg-white dark:bg-slate-900 py-3.5 pl-12 pr-14 text-base text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 shadow-[0_8px_30px_-10px_rgba(37,99,235,0.18)] focus:border-blue-600 dark:focus:border-blue-400 focus:outline-none focus:ring-4 focus:ring-blue-500/15 transition-shadow"
@@ -117,7 +119,7 @@ export function SmartSearchBar({
               setQuery('');
               inputRef.current?.focus();
             }}
-            aria-label="Clear search"
+            aria-label={t('search.clear')}
             className="absolute right-1.5 inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -132,7 +134,7 @@ export function SmartSearchBar({
       {/* Quick suggestions when empty on hero */}
       {!query && (
         <div className="mt-3.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
-          <span>Try:</span>
+          <span>{t('search.try')}</span>
           {EXAMPLE_QUERIES.map((example) => (
             <button
               key={example}
@@ -159,7 +161,6 @@ export function SmartSearchBar({
           {matches.length > 0 ? (
             <ul className="divide-y divide-slate-100 dark:divide-slate-800 max-h-[55vh] sm:max-h-96 overflow-y-auto">
               {matches.map((match, index) => {
-                const cat = getCategoryBySlug(match.tool.category);
                 const isActive = index === activeIndex;
                 return (
                   <li key={match.tool.slug} role="option" aria-selected={isActive}>
@@ -182,7 +183,7 @@ export function SmartSearchBar({
                             <span className="truncate">{match.tool.name}</span>
                             <span className="text-xs font-normal text-slate-400">·</span>
                             <span className="text-xs font-normal text-slate-500 dark:text-slate-400 whitespace-nowrap">
-                              {cat?.name}
+                              {t(`cat.${match.tool.category}` as const)}
                             </span>
                           </div>
                           <p className="mt-0.5 truncate text-xs text-slate-600 dark:text-slate-400">
@@ -199,10 +200,10 @@ export function SmartSearchBar({
           ) : (
             <div className="px-4 py-6 text-center">
               <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
-                No direct matches for "{query}"
+                {t('search.noMatches', { query })}
               </p>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Try broader terms like "compress", "json", "date", or browse all 30+ tools.
+                {t('search.noMatchesHint')}
               </p>
               <button
                 type="button"
@@ -213,7 +214,7 @@ export function SmartSearchBar({
                 }}
                 className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
               >
-                Browse All Tools <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                {t('search.browseAll')} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
           )}

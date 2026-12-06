@@ -10,6 +10,7 @@ import {
   Sparkles,
   Zap,
 } from 'lucide-react';
+import { useI18n } from '../context/I18nContext';
 import { useSavedTools } from '../context/SavedToolsContext';
 import { CATEGORIES } from '../data/categories';
 import { GUIDES } from '../data/guides';
@@ -24,41 +25,25 @@ interface HomePageProps {
   onNavigate: (path: string) => void;
 }
 
-const HOME_FAQS = [
-  {
-    question: 'Do I need to install software or create an account to use Tasklume?',
-    answer:
-      'No. Every tool runs directly in your browser without downloads, accounts, or paywalls.',
-  },
-  {
-    question: 'Are my PDFs, images, and text payloads uploaded to a server?',
-    answer:
-      'All 30 core PDF, image, text, calculator, and developer tools run locally inside your browser tab. Only the optional AI tools communicate with a server-side endpoint when you explicitly submit text there.',
-  },
-  {
-    question: 'Will the core tools stop working if AI API keys are unavailable?',
-    answer:
-      'Never. Every PDF, image, text, calculator, and developer tool operates independently without AI APIs.',
-  },
-  {
-    question: 'Can I use Tasklume on my phone or tablet?',
-    answer:
-      'Yes. All tool workspaces, file dropzones, and navigation menus are responsive and touch-friendly.',
-  },
-];
-
 export function HomePage({ onNavigate }: HomePageProps) {
+  const { t } = useI18n();
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const { favorites } = useSavedTools();
   const popularTools = TOOLS.filter((t) => t.popular);
-  const recentTools = TOOLS.filter((t) => t.recent);
   const savedToolItems = favorites
     .map((slug) => getToolBySlug(slug))
-    .filter((t): t is NonNullable<typeof t> => Boolean(t))
+    .filter((toolItem): toolItem is NonNullable<typeof toolItem> => Boolean(toolItem))
     .slice(0, 4);
-  const localCount = TOOLS.filter((t) => t.processingMode === 'local').length;
-  const aiCount = TOOLS.filter((t) => t.processingMode === 'server-ai').length;
+  const localCount = TOOLS.filter((toolItem) => toolItem.processingMode === 'local').length;
+  const aiCount = TOOLS.filter((toolItem) => toolItem.processingMode === 'server-ai').length;
   const origin = getSiteOrigin();
+
+  const homeFaqs = [
+    { question: t('home.faq1Q'), answer: t('home.faq1A') },
+    { question: t('home.faq2Q'), answer: t('home.faq2A') },
+    { question: t('home.faq3Q'), answer: t('home.faq3A') },
+    { question: t('home.faq4Q'), answer: t('home.faq4A') },
+  ];
 
   const navClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     e.preventDefault();
@@ -90,7 +75,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           {
             '@context': 'https://schema.org',
             '@type': 'FAQPage',
-            mainEntity: HOME_FAQS.map((faq) => ({
+            mainEntity: homeFaqs.map((faq) => ({
               '@type': 'Question',
               name: faq.question,
               acceptedAnswer: {
@@ -114,10 +99,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
         />
         <div className="relative mx-auto max-w-4xl px-4 sm:px-6 pt-12 pb-12 sm:pt-20 sm:pb-20 text-center">
           <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.08] tracking-tight text-slate-900 dark:text-white text-balance">
-            Every task. <span className="text-blue-600 dark:text-blue-400">One simple solution.</span>
+            {t('hero.titlePart1')}{' '}
+            <span className="text-blue-600 dark:text-blue-400">{t('hero.titlePart2')}</span>
           </h1>
           <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-            Merge PDFs, compress images, clean text, convert JSON, and run everyday calculations directly in your browser with no accounts or software installs.
+            {t('hero.subtitle')}
           </p>
 
           <div className="mx-auto mt-7 sm:mt-8 max-w-2xl">
@@ -130,7 +116,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               onClick={(e) => navClick(e, '/tools')}
               className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors whitespace-nowrap"
             >
-              Browse all {TOOLS.length} tools
+              {t('hero.browseAll', { count: TOOLS.length })}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
             <a
@@ -139,7 +125,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-500/70 hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap"
             >
               <Sparkles className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-              AI Task Discovery
+              {t('hero.aiDiscover')}
             </a>
           </div>
 
@@ -153,20 +139,20 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 className="inline-flex min-h-[44px] items-center justify-center sm:justify-start gap-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-blue-500/70 dark:hover:border-blue-500/70 hover:bg-blue-50/60 dark:hover:bg-blue-950/35 hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap"
               >
                 <CategoryIcon category={cat.slug} className="h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-blue-400" />
-                <span className="truncate">{cat.name}</span>
+                <span className="truncate">{t(`cat.${cat.slug}` as const)}</span>
               </a>
             ))}
           </div>
 
           {/* Clean unboxed workspace summary bar */}
           <div className="mx-auto mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
-            <span>{localCount} Local Browser Tools</span>
+            <span>{t('hero.localCount', { count: localCount })}</span>
             <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
-            <span>{aiCount} Optional AI Helpers</span>
+            <span>{t('hero.aiCount', { count: aiCount })}</span>
             <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
-            <span>{CATEGORIES.length} Workspaces</span>
+            <span>{t('hero.workspacesCount', { count: CATEGORIES.length })}</span>
             <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
-            <span>No Account Required</span>
+            <span>{t('hero.noAccount')}</span>
           </div>
         </div>
       </section>
@@ -178,7 +164,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="flex items-center gap-2">
               <Bookmark className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
               <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-                Your saved tools
+                {t('home.savedTools')}
               </h2>
             </div>
             <a
@@ -186,7 +172,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               onClick={(e) => navClick(e, '/tools')}
               className="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap"
             >
-              Manage in directory
+              {t('home.manageDirectory')}
             </a>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -202,10 +188,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4">
           <div>
             <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-              Popular tools
+              {t('home.popularTools')}
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Everyday utilities ready in one click, processed locally in your browser.
+              {t('home.popularSubtitle')}
             </p>
           </div>
           <a
@@ -213,7 +199,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             onClick={(e) => navClick(e, '/tools')}
             className="inline-flex min-h-[40px] items-center gap-1 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0 self-start sm:self-auto"
           >
-            View all tools
+            {t('home.viewAllTools')}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
@@ -230,17 +216,19 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 py-14">
           <div className="mb-8">
             <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-              Browse categories
+              {t('home.browseCategories')}
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Focused workspaces across PDFs, images, text, calculations, developer utilities, and optional AI helpers.
+              {t('home.categoriesSubtitle')}
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {CATEGORIES.map((category) => {
-              const count = TOOLS.filter((t) => t.category === category.slug).length;
+              const count = TOOLS.filter((item) => item.category === category.slug).length;
               const href = `/tools/${category.slug}`;
+              const localizedCatName = t(`cat.${category.slug}` as const);
+              const localizedShortName = t(`catShort.${category.slug}` as const);
               return (
                 <a
                   key={category.slug}
@@ -258,11 +246,11 @@ export function HomePage({ onNavigate }: HomePageProps) {
                         <CategoryIcon category={category.slug} className="h-5 w-5" />
                       </div>
                       <span className="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
-                        {count} tools
+                        {t('home.toolsCount', { count })}
                       </span>
                     </div>
                     <h3 className="text-base font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                      {category.name}
+                      {localizedCatName}
                     </h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                       {category.description}
@@ -270,7 +258,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   </div>
 
                   <div className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400">
-                    Open {category.shortName} tools
+                    {t('home.openCategory', { name: localizedShortName })}
                     <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                   </div>
                 </a>
@@ -280,33 +268,15 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* Recently Added Tools */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-14">
-        <div className="mb-6">
-          <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-            Recently added tools
-          </h2>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            New utilities built for visual PDF page editing, cropping, and quick task discovery.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {recentTools.map((tool) => (
-            <ToolCard key={tool.slug} tool={tool} onNavigate={onNavigate} />
-          ))}
-        </div>
-      </section>
-
       {/* Why Tasklume? (Asymmetric 2+3 capability bento) */}
-      <section className="border-y border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/40">
+      <section className="bg-slate-50/30 dark:bg-slate-950">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 py-14">
           <div className="mb-8 max-w-2xl">
             <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-              Why Tasklume?
+              {t('home.whyTitle')}
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Engineered for speed, clarity, and everyday privacy without bloat or dark patterns.
+              {t('home.whySubtitle')}
             </p>
           </div>
 
@@ -316,10 +286,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <Zap className="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 className="mt-4 text-base font-semibold text-slate-900 dark:text-white">
-                01. Local browser execution
+                {t('home.why1Title')}
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                All 30 core PDF, image, text, calculator, and developer utilities run inside your browser using Canvas APIs, Web Workers, and client-side libraries without upload queues.
+                {t('home.why1Desc')}
               </p>
             </div>
 
@@ -328,29 +298,17 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <Lock className="h-5 w-5" aria-hidden="true" />
               </div>
               <h3 className="mt-4 text-base font-semibold text-slate-900 dark:text-white">
-                02. Privacy-conscious architecture
+                {t('home.why2Title')}
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Documents and sensitive text stay on your device for core tools. Optional AI helpers are clearly separated and never block core functionality when unconfigured.
+                {t('home.why2Desc')}
               </p>
             </div>
 
             {[
-              {
-                icon: Sparkles,
-                title: '03. Free core suite',
-                desc: 'No accounts, watermarks, or usage paywalls across all 30 everyday utilities.',
-              },
-              {
-                icon: ShieldCheck,
-                title: '04. Lazy-loaded speed',
-                desc: 'Each tool workspace loads on demand so pages open quickly and stay responsive.',
-              },
-              {
-                icon: Smartphone,
-                title: '05. Touch-ready UI',
-                desc: 'Responsive controls, accessible focus states, and clean dark mode across devices.',
-              },
+              { icon: Sparkles, title: t('home.why3Title'), desc: t('home.why3Desc') },
+              { icon: ShieldCheck, title: t('home.why4Title'), desc: t('home.why4Desc') },
+              { icon: Smartphone, title: t('home.why5Title'), desc: t('home.why5Desc') },
             ].map((item) => {
               const Icon = item.icon;
               return (
@@ -375,10 +333,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-4">
           <div>
             <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-              Helpful guides
+              {t('home.guidesTitle')}
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-              Practical workflows for getting cleaner results from everyday files and data.
+              {t('home.guidesSubtitle')}
             </p>
           </div>
           <a
@@ -386,7 +344,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             onClick={(e) => navClick(e, '/guide')}
             className="inline-flex min-h-[40px] items-center gap-1 text-sm font-semibold text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap shrink-0 self-start sm:self-auto"
           >
-            All guides
+            {t('home.allGuides')}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
@@ -405,7 +363,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                     <span className="capitalize">{guide.category}</span>
                     <span aria-hidden="true">·</span>
-                    <span>{guide.readMinutes} min read</span>
+                    <span>{t('home.minRead', { minutes: guide.readMinutes })}</span>
                   </div>
                   <h3 className="mt-2 text-base font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                     {guide.title}
@@ -415,7 +373,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   </p>
                 </div>
                 <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400">
-                  Read guide <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  {t('home.readGuide')} <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
               </a>
             );
@@ -426,10 +384,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* Interactive Accordion FAQs */}
       <section className="mx-auto max-w-4xl px-4 sm:px-6 pb-8 pt-4">
         <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-          Frequently asked questions
+          {t('home.faqTitle')}
         </h2>
         <div className="mt-6 divide-y divide-slate-200 dark:divide-slate-800 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
-          {HOME_FAQS.map((faq, idx) => {
+          {homeFaqs.map((faq, idx) => {
             const isOpen = openFaqIndex === idx;
             const panelId = `home-faq-panel-${idx}`;
             return (

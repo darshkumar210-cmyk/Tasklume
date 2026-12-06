@@ -5,16 +5,49 @@ interface SeoHeadProps {
   title: string;
   description: string;
   path: string;
+  ogType?: 'website' | 'article';
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
   noIndex?: boolean;
 }
 
-export function SeoHead({ title, description, path, jsonLd, noIndex = false }: SeoHeadProps) {
+export function formatSeoDescription(base: string, extension?: string): string {
+  const clean = base.replace(/\s+/g, ' ').trim();
+  if (clean.length >= 120 && clean.length <= 160) {
+    return clean;
+  }
+
+  if (clean.length < 120 && extension) {
+    const combined = `${clean}${clean.endsWith('.') ? '' : '.'} ${extension.trim()}`;
+    if (combined.length <= 160) {
+      return combined;
+    }
+    const sliced = combined.slice(0, 157);
+    const lastSpace = sliced.lastIndexOf(' ');
+    return `${lastSpace > 100 ? sliced.slice(0, lastSpace) : sliced}...`;
+  }
+
+  if (clean.length > 160) {
+    const sliced = clean.slice(0, 157);
+    const lastSpace = sliced.lastIndexOf(' ');
+    return `${lastSpace > 100 ? sliced.slice(0, lastSpace) : sliced}...`;
+  }
+
+  return clean;
+}
+
+export function SeoHead({
+  title,
+  description,
+  path,
+  ogType = 'website',
+  jsonLd,
+  noIndex = false,
+}: SeoHeadProps) {
   useEffect(() => {
     const fullTitle = title.includes('Tasklume') ? title : `${title} – Tasklume`;
     document.title = fullTitle;
 
-    const origin = getSiteOrigin();
+    const origin = getSiteOrigin().replace(/\/$/, '');
     const cleanPath = path.startsWith('/') ? path : `/${path}`;
     const normalizedPath = cleanPath.length > 1 && cleanPath.endsWith('/') ? cleanPath.slice(0, -1) : cleanPath;
     const canonicalUrl = origin ? `${origin}${normalizedPath}` : normalizedPath;
@@ -40,11 +73,13 @@ export function SeoHead({ title, description, path, jsonLd, noIndex = false }: S
         : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     );
     setMeta('meta[name="application-name"]', 'name', 'application-name', 'Tasklume');
+    setMeta('meta[property="og:type"]', 'property', 'og:type', ogType);
     setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'Tasklume');
     setMeta('meta[property="og:title"]', 'property', 'og:title', fullTitle);
     setMeta('meta[property="og:description"]', 'property', 'og:description', description);
     setMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
     setMeta('meta[property="og:image"]', 'property', 'og:image', ogImageUrl);
+    setMeta('meta[name="twitter:url"]', 'name', 'twitter:url', canonicalUrl);
     setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', fullTitle);
     setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
     setMeta('meta[name="twitter:image"]', 'name', 'twitter:image', ogImageUrl);
@@ -94,7 +129,7 @@ export function SeoHead({ title, description, path, jsonLd, noIndex = false }: S
     script.type = 'application/ld+json';
     script.textContent = JSON.stringify([webSiteLd, orgLd, ...extraLd]);
     document.head.appendChild(script);
-  }, [title, description, path, jsonLd, noIndex]);
+  }, [title, description, path, ogType, jsonLd, noIndex]);
 
   return null;
 }

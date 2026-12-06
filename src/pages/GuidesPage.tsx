@@ -1,8 +1,9 @@
 import { ChevronRight } from 'lucide-react';
+import { useI18n } from '../context/I18nContext';
 import { GUIDES, getGuideBySlug } from '../data/guides';
 import { getToolBySlug } from '../data/tools';
 import { AdPlacement } from '../components/AdPlacement';
-import { SeoHead } from '../components/SeoHead';
+import { SeoHead, formatSeoDescription } from '../components/SeoHead';
 import { ToolCard } from '../components/ToolCard';
 import { getSiteOrigin } from '../utils/siteOrigin';
 
@@ -12,12 +13,16 @@ interface GuidesPageProps {
 }
 
 export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
+  const { t } = useI18n();
   if (!slug) {
     return (
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10 space-y-8">
         <SeoHead
           title="Helpful Productivity & File Guides – Tasklume"
-          description="Practical guides on PDF privacy, image optimization, text cleanup, JSON-to-CSV conversions, and everyday calculations."
+          description={formatSeoDescription(
+            'Practical guides on PDF privacy, image optimization, text cleanup, JSON-to-CSV conversions, and everyday calculations.',
+            'Step-by-step browser tips on Tasklume.',
+          )}
           path="/guide"
         />
 
@@ -30,18 +35,18 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
             }}
             className="hover:text-blue-600 dark:hover:text-blue-400"
           >
-            Home
+            {t('nav.home')}
           </a>
           <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-          <span className="font-semibold text-slate-900 dark:text-slate-100">Guides</span>
+          <span className="font-semibold text-slate-900 dark:text-slate-100">{t('nav.guides')}</span>
         </nav>
 
         <header className="max-w-2xl space-y-2">
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-            Helpful guides
+            {t('guides.title')}
           </h1>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
-            Clear, practical walkthroughs for getting cleaner documents, smaller images, and faster conversions.
+            {t('guides.subtitle')}
           </p>
         </header>
 
@@ -62,7 +67,7 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
                   <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                     <span className="capitalize">{guide.category}</span>
                     <span aria-hidden="true">·</span>
-                    <span>{guide.readMinutes} min read</span>
+                    <span>{t('home.minRead', { minutes: guide.readMinutes })}</span>
                     <span aria-hidden="true">·</span>
                     <span>{guide.publishedAt}</span>
                   </div>
@@ -75,7 +80,7 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
                 </div>
 
                 <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400">
-                  Read guide <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  {t('home.readGuide')} <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>
               </a>
             );
@@ -111,22 +116,25 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
     .map((s) => getToolBySlug(s))
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
   const origin = getSiteOrigin();
+  const seoTitle = guide.title.length > 44 ? `${guide.title} – Tasklume` : `${guide.title} – Tasklume Guide`;
+  const seoDescription = formatSeoDescription(guide.summary, 'Practical step-by-step browser workflow guide on Tasklume.');
 
   return (
     <article className="mx-auto max-w-4xl px-4 sm:px-6 py-10 space-y-10">
       <SeoHead
-        title={`${guide.title} – Tasklume Guide`}
-        description={guide.summary}
+        title={seoTitle}
+        description={seoDescription}
         path={`/guide/${guide.slug}`}
+        ogType="article"
         jsonLd={[
           {
             '@context': 'https://schema.org',
             '@type': 'Article',
             headline: guide.title,
-            description: guide.summary,
+            description: seoDescription,
             image: `${origin}/og-image.jpg`,
             datePublished: '2026-11-01',
-            dateModified: '2026-11-28',
+            dateModified: '2026-12-06',
             mainEntityOfPage: {
               '@type': 'WebPage',
               '@id': `${origin}/guide/${guide.slug}`,
@@ -162,7 +170,7 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
           }}
           className="hover:text-blue-600 dark:hover:text-blue-400"
         >
-          Home
+          {t('nav.home')}
         </a>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
         <a
@@ -173,7 +181,7 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
           }}
           className="hover:text-blue-600 dark:hover:text-blue-400"
         >
-          Guides
+          {t('nav.guides')}
         </a>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
         <span className="font-semibold text-slate-900 dark:text-slate-100 truncate max-w-xs">{guide.title}</span>
@@ -183,7 +191,7 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
         <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
           <span className="capitalize">{guide.category}</span>
           <span aria-hidden="true">·</span>
-          <span>{guide.readMinutes} min read</span>
+          <span>{t('home.minRead', { minutes: guide.readMinutes })}</span>
           <span aria-hidden="true">·</span>
           <span>{guide.publishedAt}</span>
         </div>
@@ -217,7 +225,7 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
 
       {relatedTools.length > 0 && (
         <section className="space-y-4 border-t border-slate-200 dark:border-slate-800 pt-8">
-          <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">Tools mentioned in this guide</h2>
+          <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">{t('guides.toolsMentioned')}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {relatedTools.map((tool) => (
               <ToolCard key={tool.slug} tool={tool} onNavigate={onNavigate} />

@@ -16,7 +16,6 @@ export interface ToolDefinition {
   keywords: string[];
   synonyms: string[];
   popular?: boolean;
-  recent?: boolean;
   instructions: string[];
   exampleUsage: {
     inputLabel: string;

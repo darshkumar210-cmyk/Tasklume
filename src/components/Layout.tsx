@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Home, LayoutGrid, Menu, MessageSquare, Moon, Search, Sun, X } from 'lucide-react';
+import { Globe, Home, LayoutGrid, Menu, MessageSquare, Moon, Search, Sun, X } from 'lucide-react';
+import { useI18n } from '../context/I18nContext';
 import { CATEGORIES } from '../data/categories';
+import type { Locale } from '../i18n/translations';
 import { SearchModal } from './SearchModal';
 import { TasklumeLogo } from './TasklumeLogo';
 
@@ -11,6 +13,7 @@ interface LayoutProps {
 }
 
 export function Layout({ pathname, onNavigate, children }: LayoutProps) {
+  const { locale, setLocale, t, languages } = useI18n();
   const [dark, setDark] = useState<boolean>(() =>
     typeof document !== 'undefined' ? document.documentElement.classList.contains('dark') : false,
   );
@@ -60,12 +63,12 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-lg"
       >
-        Skip to main content
+        {t('a11y.skipToContent')}
       </a>
 
       {/* Top Bar: sticky on desktop; compact static header on phones so mobile bottom tab bar stays within 15% sticky budget */}
       <header className="relative md:sticky md:top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md">
-        <div className="mx-auto flex h-14 sm:h-16 max-w-6xl items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6">
+        <div className="mx-auto flex h-14 sm:h-16 max-w-6xl items-center justify-between gap-2 sm:gap-6 px-4 sm:px-6">
           {/* Zone 1: Brand mark & wordmark */}
           <a
             href="/"
@@ -77,13 +80,13 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
           </a>
 
           {/* Zone 2: Primary navigation links */}
-          <nav aria-label="Main navigation" className="hidden md:flex items-center gap-6 text-sm font-medium">
+          <nav aria-label="Main navigation" className="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-medium">
             {[
-              { label: 'Home', path: '/' },
-              { label: 'All Tools', path: '/tools' },
-              { label: 'Categories', path: '/#categories' },
-              { label: 'Guides', path: '/guide' },
-              { label: 'About', path: '/about' },
+              { label: t('nav.home'), path: '/' },
+              { label: t('nav.allTools'), path: '/tools' },
+              { label: t('nav.categories'), path: '/#categories' },
+              { label: t('nav.guides'), path: '/guide' },
+              { label: t('nav.about'), path: '/about' },
             ].map((item) => {
               const active = item.path === '/#categories' ? pathname.startsWith('/tools/') : isActive(item.path);
               return (
@@ -104,17 +107,38 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
             })}
           </nav>
 
-          {/* Zone 3: Search, Theme Switcher, Mobile Menu */}
-          <div className="flex items-center gap-2 shrink-0">
+          {/* Zone 3: Language Selector, Search, Theme Switcher, Mobile Menu */}
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div className="inline-flex min-h-[44px] sm:min-h-0 sm:h-10 items-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 sm:px-2.5 text-slate-600 dark:text-slate-300 hover:border-blue-500/70 dark:hover:border-blue-500/60 transition-colors shrink-0">
+              <Globe className="h-4 w-4 text-blue-600 dark:text-blue-400 shrink-0 mr-1" aria-hidden="true" />
+              <select
+                value={locale}
+                onChange={(e) => setLocale(e.target.value as Locale)}
+                aria-label={t('a11y.selectLanguage')}
+                title={t('a11y.changeLanguage')}
+                className="max-w-[66px] sm:max-w-none bg-transparent text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none cursor-pointer"
+              >
+                {languages.map((lang) => (
+                  <option
+                    key={lang.code}
+                    value={lang.code}
+                    className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
+                  >
+                    {lang.nativeLabel}
+                  </option>
+                ))}
+              </select>
+            </div>
+
             <button
               type="button"
               onClick={() => setSearchModalOpen(true)}
-              aria-label="Open tool search"
-              title="Search tools (⌘K)"
-              className="inline-flex min-h-[44px] min-w-[44px] sm:min-w-0 sm:h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-900 px-3 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-blue-500/70 dark:hover:border-blue-500/60 hover:bg-blue-50/40 dark:hover:bg-slate-800 hover:text-blue-700 dark:hover:text-blue-300 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              aria-label={t('nav.openSearch')}
+              title={`${t('nav.search')} (⌘K)`}
+              className="inline-flex min-h-[44px] min-w-[44px] sm:min-w-0 sm:h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50/90 dark:bg-slate-900 px-2.5 sm:px-3 text-xs font-medium text-slate-700 dark:text-slate-200 hover:border-blue-500/70 dark:hover:border-blue-500/60 hover:bg-blue-50/40 dark:hover:bg-slate-800 hover:text-blue-700 dark:hover:text-blue-300 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             >
               <Search className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
-              <span className="hidden sm:inline">Search</span>
+              <span className="hidden sm:inline">{t('nav.search')}</span>
               <kbd className="hidden lg:inline-block rounded border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-500 dark:text-slate-400">
                 ⌘K
               </kbd>
@@ -123,8 +147,8 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-              title={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+              aria-label={dark ? t('nav.switchToLight') : t('nav.switchToDark')}
+              title={dark ? t('nav.switchToLight') : t('nav.switchToDark')}
               className="inline-flex min-h-[44px] min-w-[44px] sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-blue-500/70 dark:hover:border-blue-500/60 hover:bg-blue-50/50 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             >
               {dark ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
@@ -133,8 +157,8 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
             <button
               type="button"
               onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              title={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-label={mobileMenuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
+              title={mobileMenuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
               aria-expanded={mobileMenuOpen}
               className="inline-flex md:hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             >
@@ -150,12 +174,12 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
             className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1"
           >
             {[
-              { label: 'Home', path: '/' },
-              { label: 'All Tools', path: '/tools' },
-              { label: 'Categories', path: '/#categories' },
-              { label: 'Guides', path: '/guide' },
-              { label: 'About', path: '/about' },
-              { label: 'Contact', path: '/contact' },
+              { label: t('nav.home'), path: '/' },
+              { label: t('nav.allTools'), path: '/tools' },
+              { label: t('nav.categories'), path: '/#categories' },
+              { label: t('nav.guides'), path: '/guide' },
+              { label: t('nav.about'), path: '/about' },
+              { label: t('nav.contact'), path: '/contact' },
             ].map((item) => (
               <a
                 key={item.path}
@@ -167,6 +191,28 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
                 {item.label}
               </a>
             ))}
+
+            <div className="mt-2 flex items-center justify-between gap-3 border-t border-slate-200/80 dark:border-slate-800/80 px-3 pt-3 pb-1">
+              <label
+                htmlFor="mobile-lang-select"
+                className="inline-flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300"
+              >
+                <Globe className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+                <span>{t('a11y.selectLanguage')}</span>
+              </label>
+              <select
+                id="mobile-lang-select"
+                value={locale}
+                onChange={(e) => setLocale(e.target.value as Locale)}
+                className="min-h-[40px] rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 text-xs font-medium text-slate-800 dark:text-slate-100 focus:border-blue-600 focus:outline-none"
+              >
+                {languages.map((lang) => (
+                  <option key={lang.code} value={lang.code}>
+                    {lang.nativeLabel}
+                  </option>
+                ))}
+              </select>
+            </div>
           </nav>
         )}
       </header>
@@ -190,13 +236,13 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
                 <span>Tasklume</span>
               </a>
               <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Every task. One simple solution. Fast, browser-first utility tools built with privacy in mind.
+                {t('footer.tagline')}
               </p>
             </div>
 
             <div>
               <h2 className="text-xs font-semibold tracking-wide text-slate-900 dark:text-slate-100">
-                Categories
+                {t('footer.categories')}
               </h2>
               <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
                 {CATEGORIES.map((cat) => (
@@ -206,7 +252,7 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
                       onClick={(e) => handleNavClick(e, `/tools/${cat.slug}`)}
                       className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                     >
-                      {cat.name}
+                      {t(`cat.${cat.slug}` as const)}
                     </a>
                   </li>
                 ))}
@@ -215,7 +261,7 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
 
             <div>
               <h2 className="text-xs font-semibold tracking-wide text-slate-900 dark:text-slate-100">
-                Resources
+                {t('footer.resources')}
               </h2>
               <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
                 <li>
@@ -224,7 +270,7 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
                     onClick={(e) => handleNavClick(e, '/tools')}
                     className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                   >
-                    All Tools Directory
+                    {t('footer.allToolsDir')}
                   </a>
                 </li>
                 <li>
@@ -233,7 +279,7 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
                     onClick={(e) => handleNavClick(e, '/guide')}
                     className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                   >
-                    Helpful Guides
+                    {t('footer.helpfulGuides')}
                   </a>
                 </li>
                 <li>
@@ -242,7 +288,7 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
                     onClick={(e) => handleNavClick(e, '/about')}
                     className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                   >
-                    About
+                    {t('nav.about')}
                   </a>
                 </li>
                 <li>
@@ -251,7 +297,7 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
                     onClick={(e) => handleNavClick(e, '/contact')}
                     className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                   >
-                    Contact
+                    {t('nav.contact')}
                   </a>
                 </li>
               </ul>
@@ -259,7 +305,7 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
 
             <div>
               <h2 className="text-xs font-semibold tracking-wide text-slate-900 dark:text-slate-100">
-                Legal &amp; Transparency
+                {t('footer.legal')}
               </h2>
               <ul className="mt-3 space-y-2 text-sm text-slate-600 dark:text-slate-400">
                 <li>
@@ -268,7 +314,7 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
                     onClick={(e) => handleNavClick(e, '/privacy-policy')}
                     className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                   >
-                    Privacy Policy
+                    {t('footer.privacy')}
                   </a>
                 </li>
                 <li>
@@ -277,7 +323,7 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
                     onClick={(e) => handleNavClick(e, '/terms')}
                     className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                   >
-                    Terms
+                    {t('footer.terms')}
                   </a>
                 </li>
                 <li>
@@ -286,7 +332,7 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
                     onClick={(e) => handleNavClick(e, '/disclaimer')}
                     className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                   >
-                    Disclaimer
+                    {t('footer.disclaimer')}
                   </a>
                 </li>
                 <li>
@@ -295,7 +341,7 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
                     onClick={(e) => handleNavClick(e, '/cookies')}
                     className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
                   >
-                    Cookies
+                    {t('footer.cookies')}
                   </a>
                 </li>
               </ul>
@@ -303,8 +349,8 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
           </div>
 
           <div className="mt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-slate-200 dark:border-slate-800 pt-6 text-xs text-slate-500 dark:text-slate-400">
-            <p>© {new Date().getFullYear()} Tasklume. Every task. One simple solution.</p>
-            <p>Core tools process files locally inside your browser.</p>
+            <p>{t('footer.rights', { year: new Date().getFullYear() })}</p>
+            <p>{t('footer.localNote')}</p>
           </div>
         </div>
       </footer>
@@ -326,7 +372,7 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
             }`}
           >
             <Home className="h-4 w-4" aria-hidden="true" />
-            <span>Home</span>
+            <span>{t('nav.home')}</span>
           </a>
           <a
             href="/tools"
@@ -339,12 +385,12 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
             }`}
           >
             <LayoutGrid className="h-4 w-4" aria-hidden="true" />
-            <span>Tools</span>
+            <span>{t('nav.tools')}</span>
           </a>
           <button
             type="button"
             onClick={() => setSearchModalOpen(true)}
-            aria-label="Search tools"
+            aria-label={t('nav.openSearch')}
             className={`flex h-full flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
               searchModalOpen
                 ? 'text-blue-600 dark:text-blue-400 font-semibold'
@@ -352,7 +398,7 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
             }`}
           >
             <Search className="h-4 w-4" aria-hidden="true" />
-            <span>Search</span>
+            <span>{t('nav.search')}</span>
           </button>
           <a
             href="/contact"
@@ -365,7 +411,7 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
             }`}
           >
             <MessageSquare className="h-4 w-4" aria-hidden="true" />
-            <span>Contact</span>
+            <span>{t('nav.contact')}</span>
           </a>
         </div>
       </nav>

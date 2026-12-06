@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { X } from 'lucide-react';
+import { useI18n } from '../context/I18nContext';
 import { SmartSearchBar } from './SmartSearchBar';
 
 interface SearchModalProps {
@@ -9,6 +10,8 @@ interface SearchModalProps {
 }
 
 export function SearchModal({ isOpen, onClose, onNavigate }: SearchModalProps) {
+  const { t } = useI18n();
+
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -26,7 +29,7 @@ export function SearchModal({ isOpen, onClose, onNavigate }: SearchModalProps) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Search Tasklume tools"
+      aria-label={t('search.findTool')}
       className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/50 px-4 pt-20 sm:pt-28 backdrop-blur-xs"
       onClick={onClose}
     >
@@ -36,12 +39,12 @@ export function SearchModal({ isOpen, onClose, onNavigate }: SearchModalProps) {
       >
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-            Find a tool
+            {t('search.findTool')}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close search"
+            aria-label={t('search.close')}
             className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
           >
             <X className="h-4 w-4" aria-hidden="true" />

@@ -1,6 +1,6 @@
 import { ArrowUpRight, Bookmark } from 'lucide-react';
+import { useI18n } from '../context/I18nContext';
 import { useSavedTools } from '../context/SavedToolsContext';
-import { getCategoryBySlug } from '../data/categories';
 import { ToolDefinition } from '../types/tasklume';
 import { CategoryIcon } from './CategoryIcon';
 
@@ -10,7 +10,7 @@ interface ToolCardProps {
 }
 
 export function ToolCard({ tool, onNavigate }: ToolCardProps) {
-  const category = getCategoryBySlug(tool.category);
+  const { t } = useI18n();
   const { favorites } = useSavedTools();
   const isSaved = favorites.includes(tool.slug);
   const href = `/tool/${tool.slug}`;
@@ -35,14 +35,15 @@ export function ToolCard({ tool, onNavigate }: ToolCardProps) {
               <CategoryIcon category={tool.category} className="h-4 w-4" />
             </span>
             <span className="truncate whitespace-nowrap">
-              {category?.shortName} · {tool.processingMode === 'local' ? 'Browser' : 'Server AI'}
+              {t(`catShort.${tool.category}` as const)} ·{' '}
+              {tool.processingMode === 'local' ? t('tool.cardBrowser') : t('tool.cardServerAi')}
             </span>
           </div>
           <div className="flex items-center gap-1.5 shrink-0">
             {isSaved && (
               <Bookmark
                 className="h-3.5 w-3.5 fill-blue-600 text-blue-600 dark:fill-blue-400 dark:text-blue-400"
-                aria-label="Saved tool"
+                aria-label={t('tool.saved')}
               />
             )}
             <ArrowUpRight

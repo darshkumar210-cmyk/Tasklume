@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
 import { Bookmark, ChevronRight, Lock, RotateCcw, Search, Server } from 'lucide-react';
+import { useI18n } from '../context/I18nContext';
 import { useSavedTools } from '../context/SavedToolsContext';
 import { CATEGORIES, getCategoryBySlug } from '../data/categories';
 import { TOOLS } from '../data/tools';
 import { CategoryIcon } from '../components/CategoryIcon';
-import { SeoHead } from '../components/SeoHead';
+import { SeoHead, formatSeoDescription } from '../components/SeoHead';
 import { ToolCard } from '../components/ToolCard';
 import { searchTools } from '../utils/search';
 import { getSiteOrigin } from '../utils/siteOrigin';
@@ -15,6 +16,7 @@ interface ToolsDirectoryPageProps {
 }
 
 export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryPageProps) {
+  const { t } = useI18n();
   const [filterText, setFilterText] = useState(() => {
     if (typeof window === 'undefined') return '';
     return new URLSearchParams(window.location.search).get('q') || '';
@@ -61,10 +63,14 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
     );
   }
 
-  const pageTitle = activeCategory ? `${activeCategory.name} – Tasklume` : 'All Free Online Tools – Tasklume';
+  const pageTitle = activeCategory ? `${activeCategory.name} – Free Online Tools – Tasklume` : 'All 35 Free Online Tools – Tasklume';
   const pageDescription = activeCategory
     ? activeCategory.description
     : 'Browse all 35 free browser-based PDF, image, text, calculator, developer, and optional AI tools on Tasklume.';
+  const seoDescription = formatSeoDescription(
+    pageDescription,
+    'Fast, free browser-based utilities with no registration on Tasklume.',
+  );
   const pagePath = activeCategory ? `/tools/${activeCategory.slug}` : '/tools';
   const origin = getSiteOrigin();
   const breadcrumbItems = [
@@ -87,14 +93,14 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
     <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10 space-y-8">
       <SeoHead
         title={pageTitle}
-        description={pageDescription}
+        description={seoDescription}
         path={pagePath}
         jsonLd={[
           {
             '@context': 'https://schema.org',
             '@type': 'CollectionPage',
             name: activeCategory ? activeCategory.name : 'All Tools',
-            description: pageDescription,
+            description: seoDescription,
             url: `${origin}${pagePath}`,
           },
           {
@@ -115,7 +121,7 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
           }}
           className="hover:text-blue-600 dark:hover:text-blue-400"
         >
-          Home
+          {t('nav.home')}
         </a>
         <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
         <a
@@ -126,12 +132,14 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
           }}
           className={!activeCategory ? 'font-semibold text-slate-900 dark:text-slate-100' : 'hover:text-blue-600 dark:hover:text-blue-400'}
         >
-          All Tools
+          {t('nav.allTools')}
         </a>
         {activeCategory && (
           <>
             <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-            <span className="font-semibold text-slate-900 dark:text-slate-100">{activeCategory.name}</span>
+            <span className="font-semibold text-slate-900 dark:text-slate-100">
+              {t(`cat.${activeCategory.slug}` as const)}
+            </span>
           </>
         )}
       </nav>
@@ -144,7 +152,7 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
               <CategoryIcon category={activeCategory.slug} className="h-6 w-6 text-blue-600 dark:text-blue-400" />
             )}
             <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-              {activeCategory ? activeCategory.name : 'All Tools'}
+              {activeCategory ? t(`cat.${activeCategory.slug}` as const) : t('nav.allTools')}
             </h1>
           </div>
           <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-400">{pageDescription}</p>
@@ -157,7 +165,7 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
             <span>
               {activeCategory
                 ? activeCategory.processingNote
-                : 'All 30 core tools process data locally inside your browser; 5 optional AI helpers use server routes.'}
+                : t('footer.localNote')}
             </span>
           </p>
         </div>
@@ -168,8 +176,8 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
             type="search"
             value={filterText}
             onChange={(e) => setFilterText(e.target.value)}
-            placeholder="Filter tools..."
-            aria-label="Filter tools in directory"
+            placeholder={t('dir.filterPlaceholder')}
+            aria-label={t('dir.filterPlaceholder')}
             className="w-full min-h-[44px] rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 py-2 pl-9 pr-3 text-sm text-slate-900 dark:text-slate-100 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
           />
         </div>
@@ -190,10 +198,10 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
                 : 'border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-400/70'
             }`}
           >
-            All ({TOOLS.length})
+            {t('dir.all')} ({TOOLS.length})
           </button>
           {CATEGORIES.map((cat) => {
-            const count = TOOLS.filter((t) => t.category === cat.slug).length;
+            const count = TOOLS.filter((item) => item.category === cat.slug).length;
             const active = activeCategory?.slug === cat.slug && !savedOnly;
             return (
               <button
@@ -209,7 +217,7 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
                     : 'border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-400/70'
                 }`}
               >
-                {cat.name} ({count})
+                {t(`cat.${cat.slug}` as const)} ({count})
               </button>
             );
           })}
@@ -223,7 +231,7 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
             }`}
           >
             <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
-            Saved ({favorites.length})
+            {t('dir.saved')} ({favorites.length})
           </button>
         </div>
 
@@ -231,9 +239,9 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
           <div className="inline-flex items-center gap-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900 p-1">
             {(
               [
-                { id: 'all', label: 'All modes' },
-                { id: 'local', label: 'Browser local' },
-                { id: 'server-ai', label: 'Server AI' },
+                { id: 'all', label: t('dir.modeAll') },
+                { id: 'local', label: t('dir.modeLocal') },
+                { id: 'server-ai', label: t('dir.modeAi') },
               ] as const
             ).map((opt) => (
               <button
@@ -253,8 +261,9 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
 
           <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
             <span>
-              Showing <strong className="text-slate-800 dark:text-slate-200">{displayedTools.length}</strong>{' '}
-              {displayedTools.length === 1 ? 'tool' : 'tools'}
+              {t('dir.showing')}{' '}
+              <strong className="text-slate-800 dark:text-slate-200">{displayedTools.length}</strong>{' '}
+              {displayedTools.length === 1 ? t('dir.toolSingular') : t('dir.toolPlural')}
             </span>
             {hasActiveFilters && (
               <button
@@ -263,7 +272,7 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
                 className="inline-flex items-center gap-1 font-semibold text-blue-600 dark:text-blue-400 hover:underline"
               >
                 <RotateCcw className="h-3 w-3" aria-hidden="true" />
-                Reset
+                {t('dir.reset')}
               </button>
             )}
           </div>
@@ -281,10 +290,10 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
         <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-10 text-center space-y-3">
           <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
             {savedOnly
-              ? 'No saved tools match the current filter. Open any tool and click Save to bookmark it locally.'
+              ? t('dir.emptySaved')
               : filterText.trim()
-                ? `No tools matched "${filterText}".`
-                : 'No tools match the selected filters.'}
+                ? t('dir.emptyQuery', { query: filterText })
+                : t('dir.emptyDefault')}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button
@@ -292,14 +301,14 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
               onClick={resetFilters}
               className="rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-semibold text-white transition-colors"
             >
-              Reset filters
+              {t('dir.resetFilters')}
             </button>
             <button
               type="button"
               onClick={() => onNavigate('/tool/ai-task-discoverer')}
               className="rounded-lg border border-slate-200 dark:border-slate-700 px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-500"
             >
-              Try AI Task Discovery
+              {t('hero.aiDiscover')}
             </button>
           </div>
         </div>

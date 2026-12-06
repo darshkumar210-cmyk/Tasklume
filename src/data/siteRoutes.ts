@@ -70,41 +70,47 @@ export const PUBLIC_STATIC_ROUTES: ReadonlyArray<{
   { route: '/cookies', changefreq: 'yearly', priority: '0.3' },
 ];
 
+export const DEFAULT_SITE_URL = 'https://tasklume-ashen.vercel.app';
+
 export function resolveSiteBaseUrl(configuredUrl?: string, fallbackOrigin?: string): string {
-  const candidates = [configuredUrl, fallbackOrigin];
+  const candidates = [configuredUrl, fallbackOrigin, DEFAULT_SITE_URL];
   for (const candidate of candidates) {
     const raw = candidate?.trim();
     if (!raw || raw === 'MY_APP_URL') continue;
     try {
       const parsed = new URL(raw);
-      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
-        return parsed.origin;
+      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') continue;
+      if (
+        parsed.hostname.endsWith('.run.app') &&
+        (parsed.hostname.startsWith('ais-dev-') || parsed.hostname.startsWith('ais-pre-'))
+      ) {
+        continue;
       }
+      return parsed.origin;
     } catch {
       // Ignore invalid URL candidates
     }
   }
-  return '';
+  return DEFAULT_SITE_URL;
 }
 
 export function buildRobotsTxt(baseUrl: string): string {
+  const cleanBase = (baseUrl || DEFAULT_SITE_URL).replace(/\/$/, '');
   const lines = [
     '# Robots.txt for Tasklume',
     'User-agent: *',
     'Allow: /',
     'Disallow: /api/',
     'Disallow: /admin',
+    '',
+    `Sitemap: ${cleanBase}/sitemap.xml`,
   ];
-
-  if (baseUrl) {
-    lines.push('', `Sitemap: ${baseUrl}/sitemap.xml`);
-  }
 
   return `${lines.join('\n')}\n`;
 }
 
-export function buildSitemapXml(baseUrl: string, lastmod = new Date().toISOString().split('T')[0]): string {
-  const cleanBase = baseUrl.replace(/\/$/, '');
+export function buildSitemapXml(baseUrl: string, lastmod = '2026-12-06'): string {
+  const cleanBase = (baseUrl || DEFAULT_SITE_URL).replace(/\/$/, '');
   const entries = [
     ...PUBLIC_STATIC_ROUTES,
     ...ALL_CATEGORY_SLUGS.map((slug) => ({

@@ -34,16 +34,15 @@ Vite serves the frontend and bridges `/api/*`, `/robots.txt`, and `/sitemap.xml`
    ```bash
    npm run build
    ```
-2. Configure Worker secrets in Cloudflare:
-   ```bash
-   npx wrangler secret put GROQ_API_KEY
-   npx wrangler secret put GEMINI_API_KEY
-   npx wrangler secret put RESEND_API_KEY
-   npx wrangler secret put TASKLUME_ADMIN_TOKEN
-   ```
-3. Preview locally with Wrangler or deploy to Cloudflare:
+2. Preview locally with Wrangler or deploy to Cloudflare:
    ```bash
    npm run cf:dev
    npm run deploy
    ```
-4. Once your final Cloudflare domain is assigned, set `APP_URL` in `wrangler.jsonc` (or Cloudflare Dashboard -> Workers & Pages -> Settings -> Variables and Secrets) and redeploy.
+3. Set your final Cloudflare URL once assigned:
+   - Enter it in `wrangler.jsonc` under `"vars": { "APP_URL": "https://..." }` (or in Cloudflare Dashboard -> Workers & Pages -> Settings -> Variables and Secrets).
+4. Optional secrets (all 30 core browser tools work without any keys):
+   - AI tools: `npx wrangler secret put GROQ_API_KEY` and/or `npx wrangler secret put GEMINI_API_KEY`
+   - Contact email delivery: `npx wrangler secret put RESEND_API_KEY`
+   - Admin stats route (`/api/admin/stats`): `npx wrangler secret put TASKLUME_ADMIN_TOKEN`
+
