@@ -1,4 +1,4 @@
-import { CategoryDefinition } from '../types/tasklume';
+import type { CategoryDefinition } from '../types/tasklume.ts';
 
 export const CATEGORIES: CategoryDefinition[] = [
   {
