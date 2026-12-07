@@ -49,7 +49,7 @@ export function SeoHead({
 
     const origin = getSiteOrigin().replace(/\/$/, '');
     const cleanPath = path.startsWith('/') ? path : `/${path}`;
-    const normalizedPath = cleanPath.length > 1 && cleanPath.endsWith('/') ? cleanPath.slice(0, -1) : cleanPath;
+    const normalizedPath = cleanPath === '/' ? '/' : `${cleanPath.replace(/\\/+$/, '')}/`;
     const canonicalUrl = origin ? `${origin}${normalizedPath}` : normalizedPath;
     const ogImageUrl = origin ? `${origin}/og-image.jpg` : '/og-image.jpg';
 
