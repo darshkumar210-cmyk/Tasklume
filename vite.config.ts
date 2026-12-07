@@ -192,7 +192,7 @@ function routePrerender(siteUrl: string): Plugin {
       }
       for (const guide of GUIDES) {
         const titleBase = guide.title.length > 52
-          ? guide.title.slice(0, 52).replace(/\\s+\\S*$/, '').trimEnd()
+          ? guide.title.slice(0, 52).replace(/\s+\S*$/, '').trimEnd()
           : guide.title;
         add('/guide/' + guide.slug, titleBase + ' – Tasklume', guide.summary.slice(0, 157), guide.title, guide.summary + ' ' + guide.sections.flatMap(s => s.paragraphs).join(' '));
       }
