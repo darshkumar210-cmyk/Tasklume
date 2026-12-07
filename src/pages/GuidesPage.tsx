@@ -140,7 +140,7 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
             dateModified: '2026-12-06',
             mainEntityOfPage: {
               '@type': 'WebPage',
-              '@id': `${origin}/guide/${guide.slug}`,
+              '@id': `${origin}/guide/${guide.slug}/`,
             },
             author: { '@type': 'Organization', name: 'Tasklume' },
             publisher: {
@@ -157,7 +157,7 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
             '@type': 'BreadcrumbList',
             itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
-              { '@type': 'ListItem', position: 2, name: 'Guides', item: `${origin}/guide` },
+              { '@type': 'ListItem', position: 2, name: 'Guides', item: `${origin}/guide/` },
               { '@type': 'ListItem', position: 3, name: guide.title, item: `${origin}/guide/${guide.slug}` },
             ],
           },
