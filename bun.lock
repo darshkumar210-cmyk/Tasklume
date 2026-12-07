@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "react-example",
+      "name": "tasklume",
       "dependencies": {
         "@google/genai": "^3.6.1",
         "@tailwindcss/vite": "^4.3.3",
@@ -25,18 +25,18 @@
         "react-dom": "^19.0.1",
         "vite": "^8.3.0",
         "zod": "^4.6.7",
-      },
-      "devDependencies": {
         "@cloudflare/workers-types": "^5.20261128.1",
-        "@types/express": "^4.17.21",
         "@types/node": "^22.14.0",
         "@types/react": "^19.3.0",
         "@types/react-dom": "^19.3.0",
+        "typescript": "^7.0.2",
+      },
+      "devDependencies": {
+        "@types/express": "^4.17.21",
         "autoprefixer": "^10.4.21",
         "esbuild": "^0.25.0",
         "tailwindcss": "^4.3.3",
         "tsx": "^4.21.0",
-        "typescript": "^7.0.2",
       },
     },
   },
