@@ -276,12 +276,14 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         output: {
           manualChunks(id: string) {
-            if (
-              id.includes('node_modules/pdf-lib') ||
-              id.includes('node_modules/pdfjs-dist') ||
-              id.includes('node_modules/jszip')
-            ) {
-              return 'pdf-tools';
+            if (id.includes('node_modules/pdfjs-dist')) {
+              return 'pdfjs-engine';
+            }
+            if (id.includes('node_modules/pdf-lib')) {
+              return 'pdf-lib-engine';
+            }
+            if (id.includes('node_modules/jszip')) {
+              return 'zip-engine';
             }
             if (id.includes('node_modules/browser-image-compression')) {
               return 'image-tools';
@@ -293,7 +295,7 @@ export default defineConfig(({ mode }) => {
               return 'icons';
             }
             return undefined;
-          },
+          },,
         },
       },
     },
