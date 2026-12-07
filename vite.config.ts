@@ -5,6 +5,9 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 import path from 'node:path';
 import { type Plugin, defineConfig, loadEnv } from 'vite';
 import { DEFAULT_SITE_URL, resolveSiteBaseUrl } from './src/data/siteRoutes.ts';
+import { TOOLS } from './src/data/tools.ts';
+import { CATEGORIES } from './src/data/categories.ts';
+import { GUIDES } from './src/data/guides.ts';
 import { type WorkerEnv, handleWorkerApiOrSeo } from './src/workerCore.ts';
 
 function nodeRequestToWebRequest(req: IncomingMessage): Promise<Request> {
@@ -154,6 +157,63 @@ function tasklumeHtmlSeoPlugin(envMap: Record<string, string>): Plugin {
   };
 }
 
+
+function htmlEscape(value: string): string {
+  return value.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch] || ch);
+}
+
+function routePrerender(siteUrl: string): Plugin {
+  return {
+    name: 'tasklume-route-prerender',
+    apply: 'build',
+    closeBundle() {
+      const dist = path.resolve(import.meta.dirname, 'dist');
+      const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+      const origin = siteUrl.replace(/\/$/, '');
+      const routes: { path: string; title: string; description: string; heading: string; body: string }[] = [];
+      const add = (path: string, title: string, description: string, heading: string, body: string) =>
+        routes.push({ path, title, description, heading, body });
+      add('/', 'Tasklume – Free Online Productivity Tools', 'Free browser-based PDF, image, text, calculator and developer tools. No installation or account required.', 'Free Online Tools for Everyday Tasks', 'Merge and split PDFs, compress images, clean text, calculate dates and format developer data. Core tools run locally in your browser without an account.');
+      add('/tools', 'All Free Online Tools – Tasklume', 'Browse free PDF, image, text, calculator, developer and optional AI tools.', 'All Free Online Tools', 'Explore the complete directory of browser-based file, text, calculation and developer utilities.');
+      add('/guide', 'Productivity & File Guides – Tasklume', 'Practical guides for PDF workflows, image optimization, text cleanup, JSON conversion, privacy and calculations.', 'Tasklume Guides', 'Read practical guides covering browser-based file workflows, image optimization, text cleanup, data conversion and everyday calculations.');
+      const statics = [
+        ['/about','About Tasklume – Free Browser-Based Utilities','Learn about Tasklume’s free utility tools and local processing approach.','About Tasklume','Tasklume provides browser-based utilities for everyday file, text, calculation and developer tasks.'],
+        ['/contact','Contact Tasklume','Contact Tasklume with bug reports, tool suggestions or privacy questions.','Contact Tasklume','Send feedback, report a problem or suggest a new utility through the Tasklume contact page.'],
+        ['/privacy-policy','Privacy Policy – Tasklume','Read how Tasklume handles local file processing and optional AI requests.','Privacy Policy','Review how Tasklume processes files locally and handles optional AI requests.'],
+        ['/terms','Terms of Use – Tasklume','Read the terms for using Tasklume online utility tools.','Terms of Use','These terms explain acceptable use and important limitations when using Tasklume tools.'],
+        ['/disclaimer','Disclaimer – Tasklume','Important information about accuracy and appropriate use of Tasklume tools.','Disclaimer','Tasklume tools are provided for convenience. Check important outputs independently before relying on them.'],
+        ['/cookies','Cookie Policy – Tasklume','Learn about browser storage technologies used by Tasklume.','Cookie Policy','This page explains browser storage used to remember preferences and improve the experience.']
+      ] as const;
+      for (const item of statics) add(...item);
+      for (const cat of CATEGORIES) add('/tools/' + cat.slug, cat.name + ' – Free Online Tools – Tasklume', cat.description, cat.name, cat.description + ' Choose a tool below. Core utilities process data locally in your browser.');
+      for (const tool of TOOLS) {
+        const desc = tool.shortDescription + (tool.processingMode === 'local' ? ' Runs locally in your browser with no signup.' : ' Optional AI helper; core utilities work without AI.');
+        add('/tool/' + tool.slug, tool.name + ' – Free Online Tool – Tasklume', desc.slice(0, 157), tool.name, [tool.shortDescription, ...(tool.explanatoryContent?.paragraphs || [])].join(' '));
+      }
+      for (const guide of GUIDES) add('/guide/' + guide.slug, guide.title + ' – Tasklume', guide.summary.slice(0, 157), guide.title, guide.summary + ' ' + guide.sections.flatMap(s => s.paragraphs).join(' '));
+      for (const route of routes) {
+        const canonical = origin + route.path;
+        const title = htmlEscape(route.title), description = htmlEscape(route.description);
+        let html = template;
+        html = html.replace(/<title>[\s\S]*?<\/title>/i, '<title>' + title + '</title>');
+        html = html.replace(/<meta\s+name="description"[^>]*>/i, '<meta name="description" content="' + description + '" />');
+        html = html.replace(/<link\s+rel="canonical"[^>]*>/i, '<link rel="canonical" href="' + canonical + '" />');
+        html = html.replace(/<meta\s+property="og:url"[^>]*>/i, '<meta property="og:url" content="' + canonical + '" />');
+        html = html.replace(/<meta\s+property="og:title"[^>]*>/i, '<meta property="og:title" content="' + title + '" />');
+        html = html.replace(/<meta\s+property="og:description"[^>]*>/i, '<meta property="og:description" content="' + description + '" />');
+        html = html.replace(/<meta\s+name="twitter:url"[^>]*>/i, '<meta name="twitter:url" content="' + canonical + '" />');
+        html = html.replace(/<meta\s+name="twitter:title"[^>]*>/i, '<meta name="twitter:title" content="' + title + '" />');
+        html = html.replace(/<meta\s+name="twitter:description"[^>]*>/i, '<meta name="twitter:description" content="' + description + '" />');
+        const snapshot = '<main><h1>' + htmlEscape(route.heading) + '</h1><p>' + htmlEscape(route.body) + '</p><p><a href="/tools">Browse all free tools</a></p></main>';
+        html = html.replace('<div id="root"></div>', '<div id="root">' + snapshot + '</div>');
+        const dir = route.path === '/' ? dist : path.join(dist, route.path.slice(1));
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(path.join(dir, 'index.html'), html);
+      }
+    }
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const envMap = loadEnv(mode, process.cwd(), '');
 
@@ -163,6 +223,7 @@ export default defineConfig(({ mode }) => {
       tailwindcss(),
       tasklumeWorkerDevPlugin(envMap),
       tasklumeHtmlSeoPlugin(envMap),
+      routePrerender(resolveSiteBaseUrl(envMap.VITE_SITE_URL || process.env.VITE_SITE_URL || envMap.APP_URL || process.env.APP_URL)),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." still resolve in production builds.
       {
