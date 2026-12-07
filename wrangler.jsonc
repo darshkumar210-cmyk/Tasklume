@@ -11,7 +11,7 @@
   },
   "observability": { "enabled": true },
   "vars": {
-    "APP_URL": "https://tasklume-ashen.vercel.app",
+    "APP_URL": "https://tasklume.pages.dev",
     "CONTACT_RECIPIENT_EMAIL": "darshkumar210@gmail.com"
   }
 }
