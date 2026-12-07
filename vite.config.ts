@@ -177,7 +177,7 @@ function routePrerender(siteUrl: string): Plugin {
       add('/tools', 'All Free Online Tools – Tasklume', 'Browse free PDF, image, text, calculator, developer and optional AI tools.', 'All Free Online Tools', 'Explore the complete directory of browser-based file, text, calculation and developer utilities.');
       add('/guide', 'Productivity & File Guides – Tasklume', 'Practical guides for PDF workflows, image optimization, text cleanup, JSON conversion, privacy and calculations.', 'Tasklume Guides', 'Read practical guides covering browser-based file workflows, image optimization, text cleanup, data conversion and everyday calculations.');
       const statics = [
-        ['/about','About Tasklume – Free Browser-Based Utilities','Learn about Tasklume’s free utility tools and local processing approach.','About Tasklume','Tasklume provides browser-based utilities for everyday file, text, calculation and developer tasks.'],
+        ['/about','About Tasklume – Free Browser-Based Utilities','Learn about Tasklume’s free utility tools, local processing approach, optional AI helpers and practical design principles.','About Tasklume','Tasklume provides browser-based utilities for everyday file, text, calculation and developer tasks. Its core tools are designed to work directly in a modern browser, so common tasks do not require software installation or account creation. PDF utilities help organize documents, image tools handle everyday picture adjustments, text tools clean and count content, calculators solve routine problems, and developer utilities support common data formats. Optional AI features are separate from the core tools. The goal is to keep the experience straightforward, useful and privacy-conscious.'],
         ['/contact','Contact Tasklume','Contact Tasklume with bug reports, tool suggestions or privacy questions.','Contact Tasklume','Send feedback, report a problem or suggest a new utility through the Tasklume contact page.'],
         ['/privacy-policy','Privacy Policy – Tasklume','Read how Tasklume handles local file processing and optional AI requests.','Privacy Policy','Review how Tasklume processes files locally and handles optional AI requests.'],
         ['/terms','Terms of Use – Tasklume','Read the terms for using Tasklume online utility tools.','Terms of Use','These terms explain acceptable use and important limitations when using Tasklume tools.'],
@@ -190,7 +190,7 @@ function routePrerender(siteUrl: string): Plugin {
         const desc = tool.shortDescription + (tool.processingMode === 'local' ? ' Runs locally in your browser with no signup.' : ' Optional AI helper; core utilities work without AI.');
         add('/tool/' + tool.slug, tool.name + ' – Free Online Tool – Tasklume', desc.slice(0, 157), tool.name, [tool.shortDescription, ...(tool.explanatoryContent?.paragraphs || [])].join(' '));
       }
-      for (const guide of GUIDES) add('/guide/' + guide.slug, guide.title + ' – Tasklume', guide.summary.slice(0, 157), guide.title, guide.summary + ' ' + guide.sections.flatMap(s => s.paragraphs).join(' '));
+      for (const guide of GUIDES) add('/guide/' + guide.slug, (guide.title.length > 48 ? guide.title.slice(0, 42).trimEnd() + ' – Tasklume' : guide.title + ' – Tasklume'), guide.summary.slice(0, 157), guide.title, guide.summary + ' ' + guide.sections.flatMap(s => s.paragraphs).join(' '));
       for (const route of routes) {
         const canonical = origin + route.path;
         const title = htmlEscape(route.title), description = htmlEscape(route.description);
