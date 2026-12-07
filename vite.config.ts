@@ -190,7 +190,12 @@ function routePrerender(siteUrl: string): Plugin {
         const desc = tool.shortDescription + (tool.processingMode === 'local' ? ' Runs locally in your browser with no signup.' : ' Optional AI helper; core utilities work without AI.');
         add('/tool/' + tool.slug, tool.name + ' – Free Online Tool – Tasklume', desc.slice(0, 157), tool.name, [tool.shortDescription, ...(tool.explanatoryContent?.paragraphs || [])].join(' '));
       }
-      for (const guide of GUIDES) add('/guide/' + guide.slug, (guide.title.length > 48 ? guide.title.slice(0, 42).trimEnd() + ' – Tasklume' : guide.title + ' – Tasklume'), guide.summary.slice(0, 157), guide.title, guide.summary + ' ' + guide.sections.flatMap(s => s.paragraphs).join(' '));
+      for (const guide of GUIDES) {
+        const titleBase = guide.title.length > 52
+          ? guide.title.slice(0, 52).replace(/\\s+\\S*$/, '').trimEnd()
+          : guide.title;
+        add('/guide/' + guide.slug, titleBase + ' – Tasklume', guide.summary.slice(0, 157), guide.title, guide.summary + ' ' + guide.sections.flatMap(s => s.paragraphs).join(' '));
+      }
       for (const route of routes) {
         const canonical = origin + route.path;
         const title = htmlEscape(route.title), description = htmlEscape(route.description);
