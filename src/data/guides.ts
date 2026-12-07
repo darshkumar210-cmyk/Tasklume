@@ -1,4 +1,4 @@
-import { GuideArticle } from '../types/tasklume';
+import type { GuideArticle } from '../types/tasklume.ts';
 
 export const GUIDES: GuideArticle[] = [
   {
