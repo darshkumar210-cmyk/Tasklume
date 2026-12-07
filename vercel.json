@@ -66,6 +66,5 @@
         }
       ]
     }
-  ],
-  "installCommand": "bun install --production=false"
+  ]
 }
