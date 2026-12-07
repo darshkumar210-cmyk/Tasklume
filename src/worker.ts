@@ -59,7 +59,8 @@ function rewriteHtmlMetadata(
   }
 
   const cleanPath = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname || '/';
-  const canonicalUrl = baseUrl ? `${baseUrl}${cleanPath}` : '';
+  const canonicalPath = cleanPath === '/' ? '/' : `${cleanPath.replace(/\/+$/, '')}/`;
+  const canonicalUrl = baseUrl ? `${baseUrl}${canonicalPath}` : '';
   const ogImageUrl = baseUrl ? `${baseUrl}/og-image.jpg` : '/og-image.jpg';
 
   const rewriter = new HTMLRewriter();
