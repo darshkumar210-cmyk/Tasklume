@@ -117,7 +117,7 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
   const origin = getSiteOrigin();
   const titleBase = guide.title.length > 52
-    ? guide.title.slice(0, 52).replace(/\\s+\\S*$/, '').trimEnd()
+    ? guide.title.slice(0, 52).replace(/\s+\S*$/, '').trimEnd()
     : guide.title;
   const seoTitle = `${titleBase} – Tasklume`;
   const seoDescription = formatSeoDescription(guide.summary, 'Practical step-by-step browser workflow guide on Tasklume.');
