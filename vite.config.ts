@@ -204,7 +204,29 @@ function routePrerender(siteUrl: string): Plugin {
         html = html.replace(/<meta\s+name="twitter:url"[^>]*>/i, '<meta name="twitter:url" content="' + canonical + '" />');
         html = html.replace(/<meta\s+name="twitter:title"[^>]*>/i, '<meta name="twitter:title" content="' + title + '" />');
         html = html.replace(/<meta\s+name="twitter:description"[^>]*>/i, '<meta name="twitter:description" content="' + description + '" />');
-        const snapshot = '<main><h1>' + htmlEscape(route.heading) + '</h1><p>' + htmlEscape(route.body) + '</p><p><a href="/tools">Browse all free tools</a></p></main>';
+        let extraHtml = '';
+        if (route.path === '/') {
+          extraHtml = '<section><h2>Browse tools by category</h2><ul>' + CATEGORIES.map(cat => '<li><a href="/tools/' + cat.slug + '">' + htmlEscape(cat.name) + '</a> — ' + htmlEscape(cat.description) + '</li>').join('') + '</ul><h2>Popular free tools</h2><ul>' + TOOLS.filter(tool => tool.popular).map(tool => '<li><a href="/tool/' + tool.slug + '">' + htmlEscape(tool.name) + '</a> — ' + htmlEscape(tool.shortDescription) + '</li>').join('') + '</ul></section>';
+        } else if (route.path === '/tools') {
+          extraHtml = '<section><h2>Explore the tool directory</h2><ul>' + TOOLS.map(tool => '<li><a href="/tool/' + tool.slug + '">' + htmlEscape(tool.name) + '</a> — ' + htmlEscape(tool.shortDescription) + '</li>').join('') + '</ul></section>';
+        } else if (route.path.startsWith('/tools/')) {
+          const category = CATEGORIES.find(cat => route.path === '/tools/' + cat.slug);
+          const items = TOOLS.filter(tool => tool.category === route.path.slice('/tools/'.length));
+          extraHtml = '<section><h2>' + htmlEscape(category?.name || 'Tools') + ' available</h2><ul>' + items.map(tool => '<li><a href="/tool/' + tool.slug + '">' + htmlEscape(tool.name) + '</a> — ' + htmlEscape(tool.shortDescription) + '</li>').join('') + '</ul></section>';
+        } else if (route.path.startsWith('/tool/')) {
+          const tool = TOOLS.find(item => route.path === '/tool/' + item.slug);
+          if (tool) {
+            extraHtml = '<section><h2>How to use ' + htmlEscape(tool.name) + '</h2><ol>' + tool.instructions.map(step => '<li>' + htmlEscape(step) + '</li>').join('') + '</ol><h2>Frequently asked questions</h2>' + tool.faqs.map(faq => '<h3>' + htmlEscape(faq.question) + '</h3><p>' + htmlEscape(faq.answer) + '</p>').join('') + '<h2>Related tools</h2><ul>' + tool.relatedSlugs.map(slug => { const related = TOOLS.find(item => item.slug === slug); return related ? '<li><a href="/tool/' + slug + '">' + htmlEscape(related.name) + '</a></li>' : ''; }).join('') + '</ul></section>';
+          }
+        } else if (route.path === '/guide') {
+          extraHtml = '<section><h2>Step-by-step guides</h2><ul>' + GUIDES.map(guide => '<li><a href="/guide/' + guide.slug + '">' + htmlEscape(guide.title) + '</a> — ' + htmlEscape(guide.summary) + '</li>').join('') + '</ul></section>';
+        } else if (route.path.startsWith('/guide/')) {
+          const guide = GUIDES.find(item => route.path === '/guide/' + item.slug);
+          if (guide) extraHtml = '<section>' + guide.sections.map(section => '<h2>' + htmlEscape(section.heading) + '</h2>' + section.paragraphs.map(paragraph => '<p>' + htmlEscape(paragraph) + '</p>').join('') + (section.bullets?.length ? '<ul>' + section.bullets.map(bullet => '<li>' + htmlEscape(bullet) + '</li>').join('') + '</ul>' : '')).join('') + '</section>';
+        } else {
+          extraHtml = '<section><h2>Explore Tasklume utilities</h2><p>Tasklume includes practical PDF, image, text, calculator and developer utilities. PDF tools help combine, split, optimize and organize documents. Image tools help resize, compress, crop and convert pictures. Text tools clean lists and count words. Calculators handle common date, time, percentage and unit tasks. Developer tools format and validate data. Most utilities process your input directly in the browser.</p><p><a href="/tools">Browse all tools</a> or read our <a href="/guide">helpful guides</a>.</p></section>';
+        }
+        const snapshot = '<main><h1>' + htmlEscape(route.heading) + '</h1><p>' + htmlEscape(route.body) + '</p>' + extraHtml + '<p><a href="/tools">Browse all free tools</a></p></main>';
         html = html.replace('<div id="root"></div>', '<div id="root">' + snapshot + '</div>');
         const dir = route.path === '/' ? dist : path.join(dist, route.path.slice(1));
         fs.mkdirSync(dir, { recursive: true });
