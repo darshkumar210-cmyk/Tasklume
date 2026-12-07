@@ -29,6 +29,19 @@ export const GUIDES: GuideArticle[] = [
           'Check exact byte deltas before downloading an optimized PDF.',
         ],
       },
+
+      {
+        heading: 'A practical workflow before sharing a PDF',
+        paragraphs: [
+          'Start with a copy of the original document and decide what the recipient actually needs. Remove blank pages, rotate scans, and put pages in reading order before you compress. If the PDF contains selectable text, preserve that text layer instead of converting every page into an image.',
+          'After processing, open the downloaded file and review the first page, last page, and any pages that contained tables or signatures. Compare the page count and file size with the original. A smaller file is useful only when the document remains readable and complete.',
+        ],
+        bullets: [
+          'Keep an untouched original until the exported file has been checked.',
+          'Use page extraction when you only need to share a small section.',
+          'Avoid uploading confidential files to tools whose processing method you do not understand.',
+        ],
+      },
     ],
   },
   {
@@ -57,6 +70,19 @@ export const GUIDES: GuideArticle[] = [
           'A 4000×3000 smartphone photo displayed in an 800px article column contains 25 times more pixels than necessary. Downscaling dimensions first with Image Resizer and then applying 80% compression yields dramatically smaller files with sharper visual results.',
         ],
       },
+
+      {
+        heading: 'Check the result at its real display size',
+        paragraphs: [
+          'Do not judge compression only from the percentage saved. Open the converted image at the size where it will actually appear and look for blurred text, blocky edges, or banding in gradients. For a logo, keep transparency if the design needs to sit on different backgrounds.',
+          'A good workflow is to resize to the required pixel dimensions first, convert to a format supported by the destination, and then compare the output visually. Keep a copy of the source image so you can return to it if the export settings were too aggressive.',
+        ],
+        bullets: [
+          'Use JPG for photographs when broad compatibility matters.',
+          'Use PNG when crisp edges or transparency are important.',
+          'Use WebP when the target platform supports it and smaller delivery size is useful.',
+        ],
+      },
     ],
   },
   {
@@ -79,6 +105,19 @@ export const GUIDES: GuideArticle[] = [
         heading: 'Deduplicating and sorting lists reliably',
         paragraphs: [
           'Before importing tags, customer emails, or URL lists into a database or CMS, run them through Duplicate Line Remover with whitespace trimming enabled. Removing trailing spaces prevents near-identical entries from slipping past exact matching.',
+        ],
+      },
+
+      {
+        heading: 'Preserve meaning while cleaning text',
+        paragraphs: [
+          'Before changing a large list, test the cleanup settings on a short sample. Some line breaks separate real records, while others are only visual wraps copied from a PDF. Removing every line break can accidentally join separate names, addresses, or instructions into one entry.',
+          'For reliable deduplication, decide whether matching should ignore letter case and surrounding spaces. Keep the original list until you have checked the number of rows before and after cleaning, especially when the text will be imported into another system.',
+        ],
+        bullets: [
+          'Use a small sample to confirm the cleanup rules.',
+          'Check a few records near the beginning, middle, and end.',
+          'Review the final row count before replacing the source list.',
         ],
       },
     ],
@@ -104,6 +143,19 @@ export const GUIDES: GuideArticle[] = [
           'Real-world API responses rarely share identical flat schemas across every record. Tasklume’s JSON to CSV Converter scans all array elements to build a unified column header list and flattens nested keys (such as customer.address.city) automatically.',
         ],
       },
+
+      {
+        heading: 'Make CSV output easier to use in spreadsheets',
+        paragraphs: [
+          'CSV is a plain-text format, so values containing commas, quotation marks, or line breaks must be escaped correctly. A reliable converter encloses affected values in quotes and doubles quotation marks inside a quoted field. This prevents one long address or note from shifting the remaining columns.',
+          'Check how the spreadsheet application interprets the file before editing the original export. Date-like strings, long identifiers, and values with leading zeroes can be automatically reformatted. If those values are identifiers rather than numbers, import them as text.',
+        ],
+        bullets: [
+          'Validate the JSON before converting it.',
+          'Check the header row and a few nested fields after export.',
+          'Preserve leading zeroes and long IDs by importing those columns as text.',
+        ],
+      },
     ],
   },
   {
@@ -127,6 +179,19 @@ export const GUIDES: GuideArticle[] = [
           'The 5 optional writing and discovery helpers inside AI Tools send your submitted text over HTTPS to a server-side proxy so provider API keys stay hidden. Requests are rate-limited, time-bounded, and never logged with file contents.',
         ],
       },
+
+      {
+        heading: 'Choose a tool based on the sensitivity of the input',
+        paragraphs: [
+          'Local browser processing and server-based AI are different privacy models. A local tool can process a file inside the current browser session, while an AI feature needs to send the text it analyses to a server and an AI provider. Read the explanation shown by the specific tool before entering personal or confidential information.',
+          'Use only the minimum information needed to complete a task. Remove account numbers, private addresses, and other identifying details from examples whenever possible. On a shared or public computer, close the tab after use and avoid saving sensitive output to a shared downloads folder.',
+        ],
+        bullets: [
+          'Prefer local processing for documents that do not need AI assistance.',
+          'Do not submit confidential information unless you are comfortable with the stated processing.',
+          'Check the privacy policy for retention and provider details before using optional AI features.',
+        ],
+      },
     ],
   },
   {
@@ -148,6 +213,19 @@ export const GUIDES: GuideArticle[] = [
         heading: 'Converting HH:MM shifts into decimal billing hours',
         paragraphs: [
           'A 7 hour 45 minute shift is 7.75 decimal hours—not 7.45. Always divide minutes by 60 before multiplying by hourly rates, or use Time Duration Calculator to view both formats simultaneously.',
+        ],
+      },
+
+      {
+        heading: 'Write down the formula before entering values',
+        paragraphs: [
+          'For a percentage of a number, multiply the number by the percentage and divide by 100. For percentage change, subtract the old value from the new value, divide by the old value, and multiply by 100. These are different questions, so label the result clearly before using it in a report or estimate.',
+          'For time calculations, distinguish clock time from decimal hours. Forty-five minutes is 0.75 hours, not 0.45 hours. For date ranges, check whether the task counts both endpoints and whether the dates use the same time zone. Daylight-saving changes can make elapsed hours differ from a simple count of calendar days.',
+        ],
+        bullets: [
+          'Write units beside every input and output.',
+          'Check whether a date range is inclusive or exclusive.',
+          'Verify one result with a simple hand calculation before relying on a long batch.',
         ],
       },
     ],
