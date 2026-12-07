@@ -295,7 +295,7 @@ export default defineConfig(({ mode }) => {
               return 'icons';
             }
             return undefined;
-          },,
+          },
         },
       },
     },
