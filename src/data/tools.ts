@@ -1,4 +1,4 @@
-import { ToolDefinition } from '../types/tasklume';
+import type { ToolDefinition } from '../types/tasklume.ts';
 
 export const TOOLS: ToolDefinition[] = [
   // ================= PDF TOOLS (1-6) =================
