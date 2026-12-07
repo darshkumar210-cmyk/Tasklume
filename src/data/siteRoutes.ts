@@ -109,7 +109,7 @@ export function buildRobotsTxt(baseUrl: string): string {
   return `${lines.join('\n')}\n`;
 }
 
-export function buildSitemapXml(baseUrl: string, lastmod = new Date().toISOString().slice(0, 10)): string {
+export function buildSitemapXml(baseUrl: string): string {
   const cleanBase = (baseUrl || DEFAULT_SITE_URL).replace(/\/$/, '');
   const entries = [
     ...PUBLIC_STATIC_ROUTES,
