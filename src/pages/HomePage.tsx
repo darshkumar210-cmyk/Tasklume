@@ -88,7 +88,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       />
 
       {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+      <section className="relative isolate overflow-hidden border-b border-slate-200/80 dark:border-slate-800 bg-gradient-to-br from-slate-50 via-white to-blue-50/80 dark:from-slate-950 dark:via-slate-950 dark:to-blue-950/30">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(37,99,235,0.1),transparent_65%)] dark:bg-[radial-gradient(ellipse_at_top,rgba(59,130,246,0.16),transparent_65%)]"
@@ -97,24 +97,24 @@ export function HomePage({ onNavigate }: HomePageProps) {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(37,99,235,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(37,99,235,0.035)_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,rgba(96,165,250,0.045)_1px,transparent_1px),linear-gradient(to_bottom,rgba(96,165,250,0.045)_1px,transparent_1px)] bg-[size:36px_36px]"
         />
-        <div className="relative mx-auto max-w-4xl px-4 sm:px-6 pt-12 pb-12 sm:pt-20 sm:pb-20 text-center">
-          <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.08] tracking-tight text-slate-900 dark:text-white text-balance">
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 pt-14 pb-14 sm:pt-24 sm:pb-20 text-center">
+          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white/80 px-3.5 py-1.5 text-xs font-bold tracking-wide text-blue-700 shadow-sm backdrop-blur dark:border-blue-800/70 dark:bg-slate-900/80 dark:text-blue-300"><Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> SIMPLE TOOLS. MORE DONE.</div>\n          <h1 className="mx-auto max-w-4xl font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.02] tracking-tight text-slate-950 dark:text-white text-balance">
             {t('hero.titlePart1')}{' '}
             <span className="text-blue-600 dark:text-blue-400">{t('hero.titlePart2')}</span>
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+          <p className="mx-auto mt-5 max-w-2xl text-base sm:text-xl leading-relaxed text-slate-600 dark:text-slate-300">
             {t('hero.subtitle')}
           </p>
 
-          <div className="mx-auto mt-7 sm:mt-8 max-w-2xl">
+          <div className="mx-auto mt-8 sm:mt-10 max-w-3xl rounded-2xl border border-slate-200/80 bg-white/90 p-2 shadow-[0_20px_70px_-30px_rgba(37,99,235,0.35)] ring-1 ring-white/70 backdrop-blur dark:border-slate-700 dark:bg-slate-900/90 dark:ring-slate-800">
             <SmartSearchBar onNavigate={onNavigate} />
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <a
               href="/tools"
               onClick={(e) => navClick(e, '/tools')}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-blue-600 hover:bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors whitespace-nowrap"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-blue-600 hover:bg-blue-700 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition-all hover:-translate-y-0.5 whitespace-nowrap"
             >
               {t('hero.browseAll', { count: TOOLS.length })}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -122,7 +122,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <a
               href="/tool/ai-task-discoverer"
               onClick={(e) => navClick(e, '/tool/ai-task-discoverer')}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-blue-500/70 hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white/90 dark:bg-slate-900 px-5 py-3 text-sm font-bold text-slate-700 dark:text-slate-200 hover:border-blue-500/70 hover:text-blue-600 dark:hover:text-blue-400 hover:-translate-y-0.5 transition-all whitespace-nowrap"
             >
               <Sparkles className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
               {t('hero.aiDiscover')}
@@ -136,7 +136,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 key={cat.slug}
                 href={`/tools/${cat.slug}`}
                 onClick={(e) => navClick(e, `/tools/${cat.slug}`)}
-                className="inline-flex min-h-[44px] items-center justify-center sm:justify-start gap-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-blue-500/70 dark:hover:border-blue-500/70 hover:bg-blue-50/60 dark:hover:bg-blue-950/35 hover:text-blue-600 dark:hover:text-blue-400 transition-colors whitespace-nowrap"
+                className="inline-flex min-h-11 items-center justify-center sm:justify-start gap-2 rounded-full border border-slate-200/90 dark:border-slate-700 bg-white/90 dark:bg-slate-900/90 px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 shadow-sm hover:border-blue-500/70 hover:bg-blue-50 dark:hover:bg-blue-950/40 hover:text-blue-600 dark:hover:text-blue-400 hover:-translate-y-0.5 transition-all whitespace-nowrap"
               >
                 <CategoryIcon category={cat.slug} className="h-3.5 w-3.5 shrink-0 text-blue-600 dark:text-blue-400" />
                 <span className="truncate">{t(`cat.${cat.slug}` as const)}</span>
@@ -145,7 +145,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </div>
 
           {/* Clean unboxed workspace summary bar */}
-          <div className="mx-auto mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+          <div className="mx-auto mt-9 grid max-w-3xl grid-cols-2 gap-2 sm:grid-cols-4">
             <span>{t('hero.localCount', { count: localCount })}</span>
             <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
             <span>{t('hero.aiCount', { count: aiCount })}</span>
