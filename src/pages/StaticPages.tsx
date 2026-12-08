@@ -119,7 +119,6 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
   const [error, setError] = useState<string | null>(null);
   const [submittedResult, setSubmittedResult] = useState<{
     emailSent: boolean;
-    recipient: string;
   } | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -173,10 +172,7 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
       }
 
       emailSent = Boolean(data.emailSent);
-      setSubmittedResult({
-        emailSent,
-        recipient: 'Tasklume support',
-      });
+      setSubmittedResult({ emailSent });
       setName('');
       setEmail('');
       setSubject('');
@@ -218,15 +214,11 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
           <div className="flex items-center gap-2.5 text-base font-semibold text-slate-900 dark:text-white">
             <CheckCircle2 className="h-5 w-5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
             <span>
-              {submittedResult.emailSent
-                ? t('contact.sentTo', { recipient: submittedResult.recipient })
-                : t('contact.received')}
+              {t('contact.received')}
             </span>
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-300">
-            {submittedResult.emailSent
-              ? t('contact.sentTo', { recipient: submittedResult.recipient })
-              : t('contact.savedNotice', { recipient: submittedResult.recipient })}
+            {t('contact.received')}
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <button
