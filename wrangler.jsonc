@@ -1,17 +1,9 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
+  "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "tasklume",
-  "main": "src/worker.ts",
-  "compatibility_date": "2025-11-01",
-  "assets": {
-    "directory": "./dist",
-    "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*", "/robots.txt", "/sitemap.xml"]
-  },
-  "observability": { "enabled": true },
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-07",
   "vars": {
-    "APP_URL": "https://tasklume.pages.dev",
-    "CONTACT_RECIPIENT_EMAIL": "darshkumar210@gmail.com"
+    "APP_URL": "https://tasklume.pages.dev"
   }
 }
