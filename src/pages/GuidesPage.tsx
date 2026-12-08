@@ -16,7 +16,7 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
   const { t } = useI18n();
   if (!slug) {
     return (
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10 space-y-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 space-y-8">
         <SeoHead
           title="Helpful Productivity & File Guides – Tasklume"
           description={formatSeoDescription(
@@ -41,7 +41,7 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
           <span className="font-semibold text-slate-900 dark:text-slate-100">{t('nav.guides')}</span>
         </nav>
 
-        <header className="max-w-2xl space-y-2">
+        <header className="page-hero max-w-3xl space-y-3">
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
             {t('guides.title')}
           </h1>
@@ -124,7 +124,7 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
   const seoDescription = formatSeoDescription(guide.summary, 'Practical step-by-step browser workflow guide on Tasklume.');
 
   return (
-    <article className="mx-auto max-w-4xl px-4 sm:px-6 py-10 space-y-10">
+    <article className="mx-auto max-w-5xl px-4 sm:px-6 py-10 space-y-10">
       <SeoHead
         title={seoTitle}
         description={seoDescription}
@@ -191,7 +191,7 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
         <span className="font-semibold text-slate-900 dark:text-slate-100 truncate max-w-xs">{guide.title}</span>
       </nav>
 
-      <header className="space-y-3 border-b border-slate-200 dark:border-slate-800 pb-6">
+      <header className="page-hero space-y-3">
         <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
           <span className="capitalize">{guide.category}</span>
           <span aria-hidden="true">·</span>
@@ -228,7 +228,7 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
       <AdPlacement slotId={`guide-article-${guide.slug}`} format="in-article" enabled={false} />
 
       {relatedTools.length > 0 && (
-        <section className="space-y-4 border-t border-slate-200 dark:border-slate-800 pt-8">
+        <section className="page-panel p-6 sm:p-8 space-y-4">
           <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">{t('guides.toolsMentioned')}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {relatedTools.map((tool) => (
