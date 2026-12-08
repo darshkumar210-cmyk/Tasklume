@@ -5,6 +5,7 @@ import {
   ChevronDown,
   ChevronRight,
   Lock,
+  LayoutGrid,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -53,7 +54,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
   return (
     <div>
       <SeoHead
-        title="Tasklume – Every task. One simple solution."
+        title="Tasklume | Online Tools for PDFs, Images, Text & More"
         description="Tasklume brings together practical online tools for PDFs, images, text, calculations, and developer workflows."
         path="/"
         jsonLd={[
@@ -65,7 +66,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             applicationCategory: 'UtilitiesApplication',
             operatingSystem: 'All',
             description:
-              'Every task. One simple solution. Free browser-based PDF, image, text, calculator, and developer tools.',
+              'Tasklume brings together practical online tools for PDFs, images, text, calculations, and developer workflows.',
             offers: {
               '@type': 'Offer',
               price: '0',
