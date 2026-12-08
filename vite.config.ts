@@ -166,14 +166,14 @@ function routePrerender(siteUrl: string): Plugin {
   return {
     name: 'tasklume-route-prerender',
     apply: 'build',
-    closeBundle() {
+    writeBundle() {
       const dist = path.resolve(import.meta.dirname, 'dist');
       const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
       const origin = siteUrl.replace(/\/$/, '');
       const routes: { path: string; title: string; description: string; heading: string; body: string }[] = [];
       const add = (path: string, title: string, description: string, heading: string, body: string) =>
         routes.push({ path, title, description, heading, body });
-      add('/', 'Tasklume – Free Online Productivity Tools', 'Free browser-based PDF, image, text, calculator and developer tools. No installation or account required.', 'Free Online Tools for Everyday Tasks', 'Merge and split PDFs, compress images, clean text, calculate dates and format developer data. Core tools run locally in your browser without an account.');
+      add('/', 'Tasklume | Online Tools for PDFs, Images, Text & More', 'Tasklume brings together practical online tools for PDFs, images, text, calculations, and developer workflows.', 'Tasklume Online Tools', 'Explore a focused collection of tools for documents, images, text, calculations and developer workflows in one clean workspace.');
       add('/tools', 'All Free Online Tools – Tasklume', 'Browse free PDF, image, text, calculator, developer and optional AI tools.', 'All Free Online Tools', 'Explore the complete directory of browser-based file, text, calculation and developer utilities.');
       add('/guide', 'Productivity & File Guides – Tasklume', 'Practical guides for PDF workflows, image optimization, text cleanup, JSON conversion, privacy and calculations.', 'Tasklume Guides', 'Read practical guides covering browser-based file workflows, image optimization, text cleanup, data conversion and everyday calculations.');
       const statics = [
@@ -187,7 +187,7 @@ function routePrerender(siteUrl: string): Plugin {
       for (const item of statics) add(...item);
       for (const cat of CATEGORIES) add('/tools/' + cat.slug, cat.name + ' – Free Online Tools – Tasklume', cat.description, cat.name, cat.description + ' Choose a tool below. Core utilities process data locally in your browser.');
       for (const tool of TOOLS) {
-        const desc = tool.shortDescription + (tool.processingMode === 'local' ? ' Runs locally in your browser with no signup.' : ' Optional AI helper; core utilities work without AI.');
+        const desc = tool.shortDescription + (tool.processingMode === 'local' ? ' Runs locally in your browser.' : ' Optional AI helper; core utilities work without AI.');
         add('/tool/' + tool.slug, tool.name + ' – Free Online Tool – Tasklume', desc.slice(0, 157), tool.name, [tool.shortDescription, ...(tool.explanatoryContent?.paragraphs || [])].join(' '));
       }
       for (const guide of GUIDES) {

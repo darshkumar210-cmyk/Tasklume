@@ -66,3 +66,179 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Signature UI: complete site + actual tool workspaces, light and dark */
+.tasklume-app {
+  color-scheme: light;
+  background: #f5f7fc;
+  color: #172033;
+}
+.dark .tasklume-app {
+  color-scheme: dark;
+  background: #080d19;
+  color: #e5edf8;
+}
+.tasklume-app main {
+  min-width: 0;
+  background:
+    radial-gradient(ellipse at 7% 0%, rgba(99,102,241,.075), transparent 34rem),
+    radial-gradient(ellipse at 96% 22%, rgba(6,182,212,.055), transparent 30rem);
+}
+.dark .tasklume-app main {
+  background:
+    radial-gradient(ellipse at 7% 0%, rgba(99,102,241,.13), transparent 34rem),
+    radial-gradient(ellipse at 96% 22%, rgba(6,182,212,.09), transparent 30rem);
+}
+.tasklume-app main > div.mx-auto,
+.tasklume-app main > article.mx-auto {
+  padding-top: clamp(1.5rem, 4vw, 3.25rem);
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+.tasklume-app main h1 { letter-spacing: -.04em; line-height: 1.1; }
+.tasklume-app main h2 { letter-spacing: -.025em; }
+.tasklume-app main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea) {
+  border-radius: 14px;
+  border-color: #d7deeb;
+  background-color: #fff;
+  color: #172033;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.dark .tasklume-app main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea) {
+  border-color: #334155;
+  background-color: #111a2b;
+  color: #e5edf8;
+}
+.tasklume-app main :is(input,select,textarea):focus-visible {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 4px rgba(99,102,241,.14);
+  outline: none;
+}
+.tasklume-app main button[class*="bg-blue-600"],
+.tasklume-app main a[class*="bg-blue-600"] {
+  background-image: linear-gradient(110deg,#4f46e5,#0891b2);
+  border-color: transparent;
+  box-shadow: 0 10px 24px -15px rgba(79,70,229,.8);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.tasklume-app main button[class*="bg-blue-600"]:hover,
+.tasklume-app main a[class*="bg-blue-600"]:hover {
+  filter: saturate(1.12) brightness(1.04);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px -15px rgba(79,70,229,.8);
+}
+.tasklume-app main :is(a,button)[class*="text-blue-600"],
+.tasklume-app main :is(a,button)[class*="text-blue-700"] { color: #4f46e5; }
+.dark .tasklume-app main :is(a,button)[class*="text-blue-600"],
+.dark .tasklume-app main :is(a,button)[class*="text-blue-400"] { color: #67e8f9; }
+
+/* Tool detail: make the interactive workspace the visual centre */
+.tasklume-app .tool-page-shell { max-width: 78rem; }
+.tasklume-app .tool-page-heading {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(99,102,241,.16);
+  border-radius: 1.8rem;
+  padding: clamp(1.25rem,3vw,2rem);
+  background: linear-gradient(120deg,#fff 0%,#f0f4ff 55%,#ecfeff 100%);
+  box-shadow: 0 22px 55px -42px rgba(79,70,229,.45);
+}
+.dark .tasklume-app .tool-page-heading {
+  border-color: rgba(129,140,248,.22);
+  background: linear-gradient(120deg,#111a2b 0%,#151d36 55%,#102631 100%);
+  box-shadow: 0 24px 58px -42px rgba(0,0,0,.85);
+}
+.tasklume-app .tool-workspace {
+  overflow: hidden;
+  border: 1px solid rgba(99,102,241,.24);
+  border-radius: 1.8rem;
+  background: #fff;
+  box-shadow: 0 28px 75px -48px rgba(49,46,129,.4);
+}
+.dark .tasklume-app .tool-workspace {
+  border-color: rgba(129,140,248,.26);
+  background: #0e1728;
+  box-shadow: 0 28px 75px -48px rgba(0,0,0,.95);
+}
+.tasklume-app .tool-workspace-bar {
+  min-height: 3.5rem;
+  background: linear-gradient(100deg,#eef2ff,#ecfeff);
+  border-bottom: 1px solid #dbe4f5;
+}
+.dark .tasklume-app .tool-workspace-bar {
+  background: linear-gradient(100deg,#18213d,#102b38);
+  border-bottom-color: #29364c;
+}
+.tasklume-app .tool-workspace-content {
+  padding: clamp(1rem,2.5vw,2rem);
+  background:
+    radial-gradient(ellipse at 0 0,rgba(99,102,241,.035),transparent 24rem),
+    #fff;
+}
+.dark .tasklume-app .tool-workspace-content {
+  background:
+    radial-gradient(ellipse at 0 0,rgba(99,102,241,.09),transparent 24rem),
+    #0e1728;
+}
+.tasklume-app .tool-workspace-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea) {
+  min-height: 2.75rem;
+  border-radius: .85rem;
+}
+.tasklume-app .tool-workspace-content :is(button,a)[class*="rounded"] { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.tasklume-app .tool-workspace-content :is(button,a):focus-visible {
+  outline: 3px solid rgba(99,102,241,.55);
+  outline-offset: 2px;
+}
+.tasklume-app .tool-workspace-content :is(pre,textarea.font-mono,code) { overflow-wrap: anywhere; }
+
+/* Consistent content panels for Guides, Contact, About and policy pages */
+.tasklume-app .page-panel {
+  border: 1px solid rgba(148,163,184,.25);
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: 0 18px 45px -38px rgba(15,23,42,.38);
+}
+.dark .tasklume-app .page-panel {
+  border-color: rgba(100,116,139,.3);
+  background: #111a2b;
+  box-shadow: 0 20px 48px -38px rgba(0,0,0,.9);
+}
+.tasklume-app .page-hero {
+  border: 1px solid rgba(99,102,241,.16);
+  border-radius: 1.7rem;
+  padding: clamp(1.25rem,3vw,2rem);
+  background: linear-gradient(120deg,#fff 0%,#f0f4ff 60%,#ecfeff 100%);
+}
+.dark .tasklume-app .page-hero {
+  border-color: rgba(129,140,248,.22);
+  background: linear-gradient(120deg,#111a2b 0%,#151d36 60%,#102631 100%);
+}
+.tasklume-app main :is(.group[class*="rounded-xl"][class*="border"],.group[class*="rounded-2xl"][class*="border"]) {
+  border-radius: 1.4rem;
+  transition: transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.tasklume-app main :is(.group[class*="rounded-xl"][class*="border"],.group[class*="rounded-2xl"][class*="border"]):hover {
+  border-color: rgba(99,102,241,.5);
+  box-shadow: 0 22px 48px -32px rgba(79,70,229,.5);
+}
+.tasklume-app footer {
+  margin-top: 4rem;
+  color: #cbd5e1;
+  background: linear-gradient(145deg,#0b1020 0%,#111b32 58%,#0c1d2c 100%);
+  border-color: rgba(148,163,184,.18);
+}
+.tasklume-app footer :is(h2,a,p) { color: #cbd5e1; }
+.tasklume-app footer a:hover { color: #67e8f9; }
+.tasklume-app footer .border-t { border-color: rgba(148,163,184,.2); }
+.tasklume-app footer a:focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; border-radius: 4px; }
+.tasklume-app [aria-label="Phone quick navigation"] {
+  background: rgba(11,16,32,.96);
+  border-color: rgba(148,163,184,.22);
+  color: #e2e8f0;
+}
+.tasklume-app [aria-label="Phone quick navigation"] :is(a,button) { color: #cbd5e1; }
+.tasklume-app [aria-label="Phone quick navigation"] [aria-current="page"] { color: #67e8f9; }
+@media (max-width: 639px) {
+  .tasklume-app footer { margin-top: 2.5rem; }
+  .tasklume-app .tool-workspace { border-radius: 1.25rem; }
+}

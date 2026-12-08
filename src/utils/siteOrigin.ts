@@ -1,18 +1,8 @@
 import { DEFAULT_SITE_URL } from '../data/siteRoutes';
 
+// Keep one canonical origin across Cloudflare and Vercel preview deployments.
+// Update DEFAULT_SITE_URL only when Tasklume intentionally moves to a custom domain.
 export function getSiteOrigin(): string {
-  const configured = import.meta.env.VITE_SITE_URL?.trim();
-  if (configured) {
-    try {
-      const parsed = new URL(configured);
-      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
-        return parsed.origin;
-      }
-    } catch {
-      // Fall back to default canonical site URL
-    }
-  }
-
   return DEFAULT_SITE_URL;
 }
 

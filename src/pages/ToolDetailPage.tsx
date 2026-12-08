@@ -148,7 +148,7 @@ export function ToolDetailPage({ slug, onNavigate }: ToolDetailPageProps) {
   };
 
   return (
-    <div className="mx-auto max-w-5xl px-4 sm:px-6 py-8 sm:py-10 space-y-10">
+    <div className="tool-page-shell mx-auto max-w-5xl px-4 sm:px-6 py-8 sm:py-10 space-y-8 sm:space-y-10">
       <SeoHead
         title={seoTitle}
         description={seoDescription}
@@ -184,7 +184,7 @@ export function ToolDetailPage({ slug, onNavigate }: ToolDetailPageProps) {
       </nav>
 
       {/* 2 & 3. Tool Title & Short Description */}
-      <header className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+      <header className="tool-page-heading flex flex-col sm:flex-row sm:items-start justify-between gap-4">
         <div className="space-y-2.5 max-w-3xl">
           <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
             {tool.processingMode === 'local' ? (
@@ -250,11 +250,11 @@ export function ToolDetailPage({ slug, onNavigate }: ToolDetailPageProps) {
       {/* 4. Working Tool Interface (Prominent) */}
       <section
         aria-label={t('tool.workspace', { name: tool.name })}
-        className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm"
+        className="tool-workspace"
       >
-        <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 bg-blue-50/35 dark:bg-slate-950/60 px-5 py-3">
+        <div className="tool-workspace-bar flex flex-wrap items-center justify-between gap-2 px-5 py-4">
           <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200">
-            <CategoryIcon category={tool.category} className="h-4 w-4 text-blue-600 dark:text-blue-400" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/80 text-indigo-600 shadow-sm ring-1 ring-indigo-100 dark:bg-slate-900/80 dark:text-cyan-300 dark:ring-slate-700"><CategoryIcon category={tool.category} className="h-5 w-5" /></span>
             <span>{t('tool.workspace', { name: tool.name })}</span>
           </div>
           <span className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -262,7 +262,7 @@ export function ToolDetailPage({ slug, onNavigate }: ToolDetailPageProps) {
           </span>
         </div>
 
-        <div className="p-3.5 sm:p-6">
+        <div className="tool-workspace-content">
           <ErrorBoundary
             key={`${tool.slug}-${workspaceResetKey}`}
             inline
@@ -277,7 +277,7 @@ export function ToolDetailPage({ slug, onNavigate }: ToolDetailPageProps) {
 
       {/* 5 & 6. Instructions + Example Usage */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-3">
+        <div className="page-panel p-6 space-y-3">
           <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">{t('tool.howToUse')}</h2>
           <ol className="space-y-2.5 text-sm text-slate-600 dark:text-slate-300 list-decimal pl-5">
             {tool.instructions.map((step) => (
@@ -315,7 +315,7 @@ export function ToolDetailPage({ slug, onNavigate }: ToolDetailPageProps) {
         <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
           {t('home.faqTitle')}
         </h2>
-        <div className="divide-y divide-slate-200 dark:divide-slate-800 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+        <div className="page-panel divide-y divide-slate-200 dark:divide-slate-800 overflow-hidden">
           {tool.faqs.map((faq, idx) => {
             const isOpen = openFaq === idx;
             const panelId = `tool-faq-${tool.slug}-${idx}`;

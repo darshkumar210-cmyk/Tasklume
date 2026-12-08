@@ -73,6 +73,7 @@ export function SeoHead({
         : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
     );
     setMeta('meta[name="application-name"]', 'name', 'application-name', 'Tasklume');
+    setMeta('meta[name="author"]', 'name', 'author', 'Tasklume');
     setMeta('meta[property="og:type"]', 'property', 'og:type', ogType);
     setMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'Tasklume');
     setMeta('meta[property="og:title"]', 'property', 'og:title', fullTitle);

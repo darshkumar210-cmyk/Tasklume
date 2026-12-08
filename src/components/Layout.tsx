@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Globe, Home, LayoutGrid, Menu, MessageSquare, Moon, Search, Sun, X } from 'lucide-react';
+import { BookOpen, Globe, Home, Info, Layers, LayoutGrid, Menu, MessageSquare, Moon, Search, Sun, X } from 'lucide-react';
 import { useI18n } from '../context/I18nContext';
 import { CATEGORIES } from '../data/categories';
 import type { Locale } from '../i18n/translations';
@@ -58,7 +58,7 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 pb-16 md:pb-0">
+    <div className="tasklume-app min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 pb-16 md:pb-0">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-lg"
@@ -67,11 +67,13 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
       </a>
 
       {/* Top Bar: sticky on desktop; compact static header on phones so mobile bottom tab bar stays within 15% sticky budget */}
-      <header className="relative md:sticky md:top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md">
-        <div className="mx-auto flex h-14 sm:h-16 max-w-6xl items-center justify-between gap-2 sm:gap-6 px-4 sm:px-6">
+      <header className="relative md:sticky md:top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-[#0b1020]/95 shadow-[0_8px_30px_-24px_rgba(15,23,42,0.4)] backdrop-blur-xl">
+        <div className="mx-auto flex h-16 sm:h-[76px] max-w-7xl items-center justify-between gap-2 sm:gap-6 px-4 sm:px-6">
           {/* Zone 1: Brand mark & wordmark */}
           <a
             href="/"
+            aria-label="Tasklume home"
+            title="Go to Tasklume home"
             onClick={(e) => handleNavClick(e, '/')}
             className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 rounded"
           >
@@ -80,27 +82,29 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
           </a>
 
           {/* Zone 2: Primary navigation links */}
-          <nav aria-label="Main navigation" className="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-medium">
+          <nav aria-label="Main navigation" className="hidden md:flex items-center gap-1 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-1.5 text-sm font-semibold dark:border-slate-800 dark:bg-slate-900/70">
             {[
-              { label: t('nav.home'), path: '/' },
-              { label: t('nav.allTools'), path: '/tools' },
-              { label: t('nav.categories'), path: '/#categories' },
-              { label: t('nav.guides'), path: '/guide' },
-              { label: t('nav.about'), path: '/about' },
+              { label: t('nav.home'), path: '/', icon: Home },
+              { label: t('nav.allTools'), path: '/tools', icon: LayoutGrid },
+              { label: t('nav.categories'), path: '/#categories', icon: Layers },
+              { label: t('nav.guides'), path: '/guide', icon: BookOpen },
+              { label: t('nav.about'), path: '/about', icon: Info },
             ].map((item) => {
               const active = item.path === '/#categories' ? pathname.startsWith('/tools/') : isActive(item.path);
+              const NavIcon = item.icon;
               return (
                 <a
                   key={item.path}
                   href={item.path}
                   aria-current={active ? 'page' : undefined}
                   onClick={(e) => handleNavClick(e, item.path)}
-                  className={`whitespace-nowrap shrink-0 transition-colors hover:text-blue-600 dark:hover:text-blue-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 rounded ${
+                  className={`whitespace-nowrap shrink-0 rounded-xl px-3.5 py-2.5 transition-all hover:text-indigo-700 dark:hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 ${
                     active
-                      ? 'text-blue-600 dark:text-blue-400 underline decoration-blue-600/70 dark:decoration-blue-400/70 underline-offset-8'
+                      ? 'bg-white text-indigo-700 shadow-sm ring-1 ring-slate-200/80 dark:bg-slate-800 dark:text-cyan-300 dark:ring-slate-700'
                       : 'text-slate-600 dark:text-slate-300'
                   }`}
                 >
+                  <NavIcon className="mr-1.5 inline-block h-4 w-4 -translate-y-px" aria-hidden="true" />
                   {item.label}
                 </a>
               );
@@ -148,8 +152,9 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
               type="button"
               onClick={toggleTheme}
               aria-label={dark ? t('nav.switchToLight') : t('nav.switchToDark')}
+              aria-pressed={!dark}
               title={dark ? t('nav.switchToLight') : t('nav.switchToDark')}
-              className="inline-flex min-h-[44px] min-w-[44px] sm:h-10 sm:w-10 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-blue-500/70 dark:hover:border-blue-500/60 hover:bg-blue-50/50 dark:hover:bg-slate-800 hover:text-blue-600 dark:hover:text-blue-400 transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              className="inline-flex min-h-[44px] min-w-[44px] sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-indigo-200/80 dark:border-slate-700 bg-gradient-to-br from-white to-indigo-50 dark:from-slate-900 dark:to-slate-800 text-indigo-600 dark:text-cyan-300 shadow-sm hover:-translate-y-0.5 hover:border-indigo-400 dark:hover:border-cyan-700 hover:shadow-md transition-all shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
             >
               {dark ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
             </button>
@@ -174,13 +179,15 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
             className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1"
           >
             {[
-              { label: t('nav.home'), path: '/' },
-              { label: t('nav.allTools'), path: '/tools' },
-              { label: t('nav.categories'), path: '/#categories' },
-              { label: t('nav.guides'), path: '/guide' },
-              { label: t('nav.about'), path: '/about' },
-              { label: t('nav.contact'), path: '/contact' },
-            ].map((item) => (
+              { label: t('nav.home'), path: '/', icon: Home },
+              { label: t('nav.allTools'), path: '/tools', icon: LayoutGrid },
+              { label: t('nav.categories'), path: '/#categories', icon: Layers },
+              { label: t('nav.guides'), path: '/guide', icon: BookOpen },
+              { label: t('nav.about'), path: '/about', icon: Info },
+              { label: t('nav.contact'), path: '/contact', icon: MessageSquare },
+            ].map((item) => {
+              const NavIcon = item.icon;
+              return (
               <a
                 key={item.path}
                 href={item.path}
@@ -188,9 +195,11 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
                 onClick={(e) => handleNavClick(e, item.path)}
                 className="flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900"
               >
+                <NavIcon className="mr-3 h-4 w-4 text-indigo-500 dark:text-cyan-300" aria-hidden="true" />
                 {item.label}
               </a>
-            ))}
+              );
+            })}
 
             <div className="mt-2 flex items-center justify-between gap-3 border-t border-slate-200/80 dark:border-slate-800/80 px-3 pt-3 pb-1">
               <label

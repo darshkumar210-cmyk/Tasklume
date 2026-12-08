@@ -43,13 +43,13 @@ export const TRANSLATIONS = {
     'hero.titlePart1': 'Every task.',
     'hero.titlePart2': 'One simple solution.',
     'hero.subtitle':
-      'Merge PDFs, compress images, clean text, convert JSON, and run everyday calculations directly in your browser with no accounts or software installs.',
+      'Explore a focused collection of tools for PDFs, images, text, calculations, and developer workflows—all in one clean workspace.',
     'hero.browseAll': 'Browse all {{count}} tools',
     'hero.aiDiscover': 'AI Task Discovery',
     'hero.localCount': '{{count}} Local Browser Tools',
     'hero.aiCount': '{{count}} Optional AI Helpers',
     'hero.workspacesCount': '{{count}} Workspaces',
-    'hero.noAccount': 'No Account Required',
+    'hero.noAccount': '',
     'home.savedTools': 'Your saved tools',
     'home.manageDirectory': 'Manage in directory',
     'home.popularTools': 'Popular tools',
@@ -80,8 +80,8 @@ export const TRANSLATIONS = {
     'home.readGuide': 'Read guide',
     'home.minRead': '{{minutes}} min read',
     'home.faqTitle': 'Frequently asked questions',
-    'home.faq1Q': 'Do I need to install software or create an account to use Tasklume?',
-    'home.faq1A': 'No. Every tool runs directly in your browser without downloads, accounts, or paywalls.',
+    'home.faq1Q': 'What can I do with Tasklume?',
+    'home.faq1A': 'Tasklume brings together practical tools for documents, images, text, calculations, and developer tasks in one workspace.',
     'home.faq2Q': 'Are my PDFs, images, and text payloads uploaded to a server?',
     'home.faq2A':
       'All 30 core PDF, image, text, calculator, and developer tools run locally inside your browser tab. Only the optional AI tools communicate with a server-side endpoint when you explicitly submit text there.',
@@ -202,7 +202,7 @@ export const TRANSLATIONS = {
     'hero.titlePart1': 'Cada tarea.',
     'hero.titlePart2': 'Una solución simple.',
     'hero.subtitle':
-      'Une PDFs, comprime imágenes, limpia texto, convierte JSON y realiza cálculos diarios directamente en tu navegador sin cuentas ni descargas.',
+      'Herramientas prácticas para PDF, imágenes, texto, cálculos y tareas de desarrollo, reunidas en un solo espacio.',
     'hero.browseAll': 'Explorar las {{count}} herramientas',
     'hero.aiDiscover': 'Buscador IA',
     'hero.localCount': '{{count}} herramientas locales',
@@ -361,7 +361,7 @@ export const TRANSLATIONS = {
     'hero.titlePart1': 'Chaque tâche.',
     'hero.titlePart2': 'Une solution simple.',
     'hero.subtitle':
-      'Fusionnez des PDF, compressez des images, nettoyez du texte, convertissez du JSON et calculez directement dans votre navigateur sans compte ni installation.',
+      'Des outils pratiques pour les PDF, les images, le texte, les calculs et les tâches de développement, réunis dans un seul espace.',
     'hero.browseAll': 'Explorer les {{count}} outils',
     'hero.aiDiscover': 'Découverte IA',
     'hero.localCount': '{{count}} outils locaux',
@@ -519,7 +519,7 @@ export const TRANSLATIONS = {
     'hero.titlePart1': 'Jede Aufgabe.',
     'hero.titlePart2': 'Eine einfache Lösung.',
     'hero.subtitle':
-      'PDFs zusammenfügen, Bilder komprimieren, Texte bereinigen, JSON umwandeln und Alltagsrechnungen direkt im Browser erledigen – ohne Konto oder Installation.',
+      'Praktische Werkzeuge für PDFs, Bilder, Text, Berechnungen und Entwickleraufgaben – an einem zentralen Ort.',
     'hero.browseAll': 'Alle {{count}} Tools entdecken',
     'hero.aiDiscover': 'KI-Tool-Finder',
     'hero.localCount': '{{count}} lokale Browser-Tools',
@@ -677,7 +677,7 @@ export const TRANSLATIONS = {
     'hero.titlePart1': 'हर काम।',
     'hero.titlePart2': 'एक सरल समाधान।',
     'hero.subtitle':
-      'बिना किसी अकाउंट या सॉफ़्टवेयर इंस्टॉल किए सीधे अपने ब्राउज़र में PDF मर्ज करें, इमेज कंप्रेस करें, टेक्स्ट साफ़ करें, JSON बदलें और गणना करें।',
+      'PDF, इमेज, टेक्स्ट, कैलकुलेशन और डेवलपर टास्क के लिए उपयोगी टूल्स—सब एक ही जगह पर।',
     'hero.browseAll': 'सभी {{count}} टूल्स देखें',
     'hero.aiDiscover': 'AI टूल खोज',
     'hero.localCount': '{{count}} लोकल ब्राउज़र टूल्स',

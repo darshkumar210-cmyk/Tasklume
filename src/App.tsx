@@ -54,7 +54,7 @@ export default function App() {
     if (normalized === '/cookies') return <CookiesPage onNavigate={navigate} />;
 
     return (
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 py-20 text-center space-y-4">
+      <div className="page-panel mx-auto max-w-3xl px-6 sm:px-10 py-16 sm:py-20 text-center space-y-5">
         <SeoHead
           title="Page Not Found – Tasklume"
           description="The requested Tasklume page could not be found."

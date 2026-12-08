@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react';
+import { BookOpen, ChevronRight } from 'lucide-react';
 import { useI18n } from '../context/I18nContext';
 import { GUIDES, getGuideBySlug } from '../data/guides';
 import { getToolBySlug } from '../data/tools';
@@ -16,7 +16,7 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
   const { t } = useI18n();
   if (!slug) {
     return (
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10 space-y-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 space-y-8">
         <SeoHead
           title="Helpful Productivity & File Guides – Tasklume"
           description={formatSeoDescription(
@@ -41,7 +41,7 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
           <span className="font-semibold text-slate-900 dark:text-slate-100">{t('nav.guides')}</span>
         </nav>
 
-        <header className="max-w-2xl space-y-2">
+        <header className="page-hero max-w-3xl space-y-3">
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
             {t('guides.title')}
           </h1>
@@ -61,10 +61,11 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
                   e.preventDefault();
                   onNavigate(href);
                 }}
-                className="group flex flex-col justify-between rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-blue-500/70 hover:shadow-[0_10px_24px_-10px_rgba(37,99,235,0.2)] hover:-translate-y-0.5 transition-all duration-150"
+                className="group flex flex-col justify-between rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-[0_16px_42px_-34px_rgba(15,23,42,0.4)] hover:border-indigo-300 dark:hover:border-indigo-700 hover:shadow-[0_25px_48px_-30px_rgba(79,70,229,0.36)] hover:-translate-y-1 transition-all duration-300"
               >
                 <div>
-                  <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-50 to-cyan-50 text-indigo-600 dark:from-indigo-950/60 dark:to-cyan-950/40 dark:text-cyan-300"><BookOpen className="h-5 w-5" aria-hidden="true" /></div>
+                <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                     <span className="capitalize">{guide.category}</span>
                     <span aria-hidden="true">·</span>
                     <span>{t('home.minRead', { minutes: guide.readMinutes })}</span>
@@ -123,7 +124,7 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
   const seoDescription = formatSeoDescription(guide.summary, 'Practical step-by-step browser workflow guide on Tasklume.');
 
   return (
-    <article className="mx-auto max-w-4xl px-4 sm:px-6 py-10 space-y-10">
+    <article className="mx-auto max-w-5xl px-4 sm:px-6 py-10 space-y-10">
       <SeoHead
         title={seoTitle}
         description={seoDescription}
@@ -190,7 +191,7 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
         <span className="font-semibold text-slate-900 dark:text-slate-100 truncate max-w-xs">{guide.title}</span>
       </nav>
 
-      <header className="space-y-3 border-b border-slate-200 dark:border-slate-800 pb-6">
+      <header className="page-hero space-y-3">
         <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
           <span className="capitalize">{guide.category}</span>
           <span aria-hidden="true">·</span>
@@ -227,7 +228,7 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
       <AdPlacement slotId={`guide-article-${guide.slug}`} format="in-article" enabled={false} />
 
       {relatedTools.length > 0 && (
-        <section className="space-y-4 border-t border-slate-200 dark:border-slate-800 pt-8">
+        <section className="page-panel p-6 sm:p-8 space-y-4">
           <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">{t('guides.toolsMentioned')}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {relatedTools.map((tool) => (

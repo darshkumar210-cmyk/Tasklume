@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Bookmark, ChevronRight, Lock, RotateCcw, Search, Server } from 'lucide-react';
+import { Bookmark, ChevronRight, LayoutGrid, Lock, RotateCcw, Search, Server } from 'lucide-react';
 import { useI18n } from '../context/I18nContext';
 import { useSavedTools } from '../context/SavedToolsContext';
 import { CATEGORIES, getCategoryBySlug } from '../data/categories';
@@ -90,7 +90,7 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10 space-y-8">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 py-10 space-y-8">
       <SeoHead
         title={pageTitle}
         description={seoDescription}
@@ -145,7 +145,7 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
       </nav>
 
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div className="page-hero flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="max-w-2xl">
           <div className="flex items-center gap-2.5">
             {activeCategory && (
@@ -178,13 +178,13 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
             onChange={(e) => setFilterText(e.target.value)}
             placeholder={t('dir.filterPlaceholder')}
             aria-label={t('dir.filterPlaceholder')}
-            className="w-full min-h-[44px] rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 py-2 pl-9 pr-3 text-sm text-slate-900 dark:text-slate-100 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+            className="w-full min-h-[48px] rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 py-2 pl-10 pr-3 text-sm text-slate-900 dark:text-slate-100 focus:border-indigo-600 focus:outline-none focus:ring-4 focus:ring-indigo-500/10"
           />
         </div>
       </div>
 
       {/* Interactive Category Tabs & Processing Mode Filter */}
-      <div className="space-y-3 border-b border-slate-200 dark:border-slate-800 pb-4">
+      <div className="page-panel p-4 sm:p-5 space-y-4">
         <div className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 pb-1 sm:mx-0 sm:px-0 sm:pb-0 sm:flex-wrap">
           <button
             type="button"
@@ -194,11 +194,11 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
             }}
             className={`min-h-[44px] shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
               !activeCategory && !savedOnly
-                ? 'bg-blue-600 text-white shadow-xs dark:bg-blue-600'
+                ? 'bg-gradient-to-r from-indigo-600 to-cyan-600 text-white shadow-md shadow-indigo-500/20'
                 : 'border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-400/70'
             }`}
           >
-            {t('dir.all')} ({TOOLS.length})
+            <LayoutGrid className="mr-1.5 inline-block h-4 w-4" aria-hidden="true" />{t('dir.all')} ({TOOLS.length})
           </button>
           {CATEGORIES.map((cat) => {
             const count = TOOLS.filter((item) => item.category === cat.slug).length;
@@ -213,11 +213,11 @@ export function ToolsDirectoryPage({ categorySlug, onNavigate }: ToolsDirectoryP
                 }}
                 className={`min-h-[44px] shrink-0 rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
                   active
-                    ? 'bg-blue-600 text-white shadow-xs dark:bg-blue-600'
+                    ? 'bg-gradient-to-r from-indigo-600 to-cyan-600 text-white shadow-md shadow-indigo-500/20'
                     : 'border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:border-blue-400/70'
                 }`}
               >
-                {t(`cat.${cat.slug}` as const)} ({count})
+                <CategoryIcon category={cat.slug} className="mr-1.5 inline-block h-4 w-4 -translate-y-px" />{t(`cat.${cat.slug}` as const)} ({count})
               </button>
             );
           })}
