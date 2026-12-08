@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Globe, Home, LayoutGrid, Menu, MessageSquare, Moon, Search, Sun, X } from 'lucide-react';
+import { BookOpen, Globe, Home, Info, Layers, LayoutGrid, Menu, MessageSquare, Moon, Search, Sun, X } from 'lucide-react';
 import { useI18n } from '../context/I18nContext';
 import { CATEGORIES } from '../data/categories';
 import type { Locale } from '../i18n/translations';
@@ -82,13 +82,14 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
           {/* Zone 2: Primary navigation links */}
           <nav aria-label="Main navigation" className="hidden md:flex items-center gap-1 rounded-2xl border border-slate-200/80 bg-slate-50/80 p-1.5 text-sm font-semibold dark:border-slate-800 dark:bg-slate-900/70">
             {[
-              { label: t('nav.home'), path: '/' },
-              { label: t('nav.allTools'), path: '/tools' },
-              { label: t('nav.categories'), path: '/#categories' },
-              { label: t('nav.guides'), path: '/guide' },
-              { label: t('nav.about'), path: '/about' },
+              { label: t('nav.home'), path: '/', icon: Home },
+              { label: t('nav.allTools'), path: '/tools', icon: LayoutGrid },
+              { label: t('nav.categories'), path: '/#categories', icon: Layers },
+              { label: t('nav.guides'), path: '/guide', icon: BookOpen },
+              { label: t('nav.about'), path: '/about', icon: Info },
             ].map((item) => {
               const active = item.path === '/#categories' ? pathname.startsWith('/tools/') : isActive(item.path);
+              const NavIcon = item.icon;
               return (
                 <a
                   key={item.path}
@@ -101,6 +102,7 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
                       : 'text-slate-600 dark:text-slate-300'
                   }`}
                 >
+                  <NavIcon className="mr-1.5 inline-block h-4 w-4 -translate-y-px" aria-hidden="true" />
                   {item.label}
                 </a>
               );
