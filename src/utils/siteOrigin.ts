@@ -6,6 +6,3 @@ export function getSiteOrigin(): string {
   return DEFAULT_SITE_URL;
 }
 
-export function getContactEmail(): string {
-  return import.meta.env.VITE_CONTACT_EMAIL?.trim() || 'darshkumar210@gmail.com';
-}
