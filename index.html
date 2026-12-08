@@ -61,9 +61,11 @@
       (function () {
         try {
           var saved = localStorage.getItem('tasklume-theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (saved === 'dark' || (!saved && prefersDark)) {
+          // Dark is the default for first-time visitors; an explicit light choice is respected.
+          if (saved !== 'light') {
             document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
           }
         } catch (e) {}
       })();
