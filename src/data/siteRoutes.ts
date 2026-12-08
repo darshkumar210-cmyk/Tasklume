@@ -109,7 +109,7 @@ export function buildRobotsTxt(baseUrl: string): string {
   return `${lines.join('\n')}\n`;
 }
 
-export function buildSitemapXml(baseUrl: string, lastmod = new Date().toISOString().slice(0, 10)): string {
+export function buildSitemapXml(baseUrl: string): string {
   const cleanBase = (baseUrl || DEFAULT_SITE_URL).replace(/\/$/, '');
   const entries = [
     ...PUBLIC_STATIC_ROUTES,
@@ -135,7 +135,7 @@ export function buildSitemapXml(baseUrl: string, lastmod = new Date().toISOStrin
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...entries.map(
       (entry) =>
-        `  <url>\n    <loc>${cleanBase}${entry.route === '/' ? '/' : entry.route.replace(/\/+$/, '') + '/'}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`,
+        `  <url>\n    <loc>${cleanBase}${entry.route === '/' ? '/' : entry.route.replace(/\/+$/, '') + '/'}</loc>\n    \n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`,
     ),
     '</urlset>',
   ].join('\n');
