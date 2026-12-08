@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { CheckCircle2, ChevronRight, Loader2, Lock, Mail, Send, ShieldCheck, Sparkles } from 'lucide-react';
+import { CheckCircle2, ChevronRight, Loader2, Lock, Send, ShieldCheck, Sparkles } from 'lucide-react';
 import { useI18n } from '../context/I18nContext';
 import { SeoHead, formatSeoDescription } from '../components/SeoHead';
-import { getContactEmail, getSiteOrigin } from '../utils/siteOrigin';
+import { getSiteOrigin } from '../utils/siteOrigin';
 
 interface StaticPageProps {
   onNavigate: (path: string) => void;
@@ -109,7 +109,6 @@ export function AboutPage({ onNavigate }: StaticPageProps) {
 
 export function ContactPage({ onNavigate }: StaticPageProps) {
   const { t } = useI18n();
-  const defaultRecipient = getContactEmail();
   const origin = getSiteOrigin();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -120,9 +119,6 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
   const [error, setError] = useState<string | null>(null);
   const [submittedResult, setSubmittedResult] = useState<{
     emailSent: boolean;
-    recipient: string;
-    lastSubject: string;
-    lastMessage: string;
   } | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -150,7 +146,6 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
 
     try {
       let emailSent = false;
-      let recipient = defaultRecipient;
 
       const res = await fetch('/api/feedback', {
         method: 'POST',
@@ -164,7 +159,7 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
         }),
       });
       const rawText = await res.text();
-      let data: { error?: string; emailSent?: boolean; recipient?: string } = {};
+      let data: { error?: string; emailSent?: boolean } = {};
       if (rawText && !rawText.trim().startsWith('<')) {
         try {
           data = JSON.parse(rawText);
@@ -177,16 +172,7 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
       }
 
       emailSent = Boolean(data.emailSent);
-      if (typeof data.recipient === 'string' && data.recipient) {
-        recipient = data.recipient;
-      }
-
-      setSubmittedResult({
-        emailSent,
-        recipient,
-        lastSubject: trimmedSubject,
-        lastMessage: trimmedMessage,
-      });
+      setSubmittedResult({ emailSent });
       setName('');
       setEmail('');
       setSubject('');
@@ -219,14 +205,7 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
       <header className="page-hero space-y-2">
         <h1 className="font-display text-3xl font-bold text-slate-900 dark:text-white">{t('contact.title')}</h1>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
-          {t('contact.subtitle')}{' '}
-          <a
-            href={`mailto:${defaultRecipient}`}
-            className="font-semibold text-blue-600 dark:text-blue-400 hover:underline"
-          >
-            {defaultRecipient}
-          </a>
-          .
+          {t('contact.subtitle')}
         </p>
       </header>
 
@@ -235,26 +214,13 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
           <div className="flex items-center gap-2.5 text-base font-semibold text-slate-900 dark:text-white">
             <CheckCircle2 className="h-5 w-5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
             <span>
-              {submittedResult.emailSent
-                ? t('contact.sentTo', { recipient: submittedResult.recipient })
-                : t('contact.received')}
+              {t('contact.received')}
             </span>
           </div>
           <p className="text-sm text-slate-600 dark:text-slate-300">
-            {submittedResult.emailSent
-              ? t('contact.sentTo', { recipient: submittedResult.recipient })
-              : t('contact.savedNotice', { recipient: submittedResult.recipient })}
+            {t('contact.received')}
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            {!submittedResult.emailSent && (
-              <a
-                href={`mailto:${submittedResult.recipient}?subject=${encodeURIComponent(`[Tasklume] ${submittedResult.lastSubject}`)}&body=${encodeURIComponent(submittedResult.lastMessage)}`}
-                className="inline-flex w-full sm:w-auto min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 px-4 py-2 text-xs font-semibold text-white transition-colors"
-              >
-                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                {t('contact.openEmail', { recipient: submittedResult.recipient })}
-              </a>
-            )}
             <button
               type="button"
               onClick={() => setSubmittedResult(null)}
