@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react';
+import { BookOpen, ChevronRight } from 'lucide-react';
 import { useI18n } from '../context/I18nContext';
 import { GUIDES, getGuideBySlug } from '../data/guides';
 import { getToolBySlug } from '../data/tools';
@@ -61,10 +61,11 @@ export function GuidesPage({ slug, onNavigate }: GuidesPageProps) {
                   e.preventDefault();
                   onNavigate(href);
                 }}
-                className="group flex flex-col justify-between rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-blue-500/70 hover:shadow-[0_10px_24px_-10px_rgba(37,99,235,0.2)] hover:-translate-y-0.5 transition-all duration-150"
+                className="group flex flex-col justify-between rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-[0_16px_42px_-34px_rgba(15,23,42,0.4)] hover:border-indigo-300 dark:hover:border-indigo-700 hover:shadow-[0_25px_48px_-30px_rgba(79,70,229,0.36)] hover:-translate-y-1 transition-all duration-300"
               >
                 <div>
-                  <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-50 to-cyan-50 text-indigo-600 dark:from-indigo-950/60 dark:to-cyan-950/40 dark:text-cyan-300"><BookOpen className="h-5 w-5" aria-hidden="true" /></div>
+                <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
                     <span className="capitalize">{guide.category}</span>
                     <span aria-hidden="true">·</span>
                     <span>{t('home.minRead', { minutes: guide.readMinutes })}</span>
