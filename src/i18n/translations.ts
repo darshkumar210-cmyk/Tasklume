@@ -49,7 +49,7 @@ export const TRANSLATIONS = {
     'hero.localCount': '{{count}} Local Browser Tools',
     'hero.aiCount': '{{count}} Optional AI Helpers',
     'hero.workspacesCount': '{{count}} Workspaces',
-    'hero.noAccount': ' '
+    'hero.noAccount': '',
     'home.savedTools': 'Your saved tools',
     'home.manageDirectory': 'Manage in directory',
     'home.popularTools': 'Popular tools',
