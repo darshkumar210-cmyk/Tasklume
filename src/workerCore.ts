@@ -2,7 +2,6 @@ import { z } from 'zod';
 import {
   ALL_TOOL_SLUGS,
   buildRobotsTxt,
-  buildSitemapXml,
   resolveSiteBaseUrl,
 } from './data/siteRoutes.ts';
 
@@ -747,18 +746,6 @@ export async function handleWorkerApiOrSeo(request: Request, env: WorkerEnv): Pr
       status: 200,
       headers: {
         'Content-Type': 'text/plain; charset=utf-8',
-        'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
-        'X-Content-Type-Options': 'nosniff',
-      },
-    });
-  }
-
-  if (pathname === '/sitemap.xml' && (method === 'GET' || method === 'HEAD')) {
-    const baseUrl = resolveSiteBaseUrl(env.APP_URL);
-    return new Response(method === 'HEAD' ? null : buildSitemapXml(baseUrl), {
-      status: 200,
-      headers: {
-        'Content-Type': 'application/xml; charset=utf-8',
         'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
         'X-Content-Type-Options': 'nosniff',
       },
