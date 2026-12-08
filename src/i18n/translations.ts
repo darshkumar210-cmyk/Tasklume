@@ -43,13 +43,13 @@ export const TRANSLATIONS = {
     'hero.titlePart1': 'Every task.',
     'hero.titlePart2': 'One simple solution.',
     'hero.subtitle':
-      'Merge PDFs, compress images, clean text, convert JSON, and run everyday calculations directly in your browser with no accounts or software installs.',
+      'Explore a focused collection of tools for PDFs, images, text, calculations, and developer workflows—all in one clean workspace.',
     'hero.browseAll': 'Browse all {{count}} tools',
     'hero.aiDiscover': 'AI Task Discovery',
     'hero.localCount': '{{count}} Local Browser Tools',
     'hero.aiCount': '{{count}} Optional AI Helpers',
     'hero.workspacesCount': '{{count}} Workspaces',
-    'hero.noAccount': 'No Account Required',
+    'hero.noAccount': ' '
     'home.savedTools': 'Your saved tools',
     'home.manageDirectory': 'Manage in directory',
     'home.popularTools': 'Popular tools',
@@ -80,8 +80,8 @@ export const TRANSLATIONS = {
     'home.readGuide': 'Read guide',
     'home.minRead': '{{minutes}} min read',
     'home.faqTitle': 'Frequently asked questions',
-    'home.faq1Q': 'Do I need to install software or create an account to use Tasklume?',
-    'home.faq1A': 'No. Every tool runs directly in your browser without downloads, accounts, or paywalls.',
+    'home.faq1Q': 'What can I do with Tasklume?',
+    'home.faq1A': 'Tasklume brings together practical tools for documents, images, text, calculations, and developer tasks in one workspace.',
     'home.faq2Q': 'Are my PDFs, images, and text payloads uploaded to a server?',
     'home.faq2A':
       'All 30 core PDF, image, text, calculator, and developer tools run locally inside your browser tab. Only the optional AI tools communicate with a server-side endpoint when you explicitly submit text there.',
