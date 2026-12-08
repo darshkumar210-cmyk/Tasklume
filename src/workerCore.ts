@@ -24,7 +24,6 @@ export interface WorkerEnv {
 const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-120b';
 const GROQ_FALLBACK_MODEL = 'openai/gpt-oss-20b';
 const DEFAULT_GEMINI_MODELS = ['gemini-4-hydrogen', 'gemini-3.1-flash-lite'] as const;
-const DEFAULT_CONTACT_RECIPIENT = 'darshkumar210@gmail.com';
 const MAX_JSON_BODY_BYTES = 131_072; // 128 KB
 
 const AI_WINDOW_MS = 60_000;
@@ -1031,7 +1030,14 @@ export async function handleWorkerApiOrSeo(request: Request, env: WorkerEnv): Pr
         }
       }
 
-      const recipient = env.CONTACT_RECIPIENT_EMAIL?.trim() || DEFAULT_CONTACT_RECIPIENT;
+      const recipient = env.CONTACT_RECIPIENT_EMAIL?.trim();
+      if (!recipient) {
+        return jsonResponse(503, { error: 'Contact email recipient is not configured on the server.' }, corsHeaders);
+      }
+      if (!env.RESEND_API_KEY?.trim()) {
+        return jsonResponse(503, { error: 'Email delivery is not configured yet. Please try again later.' }, corsHeaders);
+      }
+
       const entry = {
         id: crypto.randomUUID(),
         name: parsed.data.name || undefined,
@@ -1042,21 +1048,21 @@ export async function handleWorkerApiOrSeo(request: Request, env: WorkerEnv): Pr
         createdAt: new Date().toISOString(),
       };
 
+      const emailResult = await sendResendEmail(env, recipient, entry);
+      if (!emailResult.sent) {
+        return jsonResponse(502, { error: 'The message could not be delivered. Please try again later.' }, corsHeaders);
+      }
+
       memoryFeedback.unshift(entry);
       if (memoryFeedback.length > 200) memoryFeedback.pop();
-
-      const emailResult = await sendResendEmail(env, recipient, entry);
 
       return jsonResponse(
         201,
         {
           ok: true,
           id: entry.id,
-          emailSent: emailResult.sent,
-          emailProvider: emailResult.provider || null,
-          emailError: emailResult.sent ? undefined : emailResult.error,
-          recipient,
-          storage: 'worker-isolate-memory',
+          emailSent: true,
+          emailProvider: 'resend',
         },
         corsHeaders,
       );
