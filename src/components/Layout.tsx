@@ -67,8 +67,8 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
       </a>
 
       {/* Top Bar: sticky on desktop; compact static header on phones so mobile bottom tab bar stays within 15% sticky budget */}
-      <header className="relative md:sticky md:top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md">
-        <div className="mx-auto flex h-14 sm:h-16 max-w-6xl items-center justify-between gap-2 sm:gap-6 px-4 sm:px-6">
+      <header className="relative md:sticky md:top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-950/90 shadow-[0_4px_24px_-18px_rgba(15,23,42,0.35)] backdrop-blur-xl">
+        <div className="mx-auto flex h-16 sm:h-[72px] max-w-7xl items-center justify-between gap-2 sm:gap-6 px-4 sm:px-6">
           {/* Zone 1: Brand mark & wordmark */}
           <a
             href="/"
@@ -80,7 +80,7 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
           </a>
 
           {/* Zone 2: Primary navigation links */}
-          <nav aria-label="Main navigation" className="hidden md:flex items-center gap-5 lg:gap-6 text-sm font-medium">
+          <nav aria-label="Main navigation" className="hidden md:flex items-center gap-1 rounded-full border border-slate-200/80 bg-slate-50/80 p-1.5 text-sm font-semibold dark:border-slate-800 dark:bg-slate-900/70">
             {[
               { label: t('nav.home'), path: '/' },
               { label: t('nav.allTools'), path: '/tools' },
@@ -95,9 +95,9 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
                   href={item.path}
                   aria-current={active ? 'page' : undefined}
                   onClick={(e) => handleNavClick(e, item.path)}
-                  className={`whitespace-nowrap shrink-0 transition-colors hover:text-blue-600 dark:hover:text-blue-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600 rounded ${
+                  className={`whitespace-nowrap shrink-0 rounded-full px-3.5 py-2 transition-all hover:text-blue-700 dark:hover:text-blue-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
                     active
-                      ? 'text-blue-600 dark:text-blue-400 underline decoration-blue-600/70 dark:decoration-blue-400/70 underline-offset-8'
+                      ? 'bg-white text-blue-700 shadow-sm ring-1 ring-slate-200/80 dark:bg-slate-800 dark:text-blue-300 dark:ring-slate-700'
                       : 'text-slate-600 dark:text-slate-300'
                   }`}
                 >
