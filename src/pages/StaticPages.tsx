@@ -47,14 +47,14 @@ export function AboutPage({ onNavigate }: StaticPageProps) {
       />
       <Breadcrumb label="About" onNavigate={onNavigate} />
 
-      <header className="space-y-3 border-b border-slate-200 dark:border-slate-800 pb-6">
+      <header className="page-hero space-y-3">
         <h1 className="font-display text-3xl font-bold text-slate-900 dark:text-white">About Tasklume</h1>
         <p className="text-base leading-relaxed text-slate-600 dark:text-slate-400">
           Every task. One simple solution. Tasklume is a focused suite of 35 digital utilities engineered to run smoothly in modern browsers without requiring software downloads or user accounts.
         </p>
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         {[
           {
             icon: Lock,
@@ -76,9 +76,9 @@ export function AboutPage({ onNavigate }: StaticPageProps) {
           return (
             <div
               key={card.title}
-              className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-2.5"
+              className="page-panel p-5 space-y-2.5"
             >
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-blue-200/80 dark:border-blue-800/60 bg-blue-50/80 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-50 to-cyan-50 text-indigo-600 ring-1 ring-indigo-100 dark:from-indigo-950/60 dark:to-cyan-950/40 dark:text-cyan-300 dark:ring-slate-700">
                 <Icon className="h-4 w-4" aria-hidden="true" />
               </div>
               <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">{card.title}</h2>
@@ -88,7 +88,7 @@ export function AboutPage({ onNavigate }: StaticPageProps) {
         })}
       </div>
 
-      <div className="space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+      <div className="page-panel p-6 sm:p-8 space-y-6 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
         <section className="space-y-2">
           <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">Designed for practical speed</h2>
           <p>
@@ -216,7 +216,7 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
       />
       <Breadcrumb label={t('nav.contact')} onNavigate={onNavigate} />
 
-      <header className="space-y-2">
+      <header className="page-hero space-y-2">
         <h1 className="font-display text-3xl font-bold text-slate-900 dark:text-white">{t('contact.title')}</h1>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
           {t('contact.subtitle')}{' '}
@@ -231,7 +231,7 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
       </header>
 
       {submittedResult ? (
-        <div className="rounded-xl border border-blue-200 dark:border-blue-900/60 bg-blue-50/70 dark:bg-blue-950/30 p-6 space-y-3">
+        <div className="page-panel p-6 space-y-3">
           <div className="flex items-center gap-2.5 text-base font-semibold text-slate-900 dark:text-white">
             <CheckCircle2 className="h-5 w-5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
             <span>
@@ -268,7 +268,7 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4"
+          className="page-panel p-6 sm:p-8 space-y-5"
         >
           {/* Invisible honeypot field for automated spam bots */}
           <div className="sr-only" aria-hidden="true">
