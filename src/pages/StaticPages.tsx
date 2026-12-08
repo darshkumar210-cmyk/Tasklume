@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, ChevronRight, Loader2, Lock, Mail, Send, ShieldCheck, Sparkles } from 'lucide-react';
+import { CheckCircle2, ChevronRight, Loader2, Lock, Send, ShieldCheck, Sparkles } from 'lucide-react';
 import { useI18n } from '../context/I18nContext';
 import { SeoHead, formatSeoDescription } from '../components/SeoHead';
 import { getSiteOrigin } from '../utils/siteOrigin';
@@ -120,8 +120,6 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
   const [submittedResult, setSubmittedResult] = useState<{
     emailSent: boolean;
     recipient: string;
-    lastSubject: string;
-    lastMessage: string;
   } | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -162,7 +160,7 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
         }),
       });
       const rawText = await res.text();
-      let data: { error?: string; emailSent?: boolean; recipient?: string } = {};
+      let data: { error?: string; emailSent?: boolean } = {};
       if (rawText && !rawText.trim().startsWith('<')) {
         try {
           data = JSON.parse(rawText);
@@ -178,8 +176,6 @@ export function ContactPage({ onNavigate }: StaticPageProps) {
       setSubmittedResult({
         emailSent,
         recipient: 'Tasklume support',
-        lastSubject: trimmedSubject,
-        lastMessage: trimmedMessage,
       });
       setName('');
       setEmail('');
