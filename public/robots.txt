@@ -5,3 +5,4 @@ Disallow: /api/
 Disallow: /admin
 
 Sitemap: https://tasklume.pages.dev/sitemap.xml
+Sitemap: https://tasklume.pages.dev/main.xml
