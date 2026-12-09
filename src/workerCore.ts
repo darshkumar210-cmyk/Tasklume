@@ -12,9 +12,6 @@ export interface WorkerEnv {
   GROQ_MODEL?: string;
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
-  CONTACT_RECIPIENT_EMAIL?: string;
-  RESEND_API_KEY?: string;
-  RESEND_FROM_EMAIL?: string;
   TASKLUME_ADMIN_TOKEN?: string;
   GOOGLE_SITE_VERIFICATION?: string;
   ALLOWED_ORIGINS?: string;
@@ -23,29 +20,16 @@ export interface WorkerEnv {
 const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-120b';
 const GROQ_FALLBACK_MODEL = 'openai/gpt-oss-20b';
 const DEFAULT_GEMINI_MODELS = ['gemini-4-hydrogen', 'gemini-3.1-flash-lite'] as const;
-const DEFAULT_CONTACT_RECIPIENT = 'darshkumar210@gmail.com';
 const MAX_JSON_BODY_BYTES = 131_072; // 128 KB
 
 const AI_WINDOW_MS = 60_000;
 const AI_MAX_REQUESTS = 15;
 const GENERAL_WINDOW_MS = 60_000;
 const GENERAL_MAX_REQUESTS = 60;
-const DUPLICATE_FEEDBACK_WINDOW_MS = 60_000;
 
 // Per-isolate sliding window and short-lived operational caches
 const rateLimitMap = new Map<string, number[]>();
 const providerCooldownUntil = new Map<'groq' | 'gemini', number>();
-const recentFeedbackFingerprints = new Map<string, number>();
-
-export const memoryFeedback: Array<{
-  id: string;
-  name?: string;
-  email?: string;
-  subject: string;
-  message: string;
-  toolSlug?: string;
-  createdAt: string;
-}> = [];
 
 export const memoryUsageCounts = new Map<string, { views: number; completions: number; errors: number }>();
 
@@ -516,102 +500,6 @@ async function runChatWithFallback(
   throw new HttpRequestError(502, `AI providers are temporarily unavailable (${errors.join('; ')})`);
 }
 
-function sanitizeHeaderField(value?: string): string {
-  return (value || '').replace(/[\r\n]+/g, ' ').trim();
-}
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
-
-async function sendResendEmail(
-  env: WorkerEnv,
-  recipient: string,
-  entry: {
-    id: string;
-    name?: string;
-    email?: string;
-    subject: string;
-    message: string;
-    toolSlug?: string;
-    createdAt: string;
-  },
-): Promise<{ sent: boolean; provider?: 'resend'; error?: string }> {
-  const resendKey = env.RESEND_API_KEY?.trim();
-  if (!resendKey) {
-    return { sent: false };
-  }
-
-  const safeSubject = sanitizeHeaderField(entry.subject).slice(0, 150);
-  const safeName = sanitizeHeaderField(entry.name || 'Tasklume Visitor').slice(0, 100);
-  const safeReplyTo = entry.email ? sanitizeHeaderField(entry.email).slice(0, 150) : undefined;
-  const emailSubject = `[Tasklume Contact] ${safeSubject}`;
-
-  const plainBody = [
-    `New Tasklume Contact Message`,
-    `--------------------------------`,
-    `Reference ID: ${entry.id}`,
-    `From Name: ${safeName}`,
-    `Reply Email: ${safeReplyTo || 'Not provided'}`,
-    ...(entry.toolSlug ? [`Tool: ${sanitizeHeaderField(entry.toolSlug)}`] : []),
-    `Submitted At: ${entry.createdAt}`,
-    ``,
-    `Message:`,
-    entry.message,
-  ].join('\n');
-
-  const htmlBody = `
-    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #0f172a; line-height: 1.6;">
-      <h2 style="margin: 0 0 12px; color: #1d4ed8;">New Tasklume Contact Message</h2>
-      <p style="margin: 4px 0;"><strong>From:</strong> ${escapeHtml(safeName)}${safeReplyTo ? ` (${escapeHtml(safeReplyTo)})` : ''}</p>
-      <p style="margin: 4px 0;"><strong>Subject:</strong> ${escapeHtml(safeSubject)}</p>
-      ${entry.toolSlug ? `<p style="margin: 4px 0;"><strong>Tool:</strong> ${escapeHtml(entry.toolSlug)}</p>` : ''}
-      <p style="margin: 4px 0 16px; color: #64748b; font-size: 12px;">Reference: ${escapeHtml(entry.id)} · ${escapeHtml(entry.createdAt)}</p>
-      <div style="padding: 14px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; white-space: pre-wrap;">${escapeHtml(entry.message)}</div>
-    </div>
-  `;
-
-  try {
-    const fromAddress = env.RESEND_FROM_EMAIL?.trim() || 'Tasklume Contact <onboarding@resend.dev>';
-    const res = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${resendKey}`,
-      },
-      body: JSON.stringify({
-        from: fromAddress,
-        to: [recipient],
-        ...(safeReplyTo ? { reply_to: safeReplyTo } : {}),
-        subject: emailSubject,
-        text: plainBody,
-        html: htmlBody,
-      }),
-      signal: AbortSignal.timeout(10_000),
-    });
-
-    if (!res.ok) {
-      const errText = await res.text().catch(() => '');
-      return {
-        sent: false,
-        error: `Email API error (${res.status}): ${sanitizeErrorMessage(errText.slice(0, 120))}`,
-      };
-    }
-
-    return { sent: true, provider: 'resend' };
-  } catch (err) {
-    return {
-      sent: false,
-      error: err instanceof Error ? sanitizeErrorMessage(err.message) : 'Resend delivery failed',
-    };
-  }
-}
-
 const aiProcessSchema = z.object({
   mode: z.enum(['summarize', 'improve', 'email', 'simplify']),
   text: z
@@ -688,15 +576,6 @@ const aiChatSchema = z
     }
   });
 
-const feedbackSchema = z.object({
-  name: z.string().trim().max(100).optional(),
-  email: z.string().trim().email('Enter a valid email address.').max(150).optional().or(z.literal('')),
-  subject: z.string().trim().min(3, 'Please enter a subject.').max(150),
-  message: z.string().trim().min(10, 'Message must be at least 10 characters.').max(4000),
-  toolSlug: z.string().trim().max(120).optional(),
-  website: z.string().max(120).optional(), // Optional honeypot field
-});
-
 const usageEventSchema = z.object({
   toolSlug: z.string().trim().min(2).max(120),
   eventType: z.enum(['view', 'complete', 'error']),
@@ -705,16 +584,12 @@ const usageEventSchema = z.object({
 
 export function getHealthPayload(env: WorkerEnv) {
   const providers = getAvailableProviders(env);
-  const recipient = env.CONTACT_RECIPIENT_EMAIL?.trim() || DEFAULT_CONTACT_RECIPIENT;
   return {
     status: 'ok',
     runtime: 'cloudflare-worker',
     aiConfigured: providers.gemini || providers.groq,
     groqModel: env.GROQ_MODEL?.trim() || DEFAULT_GROQ_MODEL,
     providers,
-    emailConfigured: Boolean(env.RESEND_API_KEY?.trim()),
-    emailProvider: env.RESEND_API_KEY?.trim() ? 'resend' : null,
-    contactRecipient: recipient,
   };
 }
 
@@ -972,83 +847,6 @@ export async function handleWorkerApiOrSeo(request: Request, env: WorkerEnv): Pr
       );
     }
 
-    if (pathname === '/api/feedback') {
-      if (method !== 'POST') {
-        return jsonResponse(405, { error: 'Method not allowed. Use POST.' }, { Allow: 'POST', ...corsHeaders });
-      }
-      if (!checkRateLimit(`general:${ip}`, GENERAL_WINDOW_MS, GENERAL_MAX_REQUESTS)) {
-        return jsonResponse(
-          429,
-          { error: 'Too many submissions. Please try again shortly.' },
-          corsHeaders,
-        );
-      }
-
-      const body = await readJsonBody(request);
-      const parsed = feedbackSchema.safeParse(body);
-      if (!parsed.success) {
-        return jsonResponse(
-          400,
-          { error: parsed.error.issues[0]?.message || 'Invalid feedback payload.' },
-          corsHeaders,
-        );
-      }
-
-      // Honeypot check: quietly return 202 without sending email or storing spam
-      if (parsed.data.website && parsed.data.website.trim().length > 0) {
-        return jsonResponse(202, { ok: true, id: crypto.randomUUID(), emailSent: false }, corsHeaders);
-      }
-
-      const fingerprint = `${ip}:${parsed.data.subject.toLowerCase()}:${parsed.data.message.slice(0, 120).toLowerCase()}`;
-      const now = Date.now();
-      const lastSeen = recentFeedbackFingerprints.get(fingerprint);
-      if (lastSeen && now - lastSeen < DUPLICATE_FEEDBACK_WINDOW_MS) {
-        return jsonResponse(
-          429,
-          { error: 'This message was already submitted a moment ago. Please wait before resending.' },
-          corsHeaders,
-        );
-      }
-      recentFeedbackFingerprints.set(fingerprint, now);
-      if (recentFeedbackFingerprints.size > 500) {
-        for (const [k, ts] of recentFeedbackFingerprints.entries()) {
-          if (now - ts >= DUPLICATE_FEEDBACK_WINDOW_MS) {
-            recentFeedbackFingerprints.delete(k);
-          }
-        }
-      }
-
-      const recipient = env.CONTACT_RECIPIENT_EMAIL?.trim() || DEFAULT_CONTACT_RECIPIENT;
-      const entry = {
-        id: crypto.randomUUID(),
-        name: parsed.data.name || undefined,
-        email: parsed.data.email || undefined,
-        subject: parsed.data.subject,
-        message: parsed.data.message,
-        toolSlug: parsed.data.toolSlug || undefined,
-        createdAt: new Date().toISOString(),
-      };
-
-      memoryFeedback.unshift(entry);
-      if (memoryFeedback.length > 200) memoryFeedback.pop();
-
-      const emailResult = await sendResendEmail(env, recipient, entry);
-
-      return jsonResponse(
-        201,
-        {
-          ok: true,
-          id: entry.id,
-          emailSent: emailResult.sent,
-          emailProvider: emailResult.provider || null,
-          emailError: emailResult.sent ? undefined : emailResult.error,
-          recipient,
-          storage: 'worker-isolate-memory',
-        },
-        corsHeaders,
-      );
-    }
-
     if (pathname === '/api/events') {
       if (method !== 'POST') {
         return jsonResponse(405, { error: 'Method not allowed. Use POST.' }, { Allow: 'POST', ...corsHeaders });
@@ -1095,8 +893,6 @@ export async function handleWorkerApiOrSeo(request: Request, env: WorkerEnv): Pr
       return jsonResponse(
         200,
         {
-          feedbackCount: memoryFeedback.length,
-          recentFeedback: memoryFeedback.slice(0, 20),
           toolUsage: Object.fromEntries(memoryUsageCounts),
         },
         corsHeaders,
