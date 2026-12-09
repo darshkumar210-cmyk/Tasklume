@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BookOpen, Globe, Home, Info, Layers, LayoutGrid, Menu, MessageSquare, Moon, Search, Sun, X } from 'lucide-react';
+import { BookOpen, Globe, Home, Info, Layers, LayoutGrid, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { useI18n } from '../context/I18nContext';
 import { CATEGORIES } from '../data/categories';
 import type { Locale } from '../i18n/translations';
@@ -184,7 +184,6 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
               { label: t('nav.categories'), path: '/#categories', icon: Layers },
               { label: t('nav.guides'), path: '/guide', icon: BookOpen },
               { label: t('nav.about'), path: '/about', icon: Info },
-              { label: t('nav.contact'), path: '/contact', icon: MessageSquare },
             ].map((item) => {
               const NavIcon = item.icon;
               return (
@@ -300,15 +299,6 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
                     {t('nav.about')}
                   </a>
                 </li>
-                <li>
-                  <a
-                    href="/contact"
-                    onClick={(e) => handleNavClick(e, '/contact')}
-                    className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-                  >
-                    {t('nav.contact')}
-                  </a>
-                </li>
               </ul>
             </div>
 
@@ -369,7 +359,7 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
         aria-label="Phone quick navigation"
         className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-slate-200/90 dark:border-slate-800/90 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md pb-safe"
       >
-        <div className="grid grid-cols-4 h-14 items-center">
+        <div className="grid grid-cols-3 h-14 items-center">
           <a
             href="/"
             aria-current={pathname === '/' ? 'page' : undefined}
@@ -409,19 +399,6 @@ export function Layout({ pathname, onNavigate, children }: LayoutProps) {
             <Search className="h-4 w-4" aria-hidden="true" />
             <span>{t('nav.search')}</span>
           </button>
-          <a
-            href="/contact"
-            aria-current={pathname === '/contact' ? 'page' : undefined}
-            onClick={(e) => handleNavClick(e, '/contact')}
-            className={`flex h-full flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors ${
-              pathname === '/contact'
-                ? 'text-blue-600 dark:text-blue-400 font-semibold'
-                : 'text-slate-600 dark:text-slate-400'
-            }`}
-          >
-            <MessageSquare className="h-4 w-4" aria-hidden="true" />
-            <span>{t('nav.contact')}</span>
-          </a>
         </div>
       </nav>
 
