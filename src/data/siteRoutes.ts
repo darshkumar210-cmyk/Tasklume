@@ -135,7 +135,7 @@ export function buildSitemapXml(baseUrl: string): string {
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...entries.map(
       (entry) =>
-        `  <url>\n    <loc>${cleanBase}${entry.route === '/' ? '/' : entry.route.replace(/\/+$/, '') + '/'}</loc>\n    \n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`,
+        `  <url>\n    <loc>${cleanBase}${entry.route === '/' ? '/' : entry.route.replace(/\/+$/, '')}</loc>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`,
     ),
     '</urlset>',
   ].join('\n');
