@@ -173,7 +173,7 @@ function routePrerender(siteUrl: string): Plugin {
       const routes: { path: string; title: string; description: string; heading: string; body: string }[] = [];
       const add = (path: string, title: string, description: string, heading: string, body: string) =>
         routes.push({ path, title, description, heading, body });
-      add('/', 'Tasklume | Online Tools for PDFs, Images, Text & More', 'Tasklume brings together practical online tools for PDFs, images, text, calculations, and developer workflows.', 'Tasklume Online Tools', 'Explore a focused collection of tools for documents, images, text, calculations and developer workflows in one clean workspace.');
+      add('/', 'Tasklume | Online Tools for PDFs, Images, Text & More', 'Tasklume brings together practical online tools for PDFs, images, text, calculations, and developer workflows.', 'Tasklume', 'Explore a focused collection of tools for documents, images, text, calculations and developer workflows in one clean workspace.');
       add('/tools', 'All Free Online Tools – Tasklume', 'Browse free PDF, image, text, calculator, developer and optional AI tools.', 'All Free Online Tools', 'Explore the complete directory of browser-based file, text, calculation and developer utilities.');
       add('/guide', 'Productivity & File Guides – Tasklume', 'Practical guides for PDF workflows, image optimization, text cleanup, JSON conversion, privacy and calculations.', 'Tasklume Guides', 'Read practical guides covering browser-based file workflows, image optimization, text cleanup, data conversion and everyday calculations.');
       const statics = [
