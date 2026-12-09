@@ -197,7 +197,7 @@ function routePrerender(siteUrl: string): Plugin {
         add('/guide/' + guide.slug, titleBase + ' – Tasklume', guide.summary.slice(0, 157), guide.title, guide.summary + ' ' + guide.sections.flatMap(s => s.paragraphs).join(' '));
       }
       for (const route of routes) {
-        const canonical = origin + (route.path === '/' ? '/' : route.path.replace(/\/+$/, '') + '/');
+        const canonical = origin + (route.path === '/' ? '/' : route.path.replace(/\/+$/, ''));
         const title = htmlEscape(route.title), description = htmlEscape(route.description);
         let html = template;
         html = html.replace(/<title>[\s\S]*?<\/title>/i, '<title>' + title + '</title>');
