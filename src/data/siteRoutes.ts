@@ -63,7 +63,6 @@ export const PUBLIC_STATIC_ROUTES: ReadonlyArray<{
   { route: '/tools', changefreq: 'weekly', priority: '0.9' },
   { route: '/guide', changefreq: 'weekly', priority: '0.8' },
   { route: '/about', changefreq: 'monthly', priority: '0.6' },
-  { route: '/contact', changefreq: 'monthly', priority: '0.5' },
   { route: '/privacy-policy', changefreq: 'yearly', priority: '0.3' },
   { route: '/terms', changefreq: 'yearly', priority: '0.3' },
   { route: '/disclaimer', changefreq: 'yearly', priority: '0.3' },
