@@ -4,7 +4,6 @@ import { GuidesPage } from './pages/GuidesPage';
 import { HomePage } from './pages/HomePage';
 import {
   AboutPage,
-  ContactPage,
   CookiesPage,
   DisclaimerPage,
   PrivacyPolicyPage,
@@ -47,7 +46,6 @@ export default function App() {
     }
 
     if (normalized === '/about') return <AboutPage onNavigate={navigate} />;
-    if (normalized === '/contact') return <ContactPage onNavigate={navigate} />;
     if (normalized === '/privacy-policy') return <PrivacyPolicyPage onNavigate={navigate} />;
     if (normalized === '/terms') return <TermsPage onNavigate={navigate} />;
     if (normalized === '/disclaimer') return <DisclaimerPage onNavigate={navigate} />;
