@@ -54,8 +54,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
   return (
     <div>
       <SeoHead
-        title="Tasklume | Online Tools for PDFs, Images, Text & More"
-        description="Tasklume brings together practical online tools for PDFs, images, text, calculations, and developer workflows."
+        title="Tasklume"
+        description="Tasklume offers free online tools for PDFs, images, text, calculators and developer tasks. Simple, useful utilities for everyday work, with no sign-up required."
         path="/"
         jsonLd={[
           {
@@ -99,8 +99,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               Tasklume workspace
             </div>
             <h1 className="font-display text-4xl font-extrabold leading-[1.04] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              {t('hero.titlePart1')}{' '}
-              <span className="bg-gradient-to-r from-cyan-300 via-sky-300 to-violet-300 bg-clip-text text-transparent">{t('hero.titlePart2')}</span>
+              Tasklume
             </h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-slate-300 sm:text-lg">{t('hero.subtitle')}</p>
             <div className="mt-8 max-w-2xl rounded-2xl border border-white/15 bg-white/[0.08] p-2 shadow-2xl shadow-black/25 ring-1 ring-white/5 backdrop-blur-xl">
