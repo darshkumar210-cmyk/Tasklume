@@ -70,10 +70,10 @@ export const PUBLIC_STATIC_ROUTES: ReadonlyArray<{
   { route: '/cookies', changefreq: 'yearly', priority: '0.3' },
 ];
 
-export const DEFAULT_SITE_URL = 'https://tasklume.pages.dev';
+export const DEFAULT_SITE_URL = 'https://tasklume-ashen.vercel.app';
 
 export function resolveSiteBaseUrl(configuredUrl?: string, fallbackOrigin?: string): string {
-  const candidates = [DEFAULT_SITE_URL, configuredUrl, fallbackOrigin];
+  const candidates = [configuredUrl, fallbackOrigin, DEFAULT_SITE_URL];
   for (const candidate of candidates) {
     const raw = candidate?.trim();
     if (!raw || raw === 'MY_APP_URL') continue;
